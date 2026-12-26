@@ -58,3 +58,21 @@ batch:                      ## 8,000 approaches and 1,000 oncoming passes
 	@$(MAKE) -j$(JOBS) build/sanket
 	@build/sanket batch evidence/batch.csv
 	@build/sanket oncoming 1000 | tee evidence/oncoming.csv
+
+firmware:                   ## ESP32-C3 programs, copied to firmware/bin
+	@$(MAKE) $(GEN) && $(PY) tools/build_firmware.py
+
+emulator:                   ## runs the chip program in Espressif QEMU (first: tools/setup_qemu.sh)
+	@$(PY) tools/run_qemu.py
+
+wasm: $(GEN)                ## firmware core and virtual world for the web app
+	@tools/build_wasm.sh
+
+wasm-test: ; @node tools/test_wasm.mjs
+
+CADPARTS := SANKET-4 SANKET-2 prototype exploded
+cad:                        ## STEP, STL, DXF, PDF, GLB
+	@mkdir -p build && $(MAKE) -j4 $(CADPARTS:%=cad-%) && cat $(CADPARTS:%=build/cad-%.log) | grep -E "ok |FAIL|RESULT" | tee evidence/cad-checks.txt
+cad-%: ; @$(PY) cad/build.py $* > build/cad-$*.log 2>&1 || (cat build/cad-$*.log; exit 1)
+
+.PHONY: firmware emulator wasm wasm-test cad

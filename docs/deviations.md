@@ -42,3 +42,11 @@ The data files were followed.
 - In `data/netlist.csv` the net `LAMP_SENSE` is used for two separate wires (left and right lamp). Read literally it would join both indicators. They are drawn as two wires.
 - `K1.COIL_N` is on both `GND` and `SPK_SEL`. This is the transistor Q3, which has no row of its own.
 - The lamp wire check has no source of current: a cut wire and a good lamp both read 0 V while the lamp is off. The chip firmware switches on the weak pull-up inside GPIO3 to make a difference of a few hundredths of a volt. **This has not been tried on real parts.**
+
+## Tools
+
+- **Chip emulator.** There is no Wokwi licence on the build machine, so the Wokwi project in `firmware/wokwi` is ready but was not run. Instead the compiled ESP32-C3 program ran in Espressif's own QEMU emulator: `evidence/chip-emulator.txt`. That build prints its radio messages, because QEMU has no radio. QEMU is also not a stopwatch, so its "PATHCHECK ms" is not the speed of a real chip.
+- **STEP and DXF.** AutoCAD, Fusion 360 and FreeCAD are not on the build machine. The STEP files were opened again with OpenCascade, the engine inside FreeCAD, and the DXF files with ezdxf. Please open one of each in your own CAD program.
+- **Seal wire.** It ends on the steel bracket inside the bolt hole, because `data/netlist.csv` says the return leg goes to earth there. The hole has a small notch for the wire.
+- **SANKET-4 has no solid resin block** in the CAD, only SANKET-2, because the data says "resin-coated board" for the first and "fully potted" for the second.
+- **LLCC68 radio.** `data/bom.csv` allows an LLCC68 for the product, but that chip needs two more wires (BUSY and DIO1) and all 13 pins are used. The pin map only fits the SX1276 family (RFM95W).

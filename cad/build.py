@@ -256,14 +256,14 @@ def drawing(model, P, G):
         m.add_linear_dim(base=base, p1=p1, p2=p2, angle=ang, dimstyle="EZDXF", override={"dimtxt": 3, "dimasz": 2.5, "dimlfac": 1, "dimdec": 1, "dimexe": 1, "dimexo": 1, "dimclrd": 1, "dimclrt": 1, "dimtad": 1, "dimscale": 1}, dxfattribs={"layer": "DIM"}).render()
     dim((top[0] - W / 2, top[1] - H / 2), (top[0] + W / 2, top[1] - H / 2), -14); dim((top[0] - W / 2 - L, top[1] - H / 2), (top[0] + W / 2 + L, top[1] - H / 2), -24)
     dim((top[0] - W / 2, top[1] - H / 2), (top[0] - W / 2, top[1] + H / 2), -18, 90)
-    dim((top[0] - W / 2 - L / 2, top[1] + H / 2), (top[0] + W / 2 + L / 2, top[1] + H / 2), 24)
+    po = X["bolt"]["outward"]; dim((top[0] - W / 2 - L / 2 - po, top[1] + H / 2), (top[0] + W / 2 + L / 2 + po, top[1] + H / 2), 24)
     dim((front[0] - W / 2, front[1] - Z / 2), (front[0] - W / 2, front[1] + Z / 2), -20, 90)
     dim((side[0] - H / 2, side[1] - Z / 2), (side[0] + H / 2, side[1] - Z / 2), -18)
     dim((board[0] - PW / 2, board[1] - PH / 2), (board[0] + PW / 2, board[1] - PH / 2), -12); dim((board[0] - PW / 2, board[1] - PH / 2), (board[0] - PW / 2, board[1] + PH / 2), -12, 90)
     txt = lambda s, x, y, h=3.5: m.add_text(s, height=h, dxfattribs={"layer": "TEXT"}).set_placement((x, y), align=TextEntityAlignment.LEFT)
-    txt("TOP (label side, faces the sky)", 50, 240); txt("FRONT", 80, 60); txt("SIDE", 200, 60); txt("BOARD WITH PARTS, FROM ABOVE", 268, 225)
+    txt("TOP (label side, faces the sky)", 50, 256); txt("FRONT", 80, 60); txt("SIDE", 200, 60); txt("BOARD WITH PARTS, FROM ABOVE", 268, 225)
     for a, b in (((10, 10), (410, 10)), ((410, 10), (410, 287)), ((410, 287), (10, 287)), ((10, 287), (10, 10)), ((250, 10), (250, 46)), ((250, 46), (410, 46)), ((250, 34), (410, 34)), ((250, 22), (410, 22))): m.add_line(a, b, dxfattribs={"layer": "OUTLINE"})
-    txt(f"{model}  box, bracket and board", 254, 37.5, 5); txt("Scale 1:1 on A3   Sizes in mm   First-principles design, not yet built", 254, 26.5, 3)
+    txt(f"{model}  box, bracket and board", 254, 37.5, 5); txt("Scale 1:1 on A3   Sizes in mm   Design only, not yet built", 254, 26.5, 3)
     txt(f"Wall {G['t']} mm   Lugs {G['lug'][0]} x {G['lug'][1]} x {G['lug'][2]} mm, {D['boxes'][model]['lugs']['bolt']}   Made by cad/build.py", 254, 14.5, 3)
     f = os.path.join(OUT, f"{model}-drawing"); doc.saveas(f + ".dxf")
     import matplotlib; matplotlib.use("Agg")
@@ -272,7 +272,7 @@ def drawing(model, P, G):
     from ezdxf.addons.drawing.config import BackgroundPolicy, ColorPolicy, Configuration
     from ezdxf.addons.drawing.matplotlib import MatplotlibBackend
     fig = plt.figure(figsize=(420 / 25.4, 297 / 25.4)); ax = fig.add_axes([0, 0, 1, 1])
-    Frontend(RenderContext(doc), MatplotlibBackend(ax), config=Configuration(background_policy=BackgroundPolicy.WHITE, color_policy=ColorPolicy.BLACK)).draw_layout(m)
+    Frontend(RenderContext(doc), MatplotlibBackend(ax), config=Configuration(background_policy=BackgroundPolicy.WHITE, color_policy=ColorPolicy.BLACK, lineweight_scaling=0.45)).draw_layout(m)
     ax.set_xlim(0, 420); ax.set_ylim(0, 297); fig.savefig(f + ".pdf"); plt.close(fig)
     e = ezdxf.readfile(f + ".dxf"); n = len(e.modelspace()); ok(not e.audit().has_errors and n > 50, f"{model}: DXF opens again without errors ({n} objects)")
 
@@ -311,7 +311,7 @@ def exploded(path, models):
             ty = top + k * stepy
             out.append(f'<path d="M{x + sx:.1f},{y + sy:.1f}L{ex - 2:.1f},{ty:.1f}" stroke="#94a3b8" stroke-width=".3" fill="none"/><circle cx="{x + sx:.1f}" cy="{y + sy:.1f}" r=".8" fill="#0f172a"/><circle cx="{ex + 2:.1f}" cy="{ty:.1f}" r="3" fill="#0f172a"/>'
                        f'<text x="{ex + 2:.1f}" y="{ty + 1.3:.1f}" font-size="3.6" text-anchor="middle" fill="#fff">{i}</text><text x="{ex + 6.5:.1f}" y="{ty + 1.4:.1f}" font-size="4">{LABEL(n)}</text>')
-        width = ex + 74; legend.append(max(max(ys) - min(ys) + 34, top + len(right) * stepy))
+        width = ex + 92; legend.append(max(max(ys) - min(ys) + 34, top + len(right) * stepy))
     hgt = max(legend)
     open(path, "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width:.0f} {hgt:.0f}" font-family="Helvetica,Arial,sans-serif"><rect width="100%" height="100%" fill="#fff"/>{"".join(out)}</svg>')
 
