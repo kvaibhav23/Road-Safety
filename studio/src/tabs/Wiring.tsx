@@ -4,6 +4,7 @@ import { FAULT, decode, type Detail } from "../engine";
 import { session, useSession } from "../session";
 import { classWord, data, fmt, lightWord, logWord, msgStateWord, stateWord, vehicle as vehicleOf, type Net } from "../words";
 
+type Lab = { x: number; y: number; anchor: string; text: string };
 /** Live level of a net, read from the running firmware's own output register */
 function live(net: string, d: Detail | null): string {
   const fw = d?.fw; if (!d || !fw) return "";
@@ -32,7 +33,7 @@ export function Wiring({ vehicle }: { vehicle: string }) {
         <span className="soft">{rows.length} of {data.netlist.length} connections, drawn from data/netlist.csv</span></div>
       <div className="sheet" tabIndex={0} aria-label="Wiring drawing">
         <svg viewBox={`0 0 ${SIZE[0]} ${SIZE[1]}`} data-testid="schematic">
-          {draw.wires.map((w) => { const r = w.row as Net, l = live(r.net, d), on = l === "ON", same = row?.net === r.net;
+          {draw.wires.map((w: { row: unknown; colour: string; d: string; label?: Lab; labelA?: Lab }) => { const r = w.row as Net, l = live(r.net, d), on = l === "ON", same = row?.net === r.net;
             return <g key={r.id} className={"wire" + (same ? " lit" : "") + (on ? " live" : "")} data-row={r.id} data-net={r.net} data-from={r.from} data-to={r.to} tabIndex={0} role="button" aria-label={`${r.net}, ${r.from} to ${r.to}`} onMouseEnter={() => setSel(r.id)} onFocus={() => setSel(r.id)} onClick={() => setSel(r.id)}>
               <path className="hit" d={w.d} /><path className="ink" d={w.d} stroke={w.colour} strokeDasharray={/cut|broken|silent/.test(l) ? "6 6" : undefined} />
               {w.label && [w.label, w.labelA!].map((q, i) => <text key={i} x={q.x} y={q.y} textAnchor={q.anchor as "start"} fill={w.colour} fontSize="14">{q.text}</text>)}</g>; })}
