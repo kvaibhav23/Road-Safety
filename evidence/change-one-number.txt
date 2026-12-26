@@ -1,0 +1,11 @@
+Change one number, rebuild, look at the web app. Made by: simulation, real firmware
+Only difference from the project:
+49c49
+<   first_voice_s: 15         # distance / own speed
+---
+>   first_voice_s: 10         # distance / own speed
+
+Before, alert.first_voice_s as in the project:
+PASS  2  first voice at 100 km/h follows alert.first_voice_s (15 s): 414.1 m, 15 s of driving is 417 m
+After, alert.first_voice_s = 10:
+PASS  2  first voice at 100 km/h follows alert.first_voice_s (10 s): 247.4 m, 10 s of driving is 278 m
