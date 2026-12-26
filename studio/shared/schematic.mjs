@@ -96,16 +96,25 @@ export function layout(rows) {
   return { blocks: Object.values(blocks), wires };
 }
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-/** Plain SVG text, for files */
-export function svg(rows) {
-  const { blocks, wires } = layout(rows);
+/** Plain SVG text, for files. "only" keeps the wires between the named blocks, for the pictures in the SOP */
+export function svg(rows, only) {
+  let { blocks, wires } = layout(rows), view = [0, 0, ...SIZE];
+  if (only) {
+    const has = (p) => only.some((k) => Object.values(blocks.find((b) => b.id === k).pins).includes(p));
+    wires = wires.filter((w) => (has(w.a) && has(w.b)) || (w.rail && (has(w.a) || has(w.b))));
+    const ends = new Set(wires.flatMap((w) => [w.a, w.b]));
+    blocks = blocks.filter((b) => only.includes(b.id)).map((b) => ({ ...b, pins: Object.fromEntries(Object.entries(b.pins).filter(([, p]) => ends.has(p))) }));
+    const x0 = Math.min(...blocks.map((b) => b.x)) - 90, y0 = Math.min(...blocks.map((b) => b.y)) - 14, x1 = Math.max(...blocks.map((b) => b.x + b.w)) + 90, y1 = Math.max(...blocks.map((b) => b.y + b.h)) + 14;
+    view = [x0, y0, x1 - x0, y1 - y0];
+    wires = wires.map((w) => (w.rail ? { ...w, near: [has(w.b), has(w.a)] } : w));
+  }
   const t = (x, y, s, o = "") => `<text x="${x}" y="${y}" ${o}>${esc(s)}</text>`;
-  let o = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SIZE[0]} ${SIZE[1]}" width="${SIZE[0]}" height="${SIZE[1]}" font-family="Helvetica" font-size="14"><rect width="${SIZE[0]}" height="${SIZE[1]}" fill="#ffffff"/>`;
-  o += t(20, 30, "SANKET circuit, drawn from data/netlist.csv", 'font-size="20" font-weight="bold"');
+  let o = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${view.join(" ")}" width="${view[2]}" height="${view[3]}" font-family="Helvetica" font-size="14"><rect width="${SIZE[0]}" height="${SIZE[1]}" fill="#ffffff"/>`;
+  if (!only) o += t(20, 30, "SANKET circuit, drawn from data/netlist.csv", 'font-size="20" font-weight="bold"');
   const said = new Set();
   for (const w of wires) {
     o += `<path data-row="${w.row.id}" data-net="${esc(w.row.net)}" data-from="${esc(w.row.from)}" data-to="${esc(w.row.to)}" d="${w.d}" fill="none" stroke="${w.colour}" stroke-width="1.8"/>`;
-    for (const l of (w.rail ? [w.label, w.labelA] : []).filter((q) => !said.has(q.x + "," + q.y) && said.add(q.x + "," + q.y))) o += t(l.x, l.y, l.text, `text-anchor="${l.anchor}" fill="${w.colour}" font-size="12"`);
+    for (const l of (w.rail ? [w.label, w.labelA].filter((_, i) => !w.near || w.near[i]) : []).filter((q) => !said.has(q.x + "," + q.y) && said.add(q.x + "," + q.y))) o += t(l.x, l.y, l.text, `text-anchor="${l.anchor}" fill="${w.colour}" font-size="12"`);
   }
   for (const b of blocks) {
     o += `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" fill="#ffffff" stroke="${GROUP_COLOUR[b.group]}" stroke-width="2"/>` + t(b.x + 8, b.y + 20, (b.ref ? b.ref + " " : "") + b.title, `font-size="12.5" font-weight="bold" fill="${GROUP_COLOUR[b.group]}"`);

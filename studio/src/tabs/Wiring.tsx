@@ -30,7 +30,7 @@ export function Wiring({ vehicle }: { vehicle: string }) {
     <div className="stack">
       <div className="row"><h2 style={{ marginRight: 8 }}>Wiring{vehicle ? ` for ${vehicleOf(vehicle).name}` : ""}</h2>
         <label>Kit <select value={kit} onChange={(e) => setKit(e.target.value)}><option value="">All wires</option>{Object.entries(data.kits).map(([k, v]) => <option key={k} value={k}>{k}, {v.name}</option>)}</select></label>
-        <span className="soft">{rows.length} of {data.netlist.length} connections, drawn from data/netlist.csv</span><button aria-pressed={whole} onClick={() => setWhole(!whole)}>Fit whole drawing</button></div>
+        <span className="soft">{rows.length} of {data.netlist.length} connections, drawn from data/netlist.csv</span><button aria-pressed={whole} onClick={() => setWhole(!whole)}>Fit whole drawing</button><a href="./drawings/schematic.pdf" download>Schematic PDF</a>{kit && <a href={`./drawings/harness-${kit}.pdf`} download>Harness {kit} PDF</a>}</div>
       <div className={"sheet" + (whole ? " fit" : "")} tabIndex={0} aria-label="Wiring drawing">
         <svg viewBox={`0 0 ${SIZE[0]} ${SIZE[1]}`} data-testid="schematic">
           {draw.wires.map((w: { row: unknown; colour: string; d: string; label?: Lab; labelA?: Lab }) => { const r = w.row as Net, l = live(r.net, d), on = l === "ON", same = row?.net === r.net;

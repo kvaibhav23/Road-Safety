@@ -30,7 +30,7 @@ export function Device({ go }: { go: Go }) {
   const s = useSession(), [model, setModel] = useState<Model>(() => vehicle(session.sim.cars[session.selected].type).model), [open, setOpen] = useState(55), [pick, setPick] = useState("U1");
   const [show, setShow] = useState({ lid: true, resin: false, wires: true, sizes: false, snapped: false, live: true }), [loading, setLoading] = useState(true);
   const box = useRef<HTMLDivElement>(null), tags = useRef<HTMLDivElement>(null), st = useRef({ open, pick, show, model }); st.current = { open, pick, show, model };
-  const three = useRef<{ scene: THREE.Scene; load: (m: Model) => void } | null>(null);
+  const three = useRef<{ load: (m: Model) => void; near: (n: string) => void } | null>(null);
   const parts = useMemo(() => partsOf(model), [model]), bom = data.bom.filter((b) => (model === "SANKET-4" ? b.qty_sanket4 : b.qty_sanket2) === "1"), total = bom.reduce((a, b) => a + Number(b.price_inr_each), 0);
 
   useEffect(() => {
@@ -46,7 +46,7 @@ export function Device({ go }: { go: Go }) {
       for (const p of partsOf(m)) { const o = root.getObjectByName(p.name); if (!o) continue; const mesh: THREE.Mesh[] = []; o.traverse((x) => { if ((x as THREE.Mesh).isMesh) { const q = x as THREE.Mesh, old = q.material as THREE.MeshStandardMaterial; q.material = new THREE.MeshStandardMaterial({ color: old.color, roughness: 0.6, metalness: /BRACKET|BOLT|NUT|STRAP/.test(p.name) ? 0.55 : 0.05, transparent: old.transparent || p.name === "RESIN" || p.name === "POD_WINDOW", opacity: p.name === "RESIN" ? 0.35 : old.opacity, side: THREE.DoubleSide }); q.userData.part = p.name; mesh.push(q); } }); nodes.set(p.name, { o, mesh, home: o.position.clone(), layer: p.layer, p }); }
       scene.add(root); setLoading(false);
     }); };
-    three.current = { scene, load }; load(st.current.model);
+    three.current = { load, near: (n) => { const q = nodes.get(n); if (!q) return; const b = new THREE.Box3().expandByObject(q.o), c = b.getCenter(new THREE.Vector3()), d = cam.position.clone().sub(ctl.target).normalize(); ctl.target.copy(c); cam.position.copy(c).addScaledVector(d, Math.max(45, b.getSize(new THREE.Vector3()).length() * 2.6)); fitted = st.current.open; } }; load(st.current.model);
     let down = [0, 0];
     r.domElement.addEventListener("pointerdown", (e) => { down = [e.clientX, e.clientY]; });
     r.domElement.addEventListener("pointerup", (e) => {
@@ -97,7 +97,7 @@ export function Device({ go }: { go: Go }) {
     <div className="stack">
       <section className="panel stack" aria-live="polite"><h2>{part.label === "RESIN" ? "Resin filling" : part.label}</h2><p>{jobOf(part.name)}</p>
         <p className="num">Size: {part.size.map((x) => +x.toFixed(1)).join(" x ")} mm<br />{cost ? <>Price: {rupees(+cost.price_inr_each)} for "{cost.part}"<br /><span className="soft">{cost.price_basis === "listing" ? `Shop listing, ${cost.where_seen}` : "Our estimate, not a quote"}. Product part: {cost.product_part}</span></> : <span className="soft">No separate price in the parts list</span>}</p>
-        {pins.length > 0 && <div style={{ maxHeight: 180, overflow: "auto" }}><table><thead><tr><th>Net</th><th>From</th><th>To</th></tr></thead><tbody>{pins.map((r) => <tr key={r.id}><td>{r.net}</td><td>{r.from}</td><td>{r.to}</td></tr>)}</tbody></table></div>}</section>
+        <div><button onClick={() => three.current?.near(part.name)}>Look closer</button></div>{pins.length > 0 && <div style={{ maxHeight: 180, overflow: "auto" }}><table><thead><tr><th>Net</th><th>From</th><th>To</th></tr></thead><tbody>{pins.map((r) => <tr key={r.id}><td>{r.net}</td><td>{r.from}</td><td>{r.to}</td></tr>)}</tbody></table></div>}</section>
       <section className="panel stack"><h3>All parts</h3><div className="parts" data-testid="parts">{parts.map((p) => <button key={p.name} data-part={p.name} aria-pressed={p.name === part.name} onClick={() => setPick(p.name)}><span>{p.label === "RESIN" ? "Resin filling" : p.label}</span><span className="soft">{p.layer}</span></button>)}</div></section>
       <section className="panel stack"><h3>Parts cost for one {model}</h3><table><tbody>{bom.map((b) => <tr key={b.ref}><td>{b.part}</td><td className="num" style={{ textAlign: "right", whiteSpace: "nowrap" }}>{rupees(+b.price_inr_each)}</td></tr>)}<tr><td><b>Total</b></td><td className="num" style={{ textAlign: "right" }}><b>{rupees(total)}</b></td></tr></tbody></table><p className="soft">Single-piece prices from shop listings and estimates. Fitting work is not included.</p></section>
       <section className="panel stack"><h3>CAD files</h3><div className="row">{[["STEP", `${model}.step`], ["DXF drawing", `${model}-drawing.dxf`], ["PDF drawing", `${model}-drawing.pdf`], ...(model === "SANKET-4" ? [["Base STL", "base.stl"], ["Lid STL", "lid.stl"], ["Pod STL", "pod.stl"]] : [["Base STL", "sanket2-base.stl"], ["Lid STL", "sanket2-lid.stl"], ["Pod STL", "sanket2-pod.stl"], ["Clamp STL", "clamp.stl"], ["Clamp bottom STL", "clamp-bottom.stl"]])].map(([t, f]) => <a key={f} href={`./cad/${f}`} download>{t}</a>)}</div></section>

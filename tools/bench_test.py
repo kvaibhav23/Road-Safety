@@ -67,9 +67,10 @@ for n in (1, 2): (folder / f"box{n}.txt").write_text(f"{name}, box {n}. Made by:
 (folder / "gps-text.txt").write_text("\n".join(f"{t} | {a} | {b}" for t, a, b in fed) + "\n")
 
 blink = next((t for t, n, l in got if n == 1 and l.startswith("ST") and "blink=1" in l), None)
+before = max([t for t, n, l in got if n == 1 and l.startswith("ST") and "blink=0" in l and (blink is None or t < blink)] or [0])          # the box reports once a second, so the start lies between two reports
 voices = [(t, int(m[1]), int(m[2])) for t, n, l in got if n == 2 and (m := re.search(r"CLIP (\d+) VOL (\d+)", l)) and m[1] in "234" and t > 5]
 heard = max([int(m[1]) for t, n, l in got if n == 2 and (m := re.search(r"heard=(\d+)", l))] or [0])
-rows = [("Box 1 starts blinking within 12 s of standing still", blink is not None and blink - STOP <= 12, "never" if blink is None else f"{blink - STOP:.1f} s"), ("Box 2 hears box 1", heard >= 3, f"{heard} messages")]
+rows = [("Box 1 starts blinking within 12 s of standing still", blink is not None and before - STOP <= 12, "never" if blink is None else f"between {before - STOP:.1f} and {blink - STOP:.1f} s"), ("Box 2 hears box 1", heard >= 3, f"{heard} messages")]
 if name == "S01":
     want = next(s for s in json.loads((R / "data/scenarios.json").read_text())["scenarios"] if s["id"] == "S01")["expect"]
     rng = lambda key: next((v for k, v in want.items() if key in k and isinstance(v, list)), [0, 9999])
