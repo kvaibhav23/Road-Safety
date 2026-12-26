@@ -14,7 +14,7 @@ const three = (e) => body(e ? "M30 142V56Q30 46 42 46H232Q242 46 246 58L268 104V
 const ART = {
   car_older: { art: car, box: [214, 100], pod: [222, 88], bat: [282, 116], fuse: [262, 113], voice: [196, 118] },
   car_newer: { art: car, box: [214, 100], pod: [222, 88], bat: [282, 116], fuse: [262, 113], voice: [196, 118] },
-  car_electric: { art: car + `<rect x="106" y="134" width="130" height="12" rx="3" fill="#f07a1a"/><text x="171" y="161" font-size="14" text-anchor="middle" fill="#9a4a00">do not touch</text>`, box: [214, 100], pod: [222, 88], bat: [282, 116], fuse: [262, 113], voice: [196, 118] },
+  car_electric: { art: car + `<rect x="106" y="134" width="130" height="12" rx="3" fill="#f07a1a"/><text x="171" y="161" font-size="16" text-anchor="middle" fill="#9a4a00">do not touch</text>`, box: [214, 100], pod: [222, 88], bat: [282, 116], fuse: [262, 113], voice: [196, 118] },
   pickup_lcv: { art: body("M18 128V88H178V128Z") + body("M182 142V62Q184 56 192 56H238Q246 56 252 64L276 98L312 106Q320 110 320 124V142H18V126H182Z") + glass("M196 94V66H236L258 94Z") + lamp(23, 122) + lamp(314, 118) + wheel(76, 144, 20) + wheel(272, 144, 20), box: [250, 104], pod: [256, 90], bat: [160, 134], fuse: [186, 132], voice: [214, 116] },
   truck: { art: body("M12 126V34H214V126Z", "#e9ded0") + body("M224 142V52Q226 44 236 44H296Q306 44 308 54L314 96V142Z") + glass("M262 88V56H294L302 88Z") + body("M12 128H314V142H12Z", "#aab7b1") + lamp(17, 134) + lamp(308, 122) + wheel(58, 146, 19) + wheel(102, 146, 19) + wheel(272, 146, 19), box: [284, 102], pod: [292, 88], bat: [168, 138], fuse: [250, 112], voice: [244, 100] },
   bus: { art: body("M12 142V46Q14 34 28 34H304Q316 34 318 48V142Z", "#f0dcb4") + [28, 74, 120, 166, 212].map((x) => glass(`M${x} 84V50H${x + 38}V84Z`)).join("") + glass("M266 96V48H308L311 96Z") + lamp(17, 120) + lamp(312, 120) + wheel(72, 144, 20) + wheel(262, 144, 20), box: [288, 110], pod: [296, 98], bat: [226, 128], fuse: [252, 114], voice: [270, 78] },
@@ -24,9 +24,9 @@ const ART = {
   moped: { art: line("M82 138L126 112H196L230 66L248 138M126 112L118 80", 7) + body("M130 106H196V130H140Z", "#aab7b1") + seat("M90 80Q94 70 120 70H146Q150 76 146 82H92Z") + line("M230 66L220 48M206 52L228 46", 5) + lamp(92, 86) + lamp(243, 88) + bikeWheels, box: [120, 90], pod: [214, 44], bat: [134, 100], fuse: [150, 98], voice: null },
   escooter: { art: scooter(true), box: [240, 100], pod: [222, 34], bat: [142, 102], fuse: [160, 112], voice: null, batName: "12 V converter output" },
   auto_rickshaw: { art: three(false), box: [240, 108], pod: [230, 92], bat: [170, 122], fuse: [190, 124], voice: null },
-  e_rickshaw: { art: three(true) + `<rect x="84" y="120" width="56" height="16" rx="3" fill="#f07a1a"/><text x="112" y="161" font-size="14" text-anchor="middle" fill="#9a4a00">do not touch</text>`, box: [242, 108], pod: [232, 92], bat: [164, 122], fuse: [186, 124], voice: null, batName: "48 V to 12 V converter output" },
+  e_rickshaw: { art: three(true) + `<rect x="84" y="120" width="56" height="16" rx="3" fill="#f07a1a"/><text x="112" y="161" font-size="16" text-anchor="middle" fill="#9a4a00">do not touch</text>`, box: [242, 108], pod: [232, 92], bat: [164, 122], fuse: [186, 124], voice: null, batName: "48 V to 12 V converter output" },
 };
-const mark = (n, [x, y], c) => `<circle cx="${x}" cy="${y}" r="9.5" fill="${c}" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y + 5}" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">${n}</text>`;
+const mark = (n, [x, y], c) => `<circle cx="${x}" cy="${y}" r="10" fill="${c}" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y + 5.5}" font-size="16" font-weight="bold" text-anchor="middle" fill="#fff">${n}</text>`;
 /** SVG text for one vehicle type */
 export function vehicleArt(id, name = id) {
   const v = ART[id];

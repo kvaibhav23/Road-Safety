@@ -65,7 +65,8 @@ export class Sim {
   free() { if (this.p) call("sk_free", null, this.p); this.p = 0; }
   run(ms: number) { call("sk_run", null, this.p, ms); }
   get time() { return call<number>("sk_time", "number", this.p); }
-  frame() { const q = call<number>("sk_frame", "number", this.p) / 8, k = this.fields, h = M.HEAPF64; return (car: number, field: number) => h[q + car * k + field]; }
+  /** A copy, because the next call into the firmware reuses the same memory */
+  frame() { const q = call<number>("sk_frame", "number", this.p) / 8, k = this.fields, h = M.HEAPF64.slice(q, q + this.cars.length * k); return (car: number, field: number) => h[car * k + field]; }
   detail(i: number) { return json<Detail>("sk_detail", this.p, i); }
   events(from: number) { return json<Ev[]>("sk_events", this.p, from); }
   radioCount() { return call<number>("sk_radio_count", "number", this.p); }

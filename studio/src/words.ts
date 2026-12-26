@@ -30,7 +30,8 @@ export const clips: ClipInfo[] = [
   { name: "FAULT_GPS", words: "GPS nahi mil raha", speak: "जी पी एस नहीं मिल रहा", beeps: "4 slow beeps" },
   { name: "FAULT_LAMP", words: "Indicator kharab hai", speak: "इंडिकेटर ख़राब है", beeps: "4 slow beeps" },
 ];
-export const fmt = (v: number, d = 0) => v.toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d });
+const nf = [0, 1, 2, 3].map((d) => new Intl.NumberFormat("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d }));
+export const fmt = (v: number, d = 0) => { const t = nf[d].format(v); return /^-[0.]+$/.test(t) ? t.slice(1) : t; };
 export const rupees = (v: number) => "Rs " + v.toLocaleString("en-IN");
 export function download(name: string, text: string, type = "text/csv") {
   const a = document.createElement("a");

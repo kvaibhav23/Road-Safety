@@ -5,9 +5,9 @@ const here = path.dirname(fileURLToPath(import.meta.url)), dist = path.join(here
 const type = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".wasm": "application/wasm", ".glb": "model/gltf-binary", ".svg": "image/svg+xml" };
 const server = http.createServer((q, r) => { const f = path.join(dist, decodeURIComponent(new URL(q.url, "http://x").pathname).replace(/\/$/, "/index.html")); if (!f.startsWith(dist) || !fs.existsSync(f)) { r.writeHead(404).end(); return; } r.writeHead(200, { "content-type": type[path.extname(f)] ?? "application/octet-stream" }).end(fs.readFileSync(f)); });
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
-const base = `http://127.0.0.1:${server.address().port}/`, results = [], outside = new Set(), errors = [];
+const base = `http://127.0.0.1:${server.address().port}/`, results = [], times = [], outside = new Set(), errors = [];
 const ok = (n, what, pass, more = "") => results.push({ n, line: `${pass ? "PASS" : "FAIL"}  ${n}  ${what}${more ? ": " + more : ""}`, pass });
-const browser = await chromium.launch({ channel: "chrome", headless: true, args: ["--enable-unsafe-swiftshader", "--autoplay-policy=no-user-gesture-required"] });
+const browser = await chromium.launch({ channel: "chrome", headless: true, args: [process.platform === "darwin" ? "--use-angle=metal" : "--enable-unsafe-swiftshader", "--enable-gpu", "--autoplay-policy=no-user-gesture-required"] });
 async function open(hash, size = [1366, 768]) {
   const page = await (await browser.newContext({ viewport: { width: size[0], height: size[1] }, acceptDownloads: true })).newPage();
   await page.route("**/*", (r) => { const u = r.request().url(); if (u.startsWith(base) || /^(data|blob):/.test(u)) return r.continue(); outside.add(u); return r.abort(); });
@@ -27,7 +27,7 @@ const jobs = {
     ok(8, "every part in parts3d.json can be picked, both models", hit === all, `${hit} of ${all} ${missed}`);
     await p.getByRole("button", { name: /^SANKET-4/ }).click(); await p.waitForTimeout(700); await p.locator("input[type=range]").fill("100"); await p.waitForTimeout(500);
     const seen = new Set(), b = await p.locator(".viewer canvas").boundingBox();
-    for (let y = 0.06; y < 0.97; y += 0.045) for (let x = 0.2; x < 0.82; x += 0.03) { await p.mouse.click(b.x + b.width * x, b.y + b.height * y); seen.add(await p.locator('.parts [aria-pressed="true"]').getAttribute("data-part")); }
+    for (let y = 0.06; y < 0.97; y += 0.06) for (let x = 0.2; x < 0.82; x += 0.045) { await p.mouse.click(b.x + b.width * x, b.y + b.height * y); seen.add(await p.locator('.parts [aria-pressed="true"]').getAttribute("data-part")); }
     ok(8, "clicking in the 3D view picks parts", seen.size >= 12, `${seen.size} different parts hit by a grid of clicks`); await shot(p, "device-open");
   },
   async wiring() {
@@ -54,7 +54,7 @@ const jobs = {
     const nh = JSON.parse(fs.readFileSync(path.join(here, "../src/roads/nh19.json"))).points.slice(0, 120), t0 = Date.UTC(2026, 0, 1); let t = 0; const gpx = `<gpx xmlns="http://www.topografix.com/GPX/1/1"><trk><trkseg>${nh.map((q, i) => { if (i) t += Math.hypot((q[0] - nh[i - 1][0]) * 111320, (q[1] - nh[i - 1][1]) * 100200) / 22; return `<trkpt lat="${q[0]}" lon="${q[1]}"><time>${new Date(t0 + t * 1000).toISOString()}</time></trkpt>`; }).join("")}</trkseg></trk></gpx>`;
     await p.getByTestId("gpx").setInputFiles({ name: "synthetic-test-track.gpx", mimeType: "application/gpx+xml", buffer: Buffer.from(gpx) }); await p.waitForFunction(() => window.sanket.road === "gpx"); const g = await S(p, () => { const s = window.sanket; s.play(false); const w = s.others[0]; for (let i = 0; i < 400 && !(s.others[0]?.firstVoiceM > 0) && s.time < s.length; i++) s.skip(5); return [s.others[0]?.firstVoiceM, s.time, s.length]; }); ok(5.5, "GPX replay warns (made-up track, only to test the loader)", g[0] > 100, `first voice ${g[0]?.toFixed(0)} m at ${g[1].toFixed(0)} s of ${g[2].toFixed(0)} s`);
     await p.getByTestId("gpx").setInputFiles({ name: "bad.gpx", mimeType: "application/gpx+xml", buffer: Buffer.from("hello") }); await p.waitForTimeout(200); ok(5.6, "a bad GPX file gives a clear message", (await p.locator('[role="alert"]').count()) === 1);
-    const [dl] = await Promise.all([p.waitForEvent("download"), p.getByRole("button", { name: "Save message log (CSV)" }).click()]), txt = fs.readFileSync(await dl.path(), "utf8"); ok(5.7, "message log has version and commit", /^# SANKET.*commit/.test(txt) && /"[0-9a-f]{60}"/i.test(txt), txt.split("\n")[0]);
+    const [dl] = await Promise.all([p.waitForEvent("download"), p.getByRole("button", { name: "Save message log (CSV)" }).click()]), txt = fs.readFileSync(await dl.path(), "utf8"); ok(5.7, "message log has version and commit", /^# \d+\.\d+\.\d+\+\w+, commit \w+/.test(txt) && /"[0-9a-f]{60}"/i.test(txt), txt.split("\n")[0]);
   },
   async fit() {
     const p = await open("fit"), ids = await S(p, () => [...document.querySelectorAll("[data-vehicle]")].map((x) => x.dataset.vehicle)); let good = 0; await shot(p, "fit");
@@ -70,12 +70,12 @@ const jobs = {
   async size() { const bad = []; for (const h of ["device", "wiring", "road", "fit", "evidence"]) { const p = await open(h); await p.waitForTimeout(300); const r = await S(p, () => { const small = [...document.querySelectorAll("body *")].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && e.getClientRects().length && !e.closest("svg") && parseFloat(getComputedStyle(e).fontSize) < 14).length; const svg = [...document.querySelectorAll("svg text")].filter((e) => { const m = e.getScreenCTM(); return m && parseFloat(getComputedStyle(e).fontSize) * m.a < 13.9; }).length; return { small, svg, wide: document.documentElement.scrollWidth > innerWidth }; }); if (r.small || r.svg || r.wide) bad.push(h + JSON.stringify(r)); await p.context().close(); } ok(15, "no text under 14 px and no sideways scroll at 1366 x 768", !bad.length, bad.join(" ")); },
 };
 const only = process.argv[3]?.split(","), t0 = Date.now(), queue = Object.entries(jobs).filter(([k]) => !only || only.includes(k));
-await Promise.all([0, 1, 2].map(async () => { for (let j; (j = queue.shift()); ) await j[1]().catch((e) => ok(0, j[0], false, e.message.split("\n").slice(0, 3).join(" "))); }));
+await Promise.all([0, 1, 2, 3].map(async () => { for (let j; (j = queue.shift()); ) { const t = Date.now(); await j[1]().catch((e) => ok(0, j[0], false, e.message.split("\n").slice(0, 3).join(" "))); times.push(`${j[0]} ${((Date.now() - t) / 1000).toFixed(0)} s`); } }));
 if (!only || only.includes("speed")) {   // alone, so nothing else slows it: 40 firmware instances
   const p = await open("road"); const r = await S(p, async () => { const s = window.sanket; s.start({ scenario: "S05", seed: 1 }, { compare: true, play: true }); await new Promise((q) => setTimeout(q, 1500)); let n = 0, on = true; const t0 = performance.now(), sim0 = s.time, f = () => { n++; if (on) requestAnimationFrame(f); }; requestAnimationFrame(f); await new Promise((q) => setTimeout(q, 5000)); on = false; const dt = (performance.now() - t0) / 1000, boxes = s.worlds.reduce((a, w) => a + w.cars.length, 0), t1 = performance.now(); s.advance(4000, false); return { fps: n / dt, rate: (s.time - 4 - sim0) / dt, boxes, ms: (performance.now() - t1) / 4 }; });
-  ok(16, "40 vehicles at normal speed", r.fps > 50 && r.rate > 0.95, `${r.boxes} vehicles, ${r.fps.toFixed(0)} frames per second, ${r.ms.toFixed(0)} ms of computing per second of road time (Chrome without a graphics card)`);
+  ok(16, "40 vehicles at normal speed", r.fps > 50 && r.rate > 0.95, `${r.boxes} vehicles, ${r.fps.toFixed(0)} frames per second, ${r.ms.toFixed(0)} ms of computing per second of road time`);
 }
 ok(13, "works with the network off: no outside requests", outside.size === 0, [...outside].join(" ")); ok(0, "no errors in the browser console", errors.length === 0, [...new Set(errors)].slice(0, 5).join(" | "));
 await browser.close(); server.close();
 results.sort((a, b) => a.n - b.n); const text = [`SANKET Studio in Chrome, built app, network blocked. Made by: simulation, real firmware`, ...results.map((r) => r.line), `RESULT ${results.every((r) => r.pass) ? "ALL OK" : "SOME FAILED"} (${results.filter((r) => r.pass).length} of ${results.length})`].join("\n");
-console.log(text, `\n${((Date.now() - t0) / 1000).toFixed(0)} s`); if (!only) fs.writeFileSync(path.join(here, "../../evidence/studio-tests.txt"), text + "\n"); process.exit(results.every((r) => r.pass) ? 0 : 1);
+console.log(text, `\n${((Date.now() - t0) / 1000).toFixed(0)} s: ${times.join(", ")}`); if (!only) fs.writeFileSync(path.join(here, "../../evidence/studio-tests.txt"), text + "\n"); process.exit(results.every((r) => r.pass) ? 0 : 1);

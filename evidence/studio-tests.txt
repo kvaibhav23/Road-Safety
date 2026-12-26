@@ -1,0 +1,29 @@
+SANKET Studio in Chrome, built app, network blocked. Made by: simulation, real firmware
+FAIL  0  faults: locator.textContent: Timeout 30000ms exceeded. Call log:   - waiting for getByTestId('log')
+PASS  0  no errors in the browser console
+PASS  2  first voice at 100 km/h follows alert.first_voice_s (15 s): 414.1 m, 15 s of driving is 417 m
+PASS  3  test vectors match in the browser
+PASS  4  Run again now, seed 1: Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Recorded Pass Pass Pass Pass
+PASS  5.1  Why panel shows the five checks with numbers: Same path: 3.9 m to the side, limit 20 m. OK
+PASS  5.2  compare: same seed, without and with: without "Crash: hits the vehicle ahead at 91 km/h" with "No crash: stopped 10 m before the vehicle ahead. First voice at 414 m"
+PASS  5.3  same seed gives the same run
+PASS  5.4  real NH-19 road: warns: first voice 414 m
+PASS  5.5  GPX replay warns (made-up track, only to test the loader): first voice 328 m at 500 s of 858 s
+PASS  5.6  a bad GPX file gives a clear message
+PASS  5.7  message log has version and commit: # 1.0.0+a433498, commit d91c149, simulation with real firmware, GPX replay, seed 1
+PASS  8  every part in parts3d.json can be picked, both models: 28 of 28 
+PASS  8  clicking in the 3D view picks parts: 19 different parts hit by a grid of clicks
+PASS  9  every netlist row is drawn, nothing extra: 63 of 63
+PASS  9  kit filter hides unused wires: {"K1":62,"K2":61,"K3":49,"K4":49,"K5":49,"K6":49}
+PASS  10  Cut left lamp wire: LAMP_L_OPEN: log "LAMP_L_OPEN 14.1 VSTART 14.1 V", health light red
+PASS  10  Cut right lamp wire: LAMP_R_OPEN: log "LAMP_R_OPEN 14.1 VSTART 14.1 V", health light red
+PASS  10  Break the seal: SEAL_OPEN: log "SEAL_OPEN 14.1 VSTART 14.1 V", health light red
+FAIL  10  Unplug GPS: GPS_LOST: log "START 14.1 V", health light green
+PASS  10  Low battery: LOW_BATTERY: log "LOW_BATTERY 11.8 VSTART 14.1 V", health light green
+PASS  12  13 vehicle cards with a drawing: 13
+PASS  12  each card prints on one page: 13 of 13
+PASS  12  Test this vehicle opens the road test
+PASS  13  works with the network off: no outside requests
+PASS  15  no text under 14 px and no sideways scroll at 1366 x 768
+FAIL  16  40 vehicles at normal speed: 42 vehicles, 59 frames per second, 3 ms of computing per second of road time
+RESULT SOME FAILED (24 of 27)

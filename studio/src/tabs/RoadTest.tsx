@@ -34,13 +34,13 @@ function World({ k, title }: { k: number; title: string }) {
   return <div className="stack" style={{ gap: 8 }}>
     {title && <h3>{title}</h3>}
     <div className="view" ref={wrap}><canvas ref={front} role="img" aria-label="View from the driver's seat" /><canvas ref={top} role="img" aria-label="Road from above" /></div>
-    {o && hazard && <p className="board panel num" data-testid={"result" + k}>{o.hit ? <span className="bad">Crash: hits the vehicle ahead at {fmt(o.hitKmh)} km/h</span> : o.kmh < 1 && o.gap > 0 && o.gap < 1000 && o.x > 0 ? <span className="ok">No crash: stopped {fmt(o.gap)} m before the vehicle ahead</span> : <>Speed {fmt(o.kmh)} km/h{o.gap > 0 && o.gap < 5000 ? `, ${fmt(o.gap)} m to go` : ""}</>}{o.firstVoiceM > 0 ? <span className="soft">. First voice at {fmt(o.firstVoiceM)} m</span> : ""}</p>}
+    {o && hazard && <p className="board panel num" data-testid={"result" + k}>{o.hit ? <span className="bad">Crash: hits the vehicle ahead at {fmt(o.hitKmh)} km/h</span> : o.kmh < 1 && o.gap > 0 && o.gap < 1000 ? <span className="ok">No crash: stopped {fmt(o.gap)} m before the vehicle ahead</span> : <>Speed {fmt(o.kmh)} km/h{o.gap > 0 && o.gap < 5000 ? `, ${fmt(o.gap)} m to go` : ""}</>}{o.firstVoiceM > 0 ? <span className="soft">. First voice at {fmt(o.firstVoiceM)} m</span> : ""}</p>}
   </div>;
 }
 export function RoadTest() {
   const s = useSession(), o = s.options, [gpxError, setGpx] = useState(""), sc = scenarios.find((x) => x.id === o.scenario)!, d = s.detail, fw = d?.fw, view = fw?.view, car = s.sim.cars[s.selected];
   const next = () => { s.play(false); const n = s.log.length, real = () => s.log.slice(n).some((l) => kg(l.ev, "") && l.ev[2] !== EV.BRAKE); for (let i = 0; i < 1200 && !real() && s.sim.time < s.length; i++) s.advance(100, false); s.refresh(); };
-  const lines = s.log.map((l: LogLine) => ({ t: l.t, w: l.world, text: kg(l.ev, l.id) })).filter((l) => l.text && l.t > -1).slice(-60).reverse();
+  const lines = s.log.map((l: LogLine) => ({ t: l.t, w: l.world, text: kg(l.ev, l.id) })).filter((l) => l.text && l.t > -1).sort((a, b) => b.t - a.t).slice(0, 60);
   const box = (label: string, k: "frontBox" | "rearBox") => <label>{label}<select value={o[k]} onChange={(e) => s.start({ [k]: +e.target.value })}><option value={-1}>As in the scenario</option><option value={1}>Yes</option><option value={0}>No</option></select></label>;
   const type = (label: string, k: "front" | "rear") => <label>{label}<select value={o[k]} onChange={(e) => s.start({ [k]: e.target.value })}><option value="">As in the scenario</option>{data.vehicles.map((v) => <option key={v.id} value={v.id}>{shortName[v.id]}</option>)}</select></label>;
   return <div className="road">

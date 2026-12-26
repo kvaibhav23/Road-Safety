@@ -20,7 +20,7 @@ canvas, svg { display: block; }
 .soft { color: var(--soft); }
 .ok { color: var(--ok); } .amber { color: var(--amber); } .bad { color: var(--red); }
 .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.stack { display: grid; gap: 12px; align-content: start; }
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; }
 .num { font-variant-numeric: tabular-nums; }
 .mono { font-family: "Overpass Mono", monospace; font-size: .95rem; overflow-wrap: anywhere; }
 
@@ -32,6 +32,7 @@ canvas, svg { display: block; }
 .gantry button { background: transparent; border-color: #a9d3c0; }
 .gantry button.main { background: var(--amber); border-color: var(--amber); color: #2a1c00; }
 .tabs { display: flex; gap: 4px; margin-top: 8px; }
+.gantry button[aria-pressed="true"] { color: var(--paint); }
 .gantry .tabs button { border: 0; border-radius: 6px 6px 0 0; padding: 8px 20px 6px; font-weight: 700; font-size: 1.08rem; }
 .gantry .tabs button:hover { background: #0b6e4a; }
 .gantry .tabs button[aria-selected="true"] { background: var(--paint); color: var(--sign); }
@@ -61,8 +62,10 @@ dialog::backdrop { background: rgb(8 14 17 / .7); }
 
 /* Wiring */
 .wiring { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 16px; }
-.sheet { background: #fff; color: #1b2327; border-radius: 6px; overflow: auto; max-height: calc(100vh - 210px); min-height: 460px; }
+.sheet { background: #fff; color: #1b2327; border-radius: 6px; overflow: auto; height: calc(100vh - 210px); min-height: 460px; position: sticky; top: 10px; }
+.sheet.fit svg { width: 100%; }
 .sheet svg { width: 1880px; height: auto; font-family: "Overpass", sans-serif; }
+.sheet text { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
 .sheet .wire { cursor: pointer; outline: none; }
 .sheet .wire .hit { stroke: transparent; stroke-width: 11; fill: none; }
 .sheet .wire .ink { fill: none; stroke-width: 2; }
@@ -73,7 +76,9 @@ dialog::backdrop { background: rgb(8 14 17 / .7); }
 
 /* Road test */
 .road { display: grid; grid-template-columns: 300px minmax(0, 1fr) 350px; gap: 14px; }
-.road label { display: grid; gap: 3px; }
+.road label { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; }
+.road select, .road input { width: 100%; }
+.road label.tick input { width: 17px; }
 .road label.tick { display: block; }
 .view { background: #10171b; border-radius: 6px; overflow: hidden; position: relative; }
 .view canvas { width: 100%; }
@@ -85,7 +90,7 @@ dialog::backdrop { background: rgb(8 14 17 / .7); }
 .events li { padding: 3px 0; border-bottom: 1px solid var(--line); }
 
 /* Vehicle fit */
-.vehicles { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 12px; }
+.vehicles { display: grid; grid-template-columns: repeat(auto-fill, minmax(308px, 1fr)); gap: 12px; }
 .vehicles > button { background: #eef2f0; color: #17231e; text-align: left; padding: 10px 12px; display: grid; gap: 4px; align-content: start; border: 3px solid transparent; }
 .vehicles > button[aria-pressed="true"] { border-color: var(--amber); }
 .vehicles svg, .fitcard svg { width: 100%; height: auto; }
@@ -103,4 +108,4 @@ dialog::backdrop { background: rgb(8 14 17 / .7); }
 @media (max-width: 1290px) { .road { grid-template-columns: 270px minmax(0, 1fr); } .road > :last-child { grid-column: 1 / -1; } }
 @media (max-width: 1000px) { .device, .wiring, .road, .evidence, .two { grid-template-columns: minmax(0, 1fr); } .tabs { flex-wrap: wrap; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-@media print { body, :root { background: #fff; } body.card-print .no-print { display: none !important; } .fitcard { padding: 0; } main { padding: 0; } @page { size: A4; margin: 14mm; } }
+@media print { body, :root { background: #fff; } body.card-print .no-print { display: none !important; } .fitcard { padding: 0; gap: 8px; font-size: 13.5px; } .fitcard td, .fitcard th { padding: 4px 10px 4px 0; } .fitcard svg { max-width: 118mm; } main { padding: 0; } @page { size: A4; margin: 14mm; } }

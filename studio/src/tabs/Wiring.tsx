@@ -20,18 +20,18 @@ function live(net: string, d: Detail | null): string {
   return "";
 }
 export function Wiring({ vehicle }: { vehicle: string }) {
-  const s = useSession(), [kit, setKit] = useState(vehicle ? vehicleOf(vehicle).kit : ""), [sel, setSel] = useState<number | null>(null);
+  const s = useSession(), [kit, setKit] = useState(vehicle ? vehicleOf(vehicle).kit : ""), [sel, setSel] = useState<number | null>(null), [whole, setWhole] = useState(false);
   useEffect(() => { if (vehicle) setKit(vehicleOf(vehicle).kit); }, [vehicle]);
   const rows = useMemo(() => data.netlist.filter((r) => rowInKit(r, kit)), [kit]), draw = useMemo(() => layout(rows), [rows]), used = new Set(rows.flatMap((r) => [r.from, r.to]));
   const d = s.detail, fw = d?.fw ?? null, row = rows.find((r) => r.id === sel) ?? null, volts = kit ? data.kits[kit].voltage : d ? (fw?.is24v ? 24 : 12) : 12, car = session.sim.cars[s.selected];
   const msg = fw?.lastTx ? { hex: fw.lastTx, who: "sent" } : fw?.lastRx ? { hex: fw.lastRx, who: "heard" } : null, m = msg ? decode(msg.hex) : null;
-  const Fault = ({ on, kind, a, b, onv = 1, offv = 0, extra }: { on: boolean; kind: number; a: string; b: string; onv?: number; offv?: number; extra?: () => void }) => <button aria-pressed={on} disabled={!fw} onClick={() => { session.fault(kind, on ? offv : onv); if (on) extra?.(); if (!session.playing && session.time < session.length) session.play(true); }}>{on ? b : a}</button>;
+  const fault = (on: boolean, kind: number, a: string, b: string, onv = 1, offv = 0, extra?: () => void) => <button aria-pressed={on} disabled={!fw} onClick={() => { session.fault(kind, on ? offv : onv); if (on) extra?.(); if (!session.playing && session.time < session.length) session.play(true); }}>{on ? b : a}</button>;
   return <div className="wiring">
     <div className="stack">
       <div className="row"><h2 style={{ marginRight: 8 }}>Wiring{vehicle ? ` for ${vehicleOf(vehicle).name}` : ""}</h2>
         <label>Kit <select value={kit} onChange={(e) => setKit(e.target.value)}><option value="">All wires</option>{Object.entries(data.kits).map(([k, v]) => <option key={k} value={k}>{k}, {v.name}</option>)}</select></label>
-        <span className="soft">{rows.length} of {data.netlist.length} connections, drawn from data/netlist.csv</span></div>
-      <div className="sheet" tabIndex={0} aria-label="Wiring drawing">
+        <span className="soft">{rows.length} of {data.netlist.length} connections, drawn from data/netlist.csv</span><button aria-pressed={whole} onClick={() => setWhole(!whole)}>Fit whole drawing</button></div>
+      <div className={"sheet" + (whole ? " fit" : "")} tabIndex={0} aria-label="Wiring drawing">
         <svg viewBox={`0 0 ${SIZE[0]} ${SIZE[1]}`} data-testid="schematic">
           {draw.wires.map((w: { row: unknown; colour: string; d: string; label?: Lab; labelA?: Lab }) => { const r = w.row as Net, l = live(r.net, d), on = l === "ON", same = row?.net === r.net;
             return <g key={r.id} className={"wire" + (same ? " lit" : "") + (on ? " live" : "")} data-row={r.id} data-net={r.net} data-from={r.from} data-to={r.to} tabIndex={0} role="button" aria-label={`${r.net}, ${r.from} to ${r.to}`} onMouseEnter={() => setSel(r.id)} onFocus={() => setSel(r.id)} onClick={() => setSel(r.id)}>
@@ -52,7 +52,7 @@ export function Wiring({ vehicle }: { vehicle: string }) {
           <tr><td>Lamps</td><td>Left {d.lampL ? "ON" : "off"}, right {d.lampR ? "ON" : "off"}</td></tr><tr><td>Triangle light</td><td>{lightWord[fw.triangle]}</td></tr>
           <tr><td>Health light</td><td data-testid="health" className={fw.health === 1 ? "ok" : "amber"}>{lightWord[fw.health]}</td></tr><tr><td>GPS</td><td>{fw.hasFix ? `fix, ${fw.sats} satellites` : "no fix"}</td></tr><tr><td>On air this hour</td><td className="num">{fmt(fw.duty * 100, 2)} %, limit 2.5 %</td></tr></tbody></table> : <p>{car.name} has no box in this test. Pick another vehicle.</p>}</section>
       {fw && d && <section className="panel stack"><h3>Break something</h3><p className="soft">These buttons change the vehicle, not the program. The firmware must notice by itself.</p>
-        <div className="faults"><Fault on={d.wireCut} kind={FAULT.POWER} a="Cut battery wire" b="Join battery wire" offv={-60} /><Fault on={d.cutL} kind={FAULT.LAMP_L} a="Cut left lamp wire" b="Join left lamp wire" /><Fault on={d.cutR} kind={FAULT.LAMP_R} a="Cut right lamp wire" b="Join right lamp wire" /><Fault on={d.sealBroken} kind={FAULT.SEAL} a="Break the seal" b="Repair the seal" /><Fault on={d.gpsUnplugged} kind={FAULT.GPS} a="Unplug GPS" b="Plug GPS in" /><Fault on={!d.engine && d.soc < 0.2} kind={FAULT.BATTERY} a="Low battery" b="Charge battery" onv={0.05} offv={0.9} extra={() => session.fault(FAULT.ENGINE, 1)} /><button onClick={() => { session.fault(FAULT.SELFTEST, 1); session.play(true); }}>Run self test</button></div>
+        <div className="faults">{fault(d.wireCut, FAULT.POWER, "Cut battery wire", "Join battery wire", 1, -60)}{fault(d.cutL, FAULT.LAMP_L, "Cut left lamp wire", "Join left lamp wire")}{fault(d.cutR, FAULT.LAMP_R, "Cut right lamp wire", "Join right lamp wire")}{fault(d.sealBroken, FAULT.SEAL, "Break the seal", "Repair the seal")}{fault(d.gpsUnplugged, FAULT.GPS, "Unplug GPS", "Plug GPS in")}{fault(!d.engine && d.soc < 0.2, FAULT.BATTERY, "Low battery", "Charge battery", 0.05, 0.9, () => session.fault(FAULT.ENGINE, 1))}<button onClick={() => { session.fault(FAULT.SELFTEST, 1); session.play(true); }}>Run self test</button></div>
         <h3>Black box log</h3><ol className="events" data-testid="log">{d.log.length ? [...d.log].reverse().map((l, i) => <li key={d.log.length - i}><b>{logWord[l.code]}</b> <span className="soft num">{fmt(l.volts, 1)} V</span></li>) : <li>Empty</li>}</ol></section>}
       <section className="panel stack"><h3>Last message {msg?.who}</h3>{msg && m ? <><p className="mono" data-testid="hex">{msg.hex.match(/../g)!.join(" ")}</p><p>{m.genuine ? "Security code is right. " : "Security code is wrong. "}A {classWord[m.vclass]}, {msgStateWord[m.state]}, at {m.lat.toFixed(5)}, {m.lon.toFixed(5)}, facing {fmt(m.heading, 0)} degrees at {fmt(m.kmh, 0)} km/h. Its trail has {m.trail.length} points behind it.</p></> : <p className="soft">No message yet. Run the road test.</p>}</section>
     </div>
