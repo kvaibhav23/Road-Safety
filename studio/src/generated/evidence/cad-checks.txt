@@ -1,0 +1,29 @@
+  ok    SANKET-4: no two of 43 parts overlap by more than 0.01 mm3 []
+  ok    SANKET-4: board has 1.00 mm free on every side (at least 0.8)
+  ok    SANKET-4: tallest part is 3.4 mm below the lid
+  ok    SANKET-4: GPS antenna is 1.4 mm above the parts under it
+  ok    SANKET-4: no metal above the GPS antenna
+  ok    SANKET-4: box is 62.0 x 50.0 x 22.0 mm plus lugs, all part sizes equal the data
+  ok    SANKET-4: STEP opens again with 49 of 49 solids, 81.42 x 166.00 x 29.00 mm outside, same as made
+  ok    SANKET-4 base: prints without support (longest bridge 2.0 mm)
+  ok    SANKET-4 lid (printed upside down): prints without support (longest bridge 0.0 mm)
+  ok    SANKET-4 pod shell (printed face down): prints without support (longest bridge 2.0 mm)
+  ok    SANKET-4: DXF opens again without errors (266 objects)
+CAD RESULT: ALL OK
+  ok    SANKET-2: no two of 43 parts overlap by more than 0.01 mm3 []
+  ok    SANKET-2: board has 3.00 mm free on every side (at least 0.8)
+  ok    SANKET-2: tallest part is 7.4 mm below the lid
+  ok    SANKET-2: GPS antenna is 5.4 mm above the parts under it
+  ok    SANKET-2: no metal above the GPS antenna
+  ok    SANKET-2: box is 68.0 x 56.0 x 28.0 mm plus lugs, all part sizes equal the data
+  ok    SANKET-2: STEP opens again with 49 of 49 solids, 104.00 x 193.00 x 61.49 mm outside, same as made
+  ok    SANKET-2 base: prints without support (longest bridge 3.0 mm)
+  ok    SANKET-2 lid (printed upside down): prints without support (longest bridge 0.0 mm)
+  ok    SANKET-2 pod shell (printed face down): prints without support (longest bridge 2.0 mm)
+  ok    SANKET-2: DXF opens again without errors (256 objects)
+CAD RESULT: ALL OK
+  ok    prototype box: 9 shop modules fit without touching []
+  ok    prototype base: prints without support (longest bridge 3.0 mm)
+  ok    prototype lid (printed upside down): prints without support (longest bridge 0.0 mm)
+CAD RESULT: ALL OK
+CAD RESULT: ALL OK

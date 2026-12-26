@@ -1,0 +1,5 @@
+WebAssembly build 1.0.0+a433498, run in Node v22.12.0. Made by: simulation, real firmware
+
+pass  message vectors match byte for byte (3 of 3)
+pass  scenarios S01 to S15 with five seeds: 75 of 75 pass
+pass  same measured values as the laptop build: 150 of 150
