@@ -1,0 +1,13 @@
+# NOT RUN by us: it needs a free Wokwi licence. See README.md in this folder.
+[wokwi]
+version = 1
+firmware = "../bin/sanket-sanket.bin"
+elf = "../../build/pio/sanket/firmware.elf"
+
+[[chip]]
+name = "sanket-gps"
+binary = "chips/sanket-gps.chip.wasm"
+
+[[chip]]
+name = "sanket-radio"
+binary = "chips/sanket-radio.chip.wasm"

@@ -55,7 +55,7 @@ def harness(kit):
 def connects():
     """One page for people who are not engineers"""
     t = lambda x, y, s, size=17, w="normal", c="#17231e", a="start": f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{w}" fill="{c}" text-anchor="{a}">{html.escape(s)}</text>'
-    o = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 720" width="1120" height="720" font-family="Helvetica"><rect width="1120" height="720" fill="#fff"/>', t(40, 48, "How SANKET connects to a vehicle", 28, "bold"), t(40, 78, "Four connections, whatever the vehicle. Each one is a coloured wire.")]
+    o = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 720" width="1120" height="720" font-family="Helvetica"><rect width="1120" height="720" fill="#fff"/>', t(40, 48, "How SANKET connects to a vehicle", 28, "bold"), t(40, 78, "The same few connections, whatever the vehicle.")]
     o.append('<rect x="440" y="250" width="240" height="170" rx="10" fill="#00593a"/>' + t(560, 318, "SANKET box", 26, "bold", "#fff", "middle") + t(560, 348, "hidden, label side up", 17, "normal", "#fff", "middle") + t(560, 374, "bolted to metal", 17, "normal", "#fff", "middle"))
     def item(x, y, w, title, lines, colours, path, tag):
         s = f'<path d="{path}" fill="none" stroke="#9aa8a2" stroke-width="{9 + 6 * (len(colours) - 1)}"/>'
@@ -77,8 +77,10 @@ def pdf(name):
     from reportlab.pdfgen import canvas
     from svglib.svglib import svg2rlg
     g = svg2rlg(str(D / f"{name}.svg")); page = landscape(A3 if name != "how-it-connects" else A4); m = 28
-    s = min((page[0] - 2 * m) / g.width, (page[1] - 2 * m) / g.height); g.scale(s, s)
-    c = canvas.Canvas(str(D / f"{name}.pdf"), pagesize=page, invariant=1); c.setTitle(f"SANKET {name}"); renderPDF.draw(g, c, (page[0] - g.width * s) / 2, (page[1] - g.height * s) / 2); c.save()
+    top = 34 if name.startswith('harness') else 0; s = min((page[0] - 2 * m) / g.width, (page[1] - 2 * m - top) / g.height); g.scale(s, s)
+    c = canvas.Canvas(str(D / f"{name}.pdf"), pagesize=page, invariant=1); c.setTitle(f"SANKET {name}"); renderPDF.draw(g, c, (page[0] - g.width * s) / 2, (page[1] - top - g.height * s) / 2)
+    if top: k = name[-2:]; c.setFont('Helvetica-Bold', 18); c.drawString(m, page[1] - m - 14, f"SANKET harness {k}: {veh['kits'][k]['name']}")
+    c.save()
 
 
 def check():

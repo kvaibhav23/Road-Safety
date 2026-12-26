@@ -1,0 +1,1 @@
+{ "name": "SANKET radio", "author": "SANKET", "pins": ["NSS", "SCK", "MOSI", "MISO", "DIO0", "RESET", "GND", "VCC"] }

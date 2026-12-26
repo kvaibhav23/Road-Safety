@@ -1,0 +1,255 @@
+{
+ "version": 1,
+ "author": "SANKET",
+ "editor": "wokwi",
+ "parts": [
+  {
+   "type": "board-esp32-c3-devkitm-1",
+   "id": "esp",
+   "top": 0,
+   "left": 0,
+   "attrs": {}
+  },
+  {
+   "type": "chip-sanket-gps",
+   "id": "gps",
+   "top": 0,
+   "left": -260,
+   "attrs": {}
+  },
+  {
+   "type": "chip-sanket-radio",
+   "id": "radio",
+   "top": 140,
+   "left": -260,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-74hc595",
+   "id": "sr",
+   "top": 60,
+   "left": 260,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-led",
+   "id": "left",
+   "top": 0,
+   "left": 420,
+   "attrs": {
+    "color": "yellow",
+    "label": "Left"
+   }
+  },
+  {
+   "type": "wokwi-led",
+   "id": "right",
+   "top": 0,
+   "left": 470,
+   "attrs": {
+    "color": "yellow",
+    "label": "Right"
+   }
+  },
+  {
+   "type": "wokwi-resistor",
+   "id": "r1",
+   "top": 90,
+   "left": 420,
+   "attrs": {
+    "value": "220"
+   }
+  },
+  {
+   "type": "wokwi-resistor",
+   "id": "r2",
+   "top": 130,
+   "left": 470,
+   "attrs": {
+    "value": "220"
+   }
+  },
+  {
+   "type": "wokwi-resistor",
+   "id": "oe",
+   "top": 160,
+   "left": 180,
+   "attrs": {
+    "value": "10000"
+   }
+  }
+ ],
+ "connections": [
+  [
+   "gps:TX",
+   "esp:20",
+   "purple",
+   []
+  ],
+  [
+   "gps:VCC",
+   "esp:3V3",
+   "red",
+   []
+  ],
+  [
+   "gps:GND",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "gps:EN",
+   "sr:Q6",
+   "gray",
+   []
+  ],
+  [
+   "radio:NSS",
+   "esp:2",
+   "green",
+   []
+  ],
+  [
+   "radio:SCK",
+   "esp:4",
+   "blue",
+   []
+  ],
+  [
+   "radio:MISO",
+   "esp:5",
+   "orange",
+   []
+  ],
+  [
+   "radio:MOSI",
+   "esp:6",
+   "orange",
+   []
+  ],
+  [
+   "radio:DIO0",
+   "esp:7",
+   "green",
+   []
+  ],
+  [
+   "radio:RESET",
+   "sr:Q5",
+   "gray",
+   []
+  ],
+  [
+   "radio:VCC",
+   "esp:3V3",
+   "red",
+   []
+  ],
+  [
+   "radio:GND",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "sr:SHCP",
+   "esp:4",
+   "blue",
+   []
+  ],
+  [
+   "sr:DS",
+   "esp:6",
+   "orange",
+   []
+  ],
+  [
+   "sr:STCP",
+   "esp:9",
+   "green",
+   []
+  ],
+  [
+   "sr:OE",
+   "esp:10",
+   "green",
+   []
+  ],
+  [
+   "oe:1",
+   "esp:10",
+   "green",
+   []
+  ],
+  [
+   "oe:2",
+   "esp:3V3",
+   "red",
+   []
+  ],
+  [
+   "sr:MR",
+   "esp:3V3",
+   "red",
+   []
+  ],
+  [
+   "sr:VCC",
+   "esp:3V3",
+   "red",
+   []
+  ],
+  [
+   "sr:GND",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "sr:Q0",
+   "left:A",
+   "yellow",
+   []
+  ],
+  [
+   "left:C",
+   "r1:1",
+   "black",
+   []
+  ],
+  [
+   "r1:2",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "sr:Q1",
+   "right:A",
+   "yellow",
+   []
+  ],
+  [
+   "right:C",
+   "r2:1",
+   "black",
+   []
+  ],
+  [
+   "r2:2",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "esp:1",
+   "esp:GND.1",
+   "brown",
+   []
+  ]
+ ],
+ "serialMonitor": {
+  "display": "always"
+ }
+}

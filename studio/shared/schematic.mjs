@@ -102,9 +102,10 @@ export function svg(rows) {
   const t = (x, y, s, o = "") => `<text x="${x}" y="${y}" ${o}>${esc(s)}</text>`;
   let o = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SIZE[0]} ${SIZE[1]}" width="${SIZE[0]}" height="${SIZE[1]}" font-family="Helvetica" font-size="14"><rect width="${SIZE[0]}" height="${SIZE[1]}" fill="#ffffff"/>`;
   o += t(20, 30, "SANKET circuit, drawn from data/netlist.csv", 'font-size="20" font-weight="bold"');
+  const said = new Set();
   for (const w of wires) {
     o += `<path data-row="${w.row.id}" data-net="${esc(w.row.net)}" data-from="${esc(w.row.from)}" data-to="${esc(w.row.to)}" d="${w.d}" fill="none" stroke="${w.colour}" stroke-width="1.8"/>`;
-    for (const l of w.rail ? [w.label, w.labelA] : []) o += t(l.x, l.y, l.text, `text-anchor="${l.anchor}" fill="${w.colour}" font-size="12"`);
+    for (const l of (w.rail ? [w.label, w.labelA] : []).filter((q) => !said.has(q.x + "," + q.y) && said.add(q.x + "," + q.y))) o += t(l.x, l.y, l.text, `text-anchor="${l.anchor}" fill="${w.colour}" font-size="12"`);
   }
   for (const b of blocks) {
     o += `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" fill="#ffffff" stroke="${GROUP_COLOUR[b.group]}" stroke-width="2"/>` + t(b.x + 8, b.y + 20, (b.ref ? b.ref + " " : "") + b.title, `font-size="12.5" font-weight="bold" fill="${GROUP_COLOUR[b.group]}"`);

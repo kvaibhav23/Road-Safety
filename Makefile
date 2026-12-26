@@ -94,3 +94,15 @@ studio-test: studio-build   ## acceptance checks in the installed Chrome
 	@cd studio && node test/app.mjs
 
 .PHONY: one-core prove studio studio-build studio-test
+
+build/feed: $(CORE:firmware/core/%.cpp=build/o/core/%.o) build/o/host/feed.o
+	@$(CXX) $^ -o $@
+
+rehearse:                   ## the table test, without boxes: checks the test tool itself
+	@$(MAKE) -j$(JOBS) build/feed
+	@$(PY) tools/bench_test.py S01 --rehearse && $(PY) tools/bench_test.py S03 --rehearse && $(PY) tools/make_voices.py --check
+
+drawings: $(GEN)            ## schematic, six harness drawings, one-page overview, and their check
+	@$(PY) tools/gen_drawings.py
+
+.PHONY: rehearse drawings
