@@ -1,0 +1,27 @@
+{
+  "_about": "Road tests the simulator must ship with. 'expect' is what the test runner asserts. s = metres behind the hazard along the road, lane +1 = same direction, -1 = oncoming. All vehicles run the real firmware unless box=false. Type 'mixed' = random types from vehicles.yaml; 'mixed_cars_and_bikes' leaves out tractors and three-wheelers; 'attacker' sends messages signed with a wrong key, plus old recorded ones.",
+  "scenarios": [
+    {"id": "S01", "name": "Truck breaks down, car behind at 100", "road": "straight", "vehicles": [{"id": "T", "type": "truck", "event": "stop", "at_s": 0, "lane": 1}, {"id": "C", "type": "car_older", "s": 1100, "kmh": 100, "lane": 1}], "expect": {"C.first_voice_m": [380, 420], "C.second_voice_m": [190, 225], "C.stops_or_slows_below_kmh": 40, "T.lamps_on_within_s": 12}},
+    {"id": "S02", "name": "Same, on a bend of 800 m radius", "road": "curve_800", "copy_of": "S01", "expect": {"C.first_voice_m": [370, 425]}},
+    {"id": "S03", "name": "Oncoming car stays silent", "road": "straight", "vehicles": [{"id": "T", "type": "truck", "event": "stop", "lane": 1}, {"id": "O", "type": "car_older", "s": -1100, "kmh": 100, "lane": -1}], "expect": {"O.voices": 0}},
+    {"id": "S04", "name": "Car on a service road 32 m away stays silent", "road": "service_road_32", "vehicles": [{"id": "T", "type": "truck", "event": "stop", "lane": 1}, {"id": "X", "type": "car_older", "s": 1100, "kmh": 60, "lane": "service"}], "expect": {"X.voices": 0}},
+    {"id": "S05", "name": "Jam of 20 vehicles, one fast car arrives", "road": "straight", "vehicles": [{"id": "Q", "type": "mixed", "count": 20, "gap_m": 12, "event": "stopped", "lane": 1}, {"id": "C", "type": "car_older", "s": 1300, "kmh": 90, "lane": 1}], "expect": {"messages_per_s_max": 1.5, "last_vehicle_heard_min": 0.8, "C.first_voice_m": [330, 380]}},
+    {"id": "S06", "name": "Slow tractor at 18 km/h at night", "road": "straight", "vehicles": [{"id": "R", "type": "tractor", "kmh": 18, "lane": 1}, {"id": "C", "type": "car_older", "s": 1300, "kmh": 90, "lane": 1}], "expect": {"C.voices_min": 1, "C.clip": "SLOW_AHEAD", "R.lamps_on": false}},
+    {"id": "S07", "name": "Truck parks at a marked dhaba", "road": "straight", "vehicles": [{"id": "T", "type": "truck", "event": "stop_in_safe_place", "lane": 1}, {"id": "C", "type": "car_older", "s": 1100, "kmh": 90, "lane": 1}], "expect": {"T.messages": 0, "C.voices": 0}},
+    {"id": "S08", "name": "Motorcycle rider warned by buzzer", "road": "straight", "vehicles": [{"id": "T", "type": "truck", "event": "stop", "lane": 1}, {"id": "M", "type": "motorcycle", "s": 1000, "kmh": 70, "lane": 1}], "expect": {"M.first_voice_m": [260, 295], "M.sound": "BUZZER"}},
+    {"id": "S09", "name": "Broken-down scooter warns a car", "road": "straight", "vehicles": [{"id": "B", "type": "scooter", "event": "stop", "lane": 1}, {"id": "C", "type": "car_older", "s": 1100, "kmh": 80, "lane": 1}], "expect": {"C.first_voice_m": [300, 336], "B.lamps_stop_by_s": 1210}},
+    {"id": "S10", "name": "Only the truck has a box", "road": "straight", "vehicles": [{"id": "T", "type": "truck", "event": "stop", "lane": 1}, {"id": "C", "type": "car_older", "box": false, "s": 1100, "kmh": 90, "lane": 1}], "expect": {"T.lamps_on_within_s": 12, "C.voices": 0}},
+    {"id": "S11", "name": "Too close: truck brakes hard 120 m ahead", "road": "straight", "vehicles": [{"id": "T", "type": "truck", "event": "hard_brake", "s": 0, "kmh": 60, "lane": 1}, {"id": "C", "type": "car_older", "s": 120, "kmh": 100, "lane": 1}], "expect": {"record_only": true}, "note": "Known limit. Show honestly that the voice is too late here"},
+    {"id": "S12", "name": "Fake message is rejected", "road": "straight", "vehicles": [{"id": "A", "type": "attacker", "s": 0}, {"id": "C", "type": "car_older", "s": 900, "kmh": 90, "lane": 1}], "expect": {"C.voices": 0, "C.rejected_min": 1}},
+    {"id": "S13", "name": "Power wire cut", "road": "bench", "vehicles": [{"id": "T", "type": "truck", "event": "cut_power", "at_s": 20}], "expect": {"T.log_contains": "POWER_CUT", "T.health_light_after_return": "red_if_long_or_repeated"}},
+    {"id": "S14", "name": "Truck battery runs low while blinking", "road": "bench", "vehicles": [{"id": "T", "type": "truck", "event": "stop", "battery_ah": 10}], "expect": {"T.lamps_off_below_v": 23.6, "T.radio_still_on": true}},
+    {"id": "S15", "name": "Slow traffic inside a town", "road": "town", "vehicles": [{"id": "V", "type": "mixed_cars_and_bikes", "count": 15, "kmh_max": 35}], "expect": {"messages": 0, "voices": 0}}
+  ],
+  "batch_runs": {
+    "_about": "Run headless with GPS error (5 m, 1 sigma between two boxes) and random message loss. Expected shares come from the earlier Python study; allow +/-3 percentage points.",
+    "runs_each": 1000,
+    "warned_in_time_percent": {"clear": {"60": 100, "80": 100, "100": 99.8, "120": 99.9}, "trucks_between": {"60": 99.9, "80": 99.2, "100": 95.9, "120": 84.6}},
+    "message_heard_probability": {"clear": "0.95 / (1 + exp((d - 750) / 90))", "trucks_between": "0.70 / (1 + exp((d - 450) / 80))"},
+    "known_weak_spot": "Vehicle parked 18 m beside the road: about 65 % of main-road cars are warned wrongly. Report it, do not hide it"
+  }
+}

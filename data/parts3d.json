@@ -1,0 +1,31 @@
+{
+  "_about": "Product board and boxes. Units mm. PCB origin = lower-left corner of the board, z = 0 at the board's top face. x,y = lower-left corner of the part; size = [x, y, z]. side 'top' grows up, 'bottom' grows down. The CAD script and the 3D viewer must both read this file.",
+  "pcb": {"size": [56, 44, 1.6], "corner_radius": 3, "holes_mm": [[3, 3], [53, 3], [3, 41], [53, 41]], "hole_d": 2.4},
+  "boxes": {
+    "SANKET-4": {"outer": [62, 50, 22], "wall": 2, "corner_radius": 4, "sealing": "glued lid, resin-coated board", "lugs": {"size": [9, 16, 3], "bolt": "M5 break-off head"}},
+    "SANKET-2": {"outer": [68, 56, 28], "wall": 3, "corner_radius": 5, "sealing": "fully potted, IP67 target", "lugs": {"size": [9, 16, 4], "bolt": "M5 break-off head"}}
+  },
+  "clearance_below_pcb": 3.0,
+  "pods": {
+    "POD-L": {"outer": [40, 28, 14], "contains": ["7 LED triangle", "health LED"]},
+    "POD-B": {"outer": [40, 28, 14], "contains": ["7 LED triangle", "health LED", "95 dB buzzer 12 mm"], "mounts": "22-32 mm handlebar clamp or mirror-stem washer"}
+  },
+  "parts": [
+    {"ref": "U1", "name": "Brain: ESP32-C3-MINI-1", "side": "bottom", "at": [6, 26], "size": [16.6, 13.2, 2.4], "color": "#1f7a4d", "note": "Antenna end faces the board edge. Keep copper away under it"},
+    {"ref": "U3", "name": "868 MHz LoRa radio", "side": "bottom", "at": [26, 25], "size": [17, 16, 2.8], "color": "#2b6cb0", "note": "Antenna wire leaves at the edge"},
+    {"ref": "U2", "name": "GPS receiver: ATGM336H", "side": "bottom", "at": [6, 9], "size": [10.1, 9.7, 2.4], "color": "#6b46c1", "note": "Coax to the patch antenna"},
+    {"ref": "U6", "name": "Output expander: 74HC595", "side": "bottom", "at": [20, 11], "size": [10, 6.2, 1.8], "color": "#4a5568", "note": "All outputs off until firmware runs"},
+    {"ref": "U5", "name": "Amplifier: PAM8403", "side": "bottom", "at": [34, 11], "size": [10, 6.2, 1.8], "color": "#b7791f", "only": "SANKET-4"},
+    {"ref": "U4", "name": "Power converter: XL7015", "side": "top", "at": [6, 6], "size": [6.6, 10, 2.4], "color": "#c05621"},
+    {"ref": "L1", "name": "Power inductor", "side": "top", "at": [14, 5], "size": [12, 12, 7], "color": "#2d3748"},
+    {"ref": "C1a", "name": "Hold-up capacitor 470 uF 50 V", "side": "top", "at": [6, 30], "size": [20, 10, 10], "color": "#2c5282", "shape": "cylinder-x"},
+    {"ref": "C1b", "name": "Hold-up capacitor 470 uF 50 V", "side": "top", "at": [6, 19], "size": [20, 10, 10], "color": "#2c5282", "shape": "cylinder-x"},
+    {"ref": "Q1", "name": "Left lamp switch: IRF4905S", "side": "top", "at": [28, 5], "size": [10.2, 15, 4.7], "color": "#1a202c"},
+    {"ref": "Q2", "name": "Right lamp switch: IRF4905S", "side": "top", "at": [39.5, 5], "size": [10.2, 15, 4.7], "color": "#1a202c"},
+    {"ref": "D1", "name": "Surge guard: SMCJ33A", "side": "top", "at": [28, 21.5], "size": [8, 6, 2.4], "color": "#718096"},
+    {"ref": "K1", "name": "Speaker changeover relay", "side": "top", "at": [28, 32], "size": [15, 7.5, 9.5], "color": "#ecc94b", "only": "SANKET-4"},
+    {"ref": "J1", "name": "Wire exit block", "side": "top", "at": [45, 21.5], "size": [8, 16, 8], "color": "#a0aec0", "note": "Wires are soldered and glued. No connector on the outside"},
+    {"ref": "AE2", "name": "GPS patch antenna (glued under the lid)", "side": "lid", "at": [28, 3], "size": [25, 25, 4], "color": "#ed8936", "note": "Must face the sky. Keep metal away from above it"}
+  ],
+  "layers_for_exploded_view": ["lid", "AE2", "top parts", "pcb", "bottom parts", "base", "bracket and bolts", "harness", "pod"]
+}

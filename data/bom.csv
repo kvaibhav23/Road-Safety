@@ -1,0 +1,13 @@
+ref,part,prototype_part,product_part,qty_sanket4,qty_sanket2,price_inr_each,price_basis,where_seen
+U1,Brain,ESP32-C3 SuperMini,ESP32-C3-MINI-1-N4,1,1,254,listing,Robocraze
+U2,GPS receiver with patch antenna,NEO-6M module,ATGM336H-5N31 + 25x25x4 patch,1,1,260,listing,IndiaMART (Robotrox)
+U3,868 MHz LoRa radio,RFM95W 868 MHz,LLCC68 or SX1276 868 MHz module,1,1,400,listing,IndiaMART (Omatom)
+U4,Power converter 5-80 V in 5 V out,XL7015 module,XL7015E1 + 12x12x7 inductor,1,1,57,listing,Robocraze
+U5,Amplifier,PAM8403 module,PAM8403D,1,0,20,listing,Probots
+K1,Speaker changeover relay and stereo lead,5 V DPDT relay 2 A,DPDT 2 A 15x7.5x9.5,1,0,60,estimate,any electronics shop
+Q1Q2,Two lamp switches,2 x 5 V relay board,2 x IRF4905S P-MOSFET,1,1,90,listing,MakerBazar (2 x 45)
+MISC,"74HC595, capacitors, SMCJ33A, seal loop, resistors, fuse",through-hole,SMD,1,1,65,estimate,any electronics shop
+POD-L,Light pod and cable,3D print + 7 LEDs,moulded 40x28x14,1,0,50,estimate,3D print shop
+POD-B,Light and buzzer pod and cable,3D print + 7 LEDs + 95 dB buzzer,moulded 40x28x14 IP67,0,1,70,estimate,3D print shop
+BOX-4,"Sealed box, bracket, break-off bolts, wires",3D print + steel strip,moulded 62x50x22,1,0,150,estimate,3D print shop
+BOX-2,"Waterproof box, strap plate, break-off bolts, wires, resin",3D print + resin,moulded 68x56x28 IP67,0,1,160,estimate,3D print shop

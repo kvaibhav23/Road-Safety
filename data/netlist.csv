@@ -1,0 +1,64 @@
+net,from,to,note
+VBAT_IN,HARNESS.RED,F1.1,Battery + from the vehicle. F1 is in the harness within 150 mm of the battery
+VBAT_F,F1.2,U4.VIN,After the fuse
+VBAT_F,F1.2,D1.K,SMCJ33A surge guard to GND
+VBAT_F,F1.2,Q1.S,Left lamp switch source
+VBAT_F,F1.2,Q2.S,Right lamp switch source
+VBAT_F,F1.2,R1.1,Battery sense divider top (150k)
+VBAT_F,F1.2,C1.P,Hold-up capacitor (2 x 470 uF 50 V) after a series diode in U4 input path
+GND,HARNESS.BLACK,U4.GND,Vehicle body earth. One star point on the board
+GND,U4.GND,D1.A,
+GND,U4.GND,C1.N,
+GND,U4.GND,U1.GND,
+GND,U4.GND,U2.GND,
+GND,U4.GND,U3.GND,
+GND,U4.GND,U5.GND,
+GND,U4.GND,U6.GND,
+GND,U4.GND,K1.COIL_N,Through transistor Q3
+GND,U4.GND,POD.GND,
+GND,U4.GND,R2.2,Battery sense divider bottom (10k)
+5V,U4.VOUT,U1.5V,ESP32-C3 board makes 3V3 from this
+5V,U4.VOUT,U5.VCC,Amplifier
+5V,U4.VOUT,K1.COIL_P,Speaker changeover relay coil
+5V,U4.VOUT,POD.5V,Light pod supply through a 1N4148 (drops to 4.3 V so 3.3 V data is read correctly)
+3V3,U1.3V3,U2.VCC,GPS
+3V3,U1.3V3,U3.VCC,Radio. NEVER 5 V
+3V3,U1.3V3,U6.VCC,Shift register
+VBAT_SENSE,R1.2,U1.GPIO0,Divider 1/16: 36 V reads 2.25 V
+VBAT_SENSE,R1.2,R2.1,
+SEAL,POD.SEAL,U1.GPIO1,Seal loop runs through pod cable and bracket. Broken = high
+SEAL_RET,HARNESS.SEAL_LOOP,POD.SEAL_RET,Return leg through the bracket bolt hole to GND
+RADIO_CS,U1.GPIO2,U3.NSS,10k pull-up (GPIO2 is a boot pin and must be high)
+LAMP_SENSE,Q1.D,R3.1,Lamp wire check through 100k
+LAMP_SENSE,Q2.D,R4.1,Lamp wire check through 220k (different value so left and right can be told apart)
+LAMP_SENSE_ADC,R3.2,U1.GPIO3,Joined node with 10k to GND and 3V6 clamp
+LAMP_SENSE_ADC,R4.2,U1.GPIO3,
+SPI_SCK,U1.GPIO4,U3.SCK,
+SPI_SCK,U1.GPIO4,U6.SRCLK,Shared with the shift register
+SPI_MISO,U3.MISO,U1.GPIO5,
+SPI_MOSI,U1.GPIO6,U3.MOSI,
+SPI_MOSI,U1.GPIO6,U6.SER,Shared with the shift register
+RADIO_IRQ,U3.DIO0,U1.GPIO7,
+POD_DATA,U1.GPIO8,POD.DIN,Addressable LEDs. 10k pull-up (boot pin)
+SR_LATCH,U1.GPIO9,U6.RCLK,10k pull-up (boot pin)
+SR_OE_N,U1.GPIO10,U6.OE_N,10k pull-up. ALL OUTPUTS OFF until firmware is running
+GPS_TX,U2.TX,U1.GPIO20,NMEA 9600 baud
+AUDIO_PWM,U1.GPIO21,U5.IN,Through RC filter 1k / 10 nF and 1 uF
+LAMP_L_CTL,U6.Q0,Q1.G,Through NPN level shifter. 10k gate to source and 12 V zener clamp
+LAMP_R_CTL,U6.Q1,Q2.G,Same circuit
+SPK_SEL,U6.Q2,K1.COIL_N,Drives Q3. Off = car stereo connected
+BUZZER,U6.Q3,POD.BUZZER,SANKET-2 only. Through NPN
+AMP_EN,U6.Q4,U5.EN,Mute when idle
+RADIO_RST,U6.Q5,U3.RESET,10k pull-up. Low = reset
+GPS_PWR,U6.Q6,U2.EN,High = GPS on
+HAZ_PULSE,U6.Q7,HARNESS.BLUE,Open-collector pulse to the hazard button wire. For new cars whose lamps are computer controlled
+LAMP_LEFT,Q1.D,HARNESS.YELLOW,Left indicator wire
+LAMP_RIGHT,Q2.D,HARNESS.GREEN,Right indicator wire
+AMP_OUT_P,U5.OUT_P,K1.NO1,
+AMP_OUT_N,U5.OUT_N,K1.NO2,
+STEREO_P,HARNESS.STEREO_P,K1.NC1,From the car stereo
+STEREO_N,HARNESS.STEREO_N,K1.NC2,From the car stereo. Never join this to GND
+SPK_P,K1.COM1,HARNESS.SPEAKER_P,To the driver-side front speaker
+SPK_N,K1.COM2,HARNESS.SPEAKER_N,To the driver-side front speaker
+ANT_868,U3.ANT,AE1.1,82 mm wire or helical antenna
+ANT_GPS,U2.RF_IN,AE2.1,25 x 25 mm patch facing the sky

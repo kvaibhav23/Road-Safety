@@ -1,0 +1,81 @@
+# SANKET: single source of truth for every number used by firmware, simulator, CAD viewer and docs.
+# Generate C++ (constants.h) and TypeScript (constants.ts) from this file. Never type these numbers by hand elsewhere.
+version: 1
+
+detect:                     # "my vehicle has stopped or slowed"
+  slow_speed_kmh: 20        # below this = slow
+  slow_hold_s: 2            # for this long
+  highway_speed_kmh: 40     # must have been above this ...
+  highway_memory_s: 300     # ... within this time, else we are in a town and stay silent
+  stopped_speed_kmh: 3      # below this = stopped
+  lamps_after_stopped_s: 10 # start blinking after this
+  hard_brake_ms2: 5         # blink at once above this deceleration
+  possible_breakdown_s: 600 # still there after this = "possible breakdown"
+  move_off_speed_kmh: 25    # above this for move_off_hold_s = back to DRIVING
+  move_off_hold_s: 3
+  slow_classes: [TRACTOR, THREE_WHEELER]   # they never reach 40 km/h, so the highway rule is skipped for them
+  slow_class_sleep_s: 3600  # ... but they go quiet after this long parked with the engine off
+  safe_place_radius_m: 60   # dhaba, pump, toll, lay-by: no messages inside this radius
+
+radio:
+  band_mhz: [865, 868]
+  centre_mhz: 866.0
+  modulation: LoRa
+  spreading_factor: 7
+  bandwidth_khz: 125
+  coding_rate: "4/5"
+  preamble_symbols: 8
+  tx_power_dbm: 14          # 25 mW
+  payload_bytes: 30
+  airtime_ms: 71.9          # computed, checked by tools/check_pack.py
+  period_s: 3.0
+  jitter: 0.1               # +/-10 % on every period, so boxes do not stay in step
+  duty_limit: 0.025
+  duty_window_s: 3600       # airtime is counted over one hour, the usual way in the EN 300 220 standard; confirm for India
+  fallback_period_s: 7.2    # used if the authority puts the device in the 1 % class
+  queue_silence_s: 10       # stay quiet if a vehicle behind me on my path was heard within this time
+  queue_distance_m: 200
+  listen_before_talk: true
+
+trail:                      # path the sender has just driven, sent inside the message
+  distances_m: [100, 220, 380, 600, 900]
+  unit_m: 8                 # one int8 step
+
+alert:                      # "should I warn my driver?"  ALL must be true
+  lateral_limit_m: 20
+  heading_limit_deg: 35
+  min_own_speed_kmh: 50
+  min_closing_kmh: 30
+  first_voice_s: 15         # distance / own speed
+  second_voice_s: 8
+  min_margin_m: 40          # also warn if distance < stopping distance + this
+  clear_speed_kmh: 40       # stop the alert once own speed is below this
+  max_message_age_s: 10
+  repeat_s: 4
+
+stopping_distance:          # used in docs, simulator overlays and tests
+  reaction_s: 2.0
+  braking_ms2: 3.0
+
+gps:
+  update_hz: 1
+  baud: 9600
+  no_fix_fault_s: 600
+
+battery:                    # lamp cut-off so the vehicle can still start
+  detect_24v_above_v: 18
+  lamp_cutoff_12v: 11.8
+  lamp_cutoff_12v_two_wheeler: 12.0
+  lamp_cutoff_24v: 23.6
+  engine_running_12v: 13.2
+  engine_running_24v: 26.4
+
+lamps:
+  flashes_per_minute: 75
+  duty: 0.5
+  two_wheeler_max_blink_s: 1200   # small battery: 20 minutes, then radio only
+
+audio:
+  sample_rate_hz: 16000
+  codec: ima-adpcm
+  clip_max_s: 2.5

@@ -1,0 +1,9 @@
+.toolchains/
+.venv/
+build/
+node_modules/
+dist/
+.pio/
+__pycache__/
+.DS_Store
+*.pyc

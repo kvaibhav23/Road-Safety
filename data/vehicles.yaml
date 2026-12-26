@@ -1,0 +1,155 @@
+# Which box, which kit and where it goes, for every kind of vehicle on Indian roads.
+# "usual" means the common place on most models. The fitter confirms it on the actual vehicle.
+models:
+  SANKET-4: {box: "62 x 50 x 22 mm, hidden", pod: POD-L, voice: "vehicle's own speakers", for: "closed vehicles with a cabin"}
+  SANKET-2: {box: "68 x 56 x 28 mm, waterproof", pod: POD-B, voice: "95 dB buzzer patterns and light", for: "open vehicles"}
+
+kits:
+  K1: {name: Car and van, voltage: 12, fuse_a: 15, wire_mm2: 1.5, extra: "stereo lead (ISO plug or model adapter)", minutes: 60}
+  K2: {name: Truck and bus, voltage: 24, fuse_a: 15, wire_mm2: 1.5, extra: "stereo lead, 5 m loom", minutes: 60}
+  K3: {name: Tractor, voltage: 12, fuse_a: 15, wire_mm2: 1.5, extra: "plastic cover for metal dashboards", minutes: 45}
+  K4: {name: Motorcycle, voltage: 12, fuse_a: 7.5, wire_mm2: 0.75, extra: "handlebar clamp, zip-tie loom", minutes: 30}
+  K5: {name: Scooter and moped, voltage: 12, fuse_a: 7.5, wire_mm2: 0.75, extra: "mirror-stem washer mount", minutes: 30}
+  K6: {name: Electric and three-wheeler, voltage: 12, fuse_a: 7.5, wire_mm2: 0.75, extra: "tap for the 12 V converter output", minutes: 40}
+
+vehicles:
+  - id: car_older
+    name: Car, SUV or van with a normal indicator relay
+    model: SANKET-4
+    kit: K1
+    power: "12 V battery +, usual: under the bonnet. Tap at the fuse box if easier"
+    lamps: {mode: DIRECT, count: 4, watt_each: 21, side: "2 x 5 W"}
+    lamp_tap: "indicator wires behind the dashboard or at the hazard switch plug"
+    box_at: "on a metal bracket under the plastic dashboard top, near the instrument cluster"
+    pod_at: "dashboard top, near the odometer"
+    voice: "driver-side front speaker, through the stereo plug"
+  - id: car_newer
+    name: Car whose lamps are computer controlled (hazard button is a push-and-release button)
+    model: SANKET-4
+    kit: K1
+    power: "12 V battery +"
+    lamps: {mode: HAZ_PULSE, count: 4, watt_each: 21}
+    lamp_tap: "BLUE wire to the hazard button signal. Yellow and green only listen"
+    box_at: "same as car_older"
+    pod_at: "same as car_older"
+    voice: "driver-side front speaker, through a model-specific adapter lead"
+    caution: "Do not feed power into lamp wires here. It can set a fault code. Test one car of each model first"
+  - id: car_electric
+    name: Electric car
+    model: SANKET-4
+    kit: K1
+    power: "the small 12 V battery only"
+    lamps: {mode: HAZ_PULSE}
+    box_at: "same as car_older"
+    pod_at: "same as car_older"
+    voice: "driver-side front speaker"
+    caution: "Never open or touch orange high-voltage cables or the main battery"
+  - id: pickup_lcv
+    name: Pickup and small goods vehicle
+    model: SANKET-4
+    kit: K1
+    power: "12 V battery +, usual: beside the frame or under the seat"
+    lamps: {mode: DIRECT, count: 4, watt_each: 21}
+    box_at: "behind the dashboard panel"
+    pod_at: "dashboard top"
+    voice: "stereo speaker. If there is no stereo, use POD-B"
+  - id: truck
+    name: Truck and trailer
+    model: SANKET-4
+    kit: K2
+    power: "24 V battery +, usual: on the frame. Tap inside the cab at the fuse box"
+    lamps: {mode: DIRECT, count: 6, watt_each: 21}
+    lamp_tap: "indicator wires at the fuse box or hazard switch, so the trailer lamps blink too"
+    box_at: "metal bracket behind the dashboard panel, under a plastic cover"
+    pod_at: "dashboard, in front of the driver"
+    voice: "cab speaker. If there is no stereo, use POD-B"
+  - id: bus
+    name: Bus
+    model: SANKET-4
+    kit: K2
+    power: "24 V, driver's fuse box"
+    lamps: {mode: DIRECT, count: 6, watt_each: 21}
+    box_at: "behind the driver's panel"
+    pod_at: "driver's dashboard"
+    voice: "driver-side speaker only, not the passenger speakers"
+  - id: tractor
+    name: Tractor, with or without trolley
+    model: SANKET-2
+    kit: K3
+    power: "12 V battery +"
+    lamps: {mode: DIRECT, count: 4, watt_each: 21}
+    lamp_tap: "at the 7-pin trailer socket feed, so the trolley lamps blink too"
+    box_at: "under the plastic meter panel. Metal blocks GPS"
+    pod_at: "beside the meter panel"
+    voice: "buzzer. The engine is loud, so the light matters more"
+  - id: motorcycle
+    name: Motorcycle
+    model: SANKET-2
+    kit: K4
+    power: "12 V battery +, usual: under the seat or behind a side panel"
+    lamps: {mode: DIRECT, count: 4, watt_each: 10}
+    lamp_tap: "indicator wires near the flasher relay, usual: under the seat or tank"
+    box_at: "under the seat, strapped to the frame, label side up. Never under a metal tank or grab rail"
+    pod_at: "handlebar clamp beside the meter"
+    voice: "buzzer pattern and red light. No speech"
+  - id: scooter
+    name: Petrol scooter
+    model: SANKET-2
+    kit: K5
+    power: "12 V battery +, usual: under the floorboard, seat or front apron"
+    lamps: {mode: DIRECT, count: 4, watt_each: 10}
+    box_at: "inside the plastic front apron or under the seat rim. Plastic body, so GPS works well"
+    pod_at: "mirror stem"
+    voice: "buzzer and light"
+  - id: moped
+    name: Moped and small utility two-wheeler
+    model: SANKET-2
+    kit: K5
+    power: "12 V battery +. Models with no battery or with 6 V cannot use SANKET"
+    lamps: {mode: DIRECT, count: 4, watt_each: 10}
+    box_at: "under the seat"
+    pod_at: "handlebar or mirror stem"
+    voice: "buzzer and light"
+  - id: escooter
+    name: Electric scooter
+    model: SANKET-2
+    kit: K6
+    power: "output of the 12 V converter that feeds the lamps. Prefer a point that stays live with the key off"
+    lamps: {mode: DIRECT, count: 4, watt_each: 3}
+    box_at: "front apron or under the seat rim, away from the main battery"
+    pod_at: "mirror stem"
+    voice: "buzzer and light"
+    caution: "Never connect to the 48 to 72 V main battery. If 12 V dies with the key, the warning works only while the key is on"
+  - id: auto_rickshaw
+    name: Auto-rickshaw (petrol, CNG, diesel)
+    model: SANKET-2
+    kit: K6
+    power: "12 V battery +, usual: under the driver or rear seat"
+    lamps: {mode: DIRECT, count: 4, watt_each: 10}
+    box_at: "behind the front plastic panel, below the windscreen"
+    pod_at: "beside the meter"
+    voice: "buzzer and light"
+  - id: e_rickshaw
+    name: E-rickshaw and electric goods three-wheeler
+    model: SANKET-2
+    kit: K6
+    power: "output of the 48 V to 12 V converter"
+    lamps: {mode: DIRECT, count: 4, watt_each: 10}
+    box_at: "behind the front panel"
+    pod_at: "beside the meter"
+    voice: "buzzer and light"
+    caution: "Never connect to the 48 V battery directly"
+
+not_supported:
+  - "Vehicles with no battery or a 6 V system"
+  - "Bicycles, animal carts and hand carts (no power)"
+
+wire_colours:
+  RED: "battery +, through the fuse"
+  BLACK: "vehicle body earth"
+  YELLOW: "left indicator"
+  GREEN: "right indicator"
+  BLUE: "hazard button signal, newer cars only"
+  WHITE_and_WHITE_BLACK: "to the driver-side speaker, + and -"
+  GREY_and_GREY_BLACK: "from the stereo, + and -"
+  THIN_BROWN: "seal loop through the bracket bolt"
