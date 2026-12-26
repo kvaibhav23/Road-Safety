@@ -9,3 +9,5 @@ Before, alert.first_voice_s as in the project:
 PASS  2  first voice at 100 km/h follows alert.first_voice_s (15 s): 414.1 m, 15 s of driving is 417 m
 PASS  2  first voice at 100 km/h, 100 other approaches: average 401 m, from 382 to 422 m
 After, alert.first_voice_s = 10:
+PASS  2  first voice at 100 km/h follows alert.first_voice_s (10 s): 247.4 m, 10 s of driving is 278 m
+PASS  2  first voice at 100 km/h, 100 other approaches: average 260 m, from 235 to 277 m
