@@ -18,7 +18,7 @@ PASS  9  kit filter hides unused wires: {"K1":62,"K2":61,"K3":49,"K4":49,"K5":49
 PASS  10  Cut left lamp wire: LAMP_L_OPEN: log "LAMP_L_OPEN 14.1 VSTART 14.1 V", health light red
 PASS  10  Cut right lamp wire: LAMP_R_OPEN: log "LAMP_R_OPEN 14.1 VSTART 14.1 V", health light red
 PASS  10  Break the seal: SEAL_OPEN: log "SEAL_OPEN 14.1 VSTART 14.1 V", health light red
-FAIL  10  Unplug GPS: GPS_LOST: log "GPS_LOST 14.1 VSTART 14.1 V", health light dark, no power
+PASS  10  Unplug GPS: GPS_LOST: log "GPS_LOST 14.1 VSTART 14.1 V", health light red
 PASS  10  Low battery: LOW_BATTERY: log "LOW_BATTERY 11.8 VSTART 14.1 V", health light green
 PASS  10  Cut battery wire: POWER_CUT: log "POWER_CUT 0.0 VSTART 14.1 V", health light dark, no power
 PASS  10  after the power returns the box starts again
@@ -27,6 +27,6 @@ PASS  12  each card prints on one page: 13 of 13
 PASS  12  Test this vehicle opens the road test
 PASS  13  works with the network off: no outside requests
 PASS  15  no text under 14 px and no sideways scroll at 1366 x 768
-PASS  16  40 vehicles at normal speed: 42 vehicles, 60 frames per second, 3 ms of computing per second of road time
-PASS  17  guided demo runs to the end: 88 s, ends with: without "Crash: hits the vehicle ahead at 91 km/h", with "Speed 30 km/h, 121 m to go. First voice at 414 m"
-RESULT SOME FAILED (29 of 30)
+PASS  16  40 vehicles at normal speed: 42 vehicles, 60 frames per second, 2 ms of computing per second of road time
+PASS  17  guided demo runs to the end: 86 s, ends with: without "Crash: hits the vehicle ahead at 91 km/h", with "Speed 30 km/h, 121 m to go. First voice at 414 m"
+RESULT ALL OK (30 of 30)
