@@ -55,8 +55,8 @@ void VehicleState::onFix(const Fix& f, const Config& c) {
   }
   if (state_ == State::SAFE || state_ == State::SLEEP) state_ = State::DRIVING;
 
-  if (state_ != State::DRIVING && fast_ && t - fastSince_ >= uint32_t(k::detect::move_off_hold_s) * 1000) state_ = State::DRIVING;
-  if (state_ == State::DRIVING && slow_ && t - slowSince_ >= uint32_t(k::detect::slow_hold_s) * 1000 && (highway_ || slowClass(c))) state_ = State::SLOW;
+  if (state_ != State::DRIVING && fast_ && t - fastSince_ + tune::kFixJitterMs >= uint32_t(k::detect::move_off_hold_s) * 1000) state_ = State::DRIVING;
+  if (state_ == State::DRIVING && slow_ && t - slowSince_ + tune::kFixJitterMs >= uint32_t(k::detect::slow_hold_s) * 1000 && (highway_ || slowClass(c))) state_ = State::SLOW;
   if (state_ == State::SLOW && v < k::detect::stopped_speed_kmh) { state_ = State::STOPPED; stoppedAt_ = t; }
   // Creeping forward again: back to SLOW, so the lamps never blink while moving
   if (stopped() && movingFixes_ >= 2) state_ = State::SLOW;

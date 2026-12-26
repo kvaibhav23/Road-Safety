@@ -2,7 +2,7 @@
 #pragma once
 #include "alert.h"
 #include "faults.h"
-#include "hal.h"
+#include "sanket_hal.h"
 #include "lamps.h"
 #include "nmea.h"
 #include "sender.h"

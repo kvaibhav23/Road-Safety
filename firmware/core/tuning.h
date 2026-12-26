@@ -12,6 +12,7 @@ constexpr double kJumpM = 100;              // spec/04 rule 2
 constexpr int kPeers = 16;                  // other vehicles remembered at once
 constexpr uint32_t kPeerKeepMs = 30000;     // forget a vehicle not heard for this long
 constexpr uint32_t kFixFreshMs = 3000;      // a new alert needs a GPS fix newer than this
+constexpr uint32_t kFixJitterMs = 200;       // GPS readings come 1 s apart, give or take: 1.99 s counts as 2 s
 constexpr uint32_t kBlindMs = 10000;        // GPS lost during an alert: carry on from the last speed for this long
 constexpr uint32_t kBurstGapMs = 700;       // spec/04: three messages 0.7 s apart
 constexpr int kBurstCount = 3;

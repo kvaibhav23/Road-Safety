@@ -1,6 +1,6 @@
 // GPS, lamp wire, seal, power cut, and the health light. Also the log ring that every target stores.
 #pragma once
-#include "hal.h"
+#include "sanket_hal.h"
 #include "tuning.h"
 #include "types.h"
 namespace sanket {

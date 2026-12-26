@@ -1,6 +1,6 @@
 // Hazard lamps: flash timing, the two wiring modes, battery cut-off.
 #pragma once
-#include "hal.h"
+#include "sanket_hal.h"
 #include "types.h"
 namespace sanket {
 class Lamps {

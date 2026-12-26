@@ -1,6 +1,6 @@
 // Turns a clip into speech (SANKET-4) or a buzzer pattern (SANKET-2). Warnings always win over information.
 #pragma once
-#include "hal.h"
+#include "sanket_hal.h"
 #include "types.h"
 namespace sanket {
 class Sound {

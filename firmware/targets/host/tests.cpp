@@ -150,6 +150,12 @@ TEST_CASE("states: driving, slow, stopped, possible breakdown, driving again") {
   x.kmh = 30; x.run(2); CHECK(x.st().state == State::SLOW); x.run(3); CHECK(x.st().state == State::DRIVING);
 }
 
+TEST_CASE("GPS readings that come a little early do not cost a second") {
+  Bench x; x.begin(); x.kmh = 60; x.run(5); REQUIRE(x.ms % 1000 == 0);
+  auto fix = [&](double v, uint32_t after) { for (uint32_t i = 0; i < after / 20; i++) { x.ms += 20; x.box.tick(); } x.utc++; x.gps += sim::nmeaSentences(x.lat, x.lon, v, 0, true, x.utc, 9, true); x.box.tick(); };
+  fix(15, 980); fix(12, 980); CHECK(x.st().state == State::DRIVING); fix(8, 980); CHECK(x.st().state == State::SLOW);       // 1.96 s after the first slow reading
+}
+
 TEST_CASE("a car that was never fast stays silent, a tractor does not need the highway test") {
   Bench car; car.begin(); car.kmh = 30; car.run(60); car.kmh = 0; car.run(60); CHECK(car.out.empty()); CHECK(car.st().state == State::DRIVING);
   Bench old; old.begin(); old.kmh = 60; old.run(10); old.kmh = 30; old.run(310); old.kmh = 0; old.run(20); CHECK(old.out.empty());   // fast, but more than 5 minutes ago

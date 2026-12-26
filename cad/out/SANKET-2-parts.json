@@ -1,0 +1,690 @@
+[
+ {
+  "name": "BASE",
+  "label": "Box base",
+  "layer": "base",
+  "color": "#3d4852",
+  "size": [
+   86.0,
+   56.01,
+   25.01
+  ],
+  "center": [
+   28.0,
+   22.0,
+   4.9
+  ]
+ },
+ {
+  "name": "LID",
+  "label": "Lid, label side",
+  "layer": "lid",
+  "color": "#52606d",
+  "size": [
+   68.03,
+   56.03,
+   4.62
+  ],
+  "center": [
+   28.0,
+   22.0,
+   18.1
+  ]
+ },
+ {
+  "name": "PCB",
+  "label": "Circuit board",
+  "layer": "pcb",
+  "color": "#14532d",
+  "size": [
+   56.02,
+   44.02,
+   1.62
+  ],
+  "center": [
+   28.0,
+   22.0,
+   -0.8
+  ]
+ },
+ {
+  "name": "U1",
+  "label": "Brain: ESP32-C3-MINI-1",
+  "layer": "bottom parts",
+  "color": "#1f7a4d",
+  "size": [
+   16.6,
+   13.2,
+   2.4
+  ],
+  "center": [
+   14.3,
+   32.6,
+   -2.8
+  ]
+ },
+ {
+  "name": "U3",
+  "label": "868 MHz LoRa radio",
+  "layer": "bottom parts",
+  "color": "#2b6cb0",
+  "size": [
+   17.0,
+   16.0,
+   2.8
+  ],
+  "center": [
+   34.5,
+   33.0,
+   -3.0
+  ]
+ },
+ {
+  "name": "U2",
+  "label": "GPS receiver: ATGM336H",
+  "layer": "bottom parts",
+  "color": "#6b46c1",
+  "size": [
+   10.1,
+   9.7,
+   2.4
+  ],
+  "center": [
+   11.05,
+   13.85,
+   -2.8
+  ]
+ },
+ {
+  "name": "U6",
+  "label": "Output expander: 74HC595",
+  "layer": "bottom parts",
+  "color": "#4a5568",
+  "size": [
+   10.0,
+   6.2,
+   1.8
+  ],
+  "center": [
+   25.0,
+   14.1,
+   -2.5
+  ]
+ },
+ {
+  "name": "U4",
+  "label": "Power converter: XL7015",
+  "layer": "top parts",
+  "color": "#c05621",
+  "size": [
+   6.6,
+   10.0,
+   2.4
+  ],
+  "center": [
+   9.3,
+   11.0,
+   1.2
+  ]
+ },
+ {
+  "name": "L1",
+  "label": "Power inductor",
+  "layer": "top parts",
+  "color": "#2d3748",
+  "size": [
+   12.0,
+   12.0,
+   7.0
+  ],
+  "center": [
+   20.0,
+   11.0,
+   3.5
+  ]
+ },
+ {
+  "name": "C1a",
+  "label": "Hold-up capacitor 470 uF 50 V",
+  "layer": "top parts",
+  "color": "#2c5282",
+  "size": [
+   20.03,
+   10.03,
+   10.0
+  ],
+  "center": [
+   16.0,
+   35.0,
+   5.0
+  ]
+ },
+ {
+  "name": "C1b",
+  "label": "Hold-up capacitor 470 uF 50 V",
+  "layer": "top parts",
+  "color": "#2c5282",
+  "size": [
+   20.03,
+   10.03,
+   10.0
+  ],
+  "center": [
+   16.0,
+   24.0,
+   5.0
+  ]
+ },
+ {
+  "name": "Q1",
+  "label": "Left lamp switch: IRF4905S",
+  "layer": "top parts",
+  "color": "#1a202c",
+  "size": [
+   10.2,
+   15.0,
+   4.7
+  ],
+  "center": [
+   33.1,
+   12.5,
+   2.35
+  ]
+ },
+ {
+  "name": "Q2",
+  "label": "Right lamp switch: IRF4905S",
+  "layer": "top parts",
+  "color": "#1a202c",
+  "size": [
+   10.2,
+   15.0,
+   4.7
+  ],
+  "center": [
+   44.6,
+   12.5,
+   2.35
+  ]
+ },
+ {
+  "name": "D1",
+  "label": "Surge guard: SMCJ33A",
+  "layer": "top parts",
+  "color": "#718096",
+  "size": [
+   8.0,
+   6.0,
+   2.4
+  ],
+  "center": [
+   32.0,
+   24.5,
+   1.2
+  ]
+ },
+ {
+  "name": "J1",
+  "label": "Wire exit block",
+  "layer": "top parts",
+  "color": "#a0aec0",
+  "size": [
+   8.0,
+   16.0,
+   8.0
+  ],
+  "center": [
+   49.0,
+   29.5,
+   4.0
+  ]
+ },
+ {
+  "name": "AE2",
+  "label": "GPS patch antenna (glued under the lid)",
+  "layer": "AE2",
+  "color": "#ed8936",
+  "size": [
+   25.0,
+   25.0,
+   4.0
+  ],
+  "center": [
+   40.5,
+   15.5,
+   15.4
+  ]
+ },
+ {
+  "name": "BRACKET",
+  "label": "Steel bracket",
+  "layer": "bracket and bolts",
+  "color": "#8a94a0",
+  "size": [
+   86.0,
+   16.0,
+   2.02
+  ],
+  "center": [
+   28.0,
+   22.0,
+   -8.6
+  ]
+ },
+ {
+  "name": "BOLT1",
+  "label": "Break-off bolt 1",
+  "layer": "bracket and bolts",
+  "color": "#b8c0c8",
+  "size": [
+   9.03,
+   9.0,
+   13.52
+  ],
+  "center": [
+   -10.8,
+   22.0,
+   -7.85
+  ]
+ },
+ {
+  "name": "BOLT1_HEX",
+  "label": "Hex head that snaps off, bolt 1",
+  "layer": "bracket and bolts",
+  "color": "#d9a441",
+  "size": [
+   9.24,
+   8.0,
+   5.0
+  ],
+  "center": [
+   -10.8,
+   22.0,
+   1.4
+  ]
+ },
+ {
+  "name": "NUT1",
+  "label": "Nut 1",
+  "layer": "bracket and bolts",
+  "color": "#9aa3ad",
+  "size": [
+   9.24,
+   8.0,
+   4.01
+  ],
+  "center": [
+   -10.8,
+   22.0,
+   -11.6
+  ]
+ },
+ {
+  "name": "BOLT2",
+  "label": "Break-off bolt 2",
+  "layer": "bracket and bolts",
+  "color": "#b8c0c8",
+  "size": [
+   9.04,
+   9.03,
+   13.53
+  ],
+  "center": [
+   66.8,
+   22.0,
+   -7.84
+  ]
+ },
+ {
+  "name": "BOLT2_HEX",
+  "label": "Hex head that snaps off, bolt 2",
+  "layer": "bracket and bolts",
+  "color": "#d9a441",
+  "size": [
+   9.24,
+   8.0,
+   5.0
+  ],
+  "center": [
+   66.8,
+   22.0,
+   1.4
+  ]
+ },
+ {
+  "name": "NUT2",
+  "label": "Nut 2",
+  "layer": "bracket and bolts",
+  "color": "#9aa3ad",
+  "size": [
+   9.24,
+   8.0,
+   4.01
+  ],
+  "center": [
+   66.8,
+   22.0,
+   -11.6
+  ]
+ },
+ {
+  "name": "GLAND",
+  "label": "Cable gland",
+  "layer": "harness",
+  "color": "#1f2933",
+  "size": [
+   14.04,
+   8.04,
+   14.0
+  ],
+  "center": [
+   49.0,
+   54.0,
+   4.7
+  ]
+ },
+ {
+  "name": "WIRE_RED",
+  "label": "Red wire",
+  "layer": "harness",
+  "color": "#d62828",
+  "size": [
+   2.91,
+   100.51,
+   2.9
+  ],
+  "center": [
+   47.3,
+   87.75,
+   1.9
+  ]
+ },
+ {
+  "name": "WIRE_BLACK",
+  "label": "Black wire",
+  "layer": "harness",
+  "color": "#222222",
+  "size": [
+   2.91,
+   100.51,
+   2.9
+  ],
+  "center": [
+   50.7,
+   87.75,
+   1.9
+  ]
+ },
+ {
+  "name": "WIRE_YELLOW",
+  "label": "Yellow wire",
+  "layer": "harness",
+  "color": "#f2c200",
+  "size": [
+   1.3,
+   100.5,
+   1.3
+  ],
+  "center": [
+   45.5,
+   87.75,
+   4.3
+  ]
+ },
+ {
+  "name": "WIRE_GREEN",
+  "label": "Green wire",
+  "layer": "harness",
+  "color": "#2a9d4a",
+  "size": [
+   1.3,
+   100.5,
+   1.3
+  ],
+  "center": [
+   46.9,
+   87.75,
+   4.3
+  ]
+ },
+ {
+  "name": "WIRE_SEAL_LOOP",
+  "label": "Seal loop wire",
+  "layer": "harness",
+  "color": "#7a4a24",
+  "size": [
+   15.71,
+   36.76,
+   16.01
+  ],
+  "center": [
+   59.45,
+   43.13,
+   -1.5
+  ]
+ },
+ {
+  "name": "POD_CABLE",
+  "label": "Pod cable",
+  "layer": "harness",
+  "color": "#30363d",
+  "size": [
+   2.61,
+   100.51,
+   2.6
+  ],
+  "center": [
+   49.0,
+   87.75,
+   6.9
+  ]
+ },
+ {
+  "name": "POD_BUZZER",
+  "label": "95 dB buzzer",
+  "layer": "pod",
+  "color": "#111111",
+  "size": [
+   12.03,
+   12.0,
+   6.03
+  ],
+  "center": [
+   60.0,
+   149.0,
+   6.4
+  ]
+ },
+ {
+  "name": "POD_SHELL",
+  "label": "Pod shell",
+  "layer": "pod",
+  "color": "#2d3640",
+  "size": [
+   40.02,
+   28.02,
+   12.52
+  ],
+  "center": [
+   49.0,
+   152.0,
+   6.65
+  ]
+ },
+ {
+  "name": "POD_BACK",
+  "label": "Pod back",
+  "layer": "pod",
+  "color": "#3d4852",
+  "size": [
+   40.02,
+   28.02,
+   1.52
+  ],
+  "center": [
+   49.0,
+   152.0,
+   -0.35
+  ]
+ },
+ {
+  "name": "POD_WINDOW",
+  "label": "Triangle light window",
+  "layer": "pod",
+  "color": "#ff5a3c",
+  "size": [
+   20.0,
+   17.32,
+   2.0
+  ],
+  "center": [
+   42.0,
+   154.89,
+   11.9
+  ]
+ },
+ {
+  "name": "POD_HEALTH",
+  "label": "Health light",
+  "layer": "pod",
+  "color": "#3ddc84",
+  "size": [
+   3.01,
+   3.0,
+   2.01
+  ],
+  "center": [
+   60.0,
+   161.0,
+   11.9
+  ]
+ },
+ {
+  "name": "POD_BOARD",
+  "label": "Pod LED board",
+  "layer": "pod",
+  "color": "#14532d",
+  "size": [
+   19.0,
+   17.32,
+   1.0
+  ],
+  "center": [
+   42.0,
+   154.89,
+   7.4
+  ]
+ },
+ {
+  "name": "POD_LEDS",
+  "label": "7 LEDs",
+  "layer": "pod",
+  "color": "#ffd9c9",
+  "size": [
+   13.55,
+   12.26,
+   0.8
+  ],
+  "center": [
+   42.0,
+   153.33,
+   8.3
+  ]
+ },
+ {
+  "name": "CLAMP_TOP",
+  "label": "Handlebar clamp, top",
+  "layer": "pod",
+  "color": "#4a5568",
+  "size": [
+   58.0,
+   16.1,
+   19.04
+  ],
+  "center": [
+   49.0,
+   152.0,
+   -10.62
+  ]
+ },
+ {
+  "name": "CLAMP_BOTTOM",
+  "label": "Handlebar clamp, bottom",
+  "layer": "pod",
+  "color": "#4a5568",
+  "size": [
+   58.0,
+   16.11,
+   19.09
+  ],
+  "center": [
+   49.0,
+   152.0,
+   -31.61
+  ]
+ },
+ {
+  "name": "CLAMP_SLEEVE",
+  "label": "Rubber sleeve for 22 mm bars",
+  "layer": "pod",
+  "color": "#1a1a1a",
+  "size": [
+   32.09,
+   16.09,
+   32.0
+  ],
+  "center": [
+   49.0,
+   152.0,
+   -21.1
+  ]
+ },
+ {
+  "name": "MIRROR_WASHER",
+  "label": "Mirror-stem washer",
+  "layer": "pod",
+  "color": "#8a94a0",
+  "size": [
+   30.04,
+   50.04,
+   2.58
+  ],
+  "center": [
+   -1.0,
+   161.98,
+   0.15
+  ]
+ },
+ {
+  "name": "STRAP_PLATE",
+  "label": "Strap plate",
+  "layer": "bracket and bolts",
+  "color": "#8a94a0",
+  "size": [
+   104.01,
+   24.01,
+   2.03
+  ],
+  "center": [
+   28.0,
+   22.0,
+   -10.6
+  ]
+ },
+ {
+  "name": "RESIN",
+  "label": "RESIN",
+  "layer": "base",
+  "color": "#c9a227",
+  "size": [
+   62.01,
+   50.01,
+   22.01
+  ],
+  "center": [
+   28.0,
+   22.0,
+   6.4
+  ]
+ }
+]

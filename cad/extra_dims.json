@@ -1,0 +1,28 @@
+{
+  "_about": "Sizes in mm that data/parts3d.json does not give. Chosen by us, except the shop modules, which come from spec/03. Change them here, not in build.py.",
+  "bolt": {"outward": 0.3, "d": 5, "hole": 5.5, "round_head_d": 9, "round_head_h": 2.5, "neck_d": 3, "neck_h": 1.5, "hex_af": 8, "hex_h": 3.5, "nut_af": 8, "nut_h": 4},
+  "bracket": {"thickness": 2, "width": 16},
+  "seal": {"wire_d": 1.0, "notch_d": 1.8, "groove_w": 1.6, "groove_h": 1.3},
+  "post": {"d": 5, "pin_d": 2.2},
+  "lid_lip": {"thickness": 0.8, "height": 1.6, "gap": 0.1},
+  "gland": {"outer_d": 14, "hole_d": 10, "length": 8, "centre_z": 4.7},
+  "wire_length_outside": 80,
+  "pod": {"wall": 2, "back": 1.5, "triangle_side": 20, "triangle_at": [13, 14], "health_d": 3, "health_at": [31, 23], "buzzer_d": 12, "buzzer_h": 6, "buzzer_at": [31, 11], "buzzer_hole_d": 1.5, "led": [2, 2, 0.8], "board_t": 1, "board_drop": 3},
+  "clamp": {"bore": 32, "sleeve_bore": 22, "wall": 4, "width": 16, "ear": 9, "bolt_hole": 4.3, "gap": 2},
+  "mirror_washer": {"outer_d": 30, "hole_d": 10.4, "thickness": 2.5, "tab": [14, 20]},
+  "strap_plate": {"length": 104, "width": 24, "thickness": 2, "slot": [4, 16], "nut_hole": 11},
+  "prototype": {
+    "outer": [130, 90, 40], "wall": 3, "corner_radius": 4, "rib_t": 1.2, "rib_h": 3, "clearance": 0.4,
+    "modules": [
+      {"name": "ESP32-C3 SuperMini", "size": [23, 18, 5], "at": [58, 58]},
+      {"name": "NEO-6M GPS", "size": [36, 26, 6], "at": [58, 28]},
+      {"name": "RFM95W radio", "size": [16, 16, 3], "at": [86, 58]},
+      {"name": "XL7015 converter", "size": [46, 22, 14], "at": [58, 2]},
+      {"name": "PAM8403 amplifier", "size": [21, 18, 4], "at": [98, 28]},
+      {"name": "Relay board, left lamp", "size": [50, 26, 19], "at": [2, 1]},
+      {"name": "Relay board, right lamp", "size": [50, 26, 19], "at": [2, 29]},
+      {"name": "Relay board, speaker", "size": [50, 26, 19], "at": [2, 57]}
+    ],
+    "antenna": {"name": "GPS patch antenna under the lid", "size": [25, 25, 8], "at": [80, 30]}
+  }
+}
