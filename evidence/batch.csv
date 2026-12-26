@@ -1,0 +1,10 @@
+condition,speed_kmh,runs,warned_in_time_percent,expected_percent,difference,warned_at_all_percent,first_voice_mean_m,first_voice_p05_m,first_voice_p95_m,stopping_distance_m,made_by
+clear,60,1000,100.0,100.0,+0.0,100.0,239.3,227.1,251.6,79.6,"simulation, real firmware"
+clear,80,1000,100.0,100.0,+0.0,100.0,318.6,306.1,331.8,126.7,"simulation, real firmware"
+clear,100,1000,100.0,99.8,+0.2,100.0,399.5,384.6,415.2,184.2,"simulation, real firmware"
+clear,120,1000,100.0,99.9,+0.1,100.0,478.6,459.6,496.4,251.9,"simulation, real firmware"
+trucks_between,60,1000,99.8,99.9,-0.1,99.9,238.8,227.4,251.5,79.6,"simulation, real firmware"
+trucks_between,80,1000,99.5,99.2,+0.3,100.0,309.9,248.2,331.7,126.7,"simulation, real firmware"
+trucks_between,100,1000,96.1,95.9,+0.2,99.9,357.4,206.2,412.5,184.2,"simulation, real firmware"
+trucks_between,120,1000,86.9,84.6,+2.3,99.4,375.2,166.5,488.6,251.9,"simulation, real firmware"
+parked_18m_beside_road (false warnings),100,1000,79.4,65.0,+20.0,85.0,369.9,134.1,414.4,184.2,"simulation, real firmware"

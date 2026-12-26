@@ -1,0 +1,9 @@
+clear                                     60 km/h  warned in time 100.0 %  (study 100.0, difference +0.0)  first voice mean 239 m, stopping 80 m
+clear                                     80 km/h  warned in time 100.0 %  (study 100.0, difference +0.0)  first voice mean 319 m, stopping 127 m
+clear                                    100 km/h  warned in time 100.0 %  (study  99.8, difference +0.2)  first voice mean 400 m, stopping 184 m
+clear                                    120 km/h  warned in time 100.0 %  (study  99.9, difference +0.1)  first voice mean 479 m, stopping 252 m
+trucks_between                            60 km/h  warned in time  99.8 %  (study  99.9, difference -0.1)  first voice mean 239 m, stopping 80 m
+trucks_between                            80 km/h  warned in time  99.5 %  (study  99.2, difference +0.3)  first voice mean 310 m, stopping 127 m
+trucks_between                           100 km/h  warned in time  96.1 %  (study  95.9, difference +0.2)  first voice mean 357 m, stopping 184 m
+trucks_between                           120 km/h  warned in time  86.9 %  (study  84.6, difference +2.3)  first voice mean 375 m, stopping 252 m
+parked_18m_beside_road (false warnings)  100 km/h  warned wrongly  85.0 %  (study  65.0, difference +20.0)  first voice mean 370 m, stopping 184 m
