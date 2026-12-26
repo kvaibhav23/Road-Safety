@@ -58,6 +58,12 @@ const jobs = {
   async firstvoice() {
     const p = await open("road"); const first = await S(p, () => { const s = window.sanket; s.start({ scenario: "S01", seed: 1, ignore: true }, { play: false }); s.skip(60); return s.others[0].firstVoiceM; }), C = await S(p, () => document.querySelector('[data-testid="why"]').textContent);
     const set = Number(/First voice is set to ([\d.]+)/.exec(C)[1]), about = (set * 100) / 3.6; ok(2, `first voice at 100 km/h follows alert.first_voice_s (${set} s)`, first > about - 45 && first < about + 10, `${first.toFixed(1)} m, ${set} s of driving is ${about.toFixed(0)} m`);
+    const many = await S(p, () => Array.from({ length: 100 }, (_, i) => window.sanketApproach(100, false, 5000 + i)).filter((x) => x >= 0).sort((a, b) => a - b)); ok(2, "first voice at 100 km/h, 100 other approaches", many.length === 100, `average ${(many.reduce((a, b) => a + b, 0) / many.length).toFixed(0)} m, from ${many[0].toFixed(0)} to ${many[99].toFixed(0)} m`);
+  },
+  async demo() {
+    const p = await open("road"); await p.getByRole("button", { name: /demo/ }).click(); const t0 = Date.now(), seen = []; let last = "";
+    while (Date.now() - t0 < 120000) { const c = await S(p, () => window.sanket.caption); if (c !== last) { last = c; if (!c) break; seen.push(c.split(":")[0].slice(0, 12)); setTimeout(() => shot(p, "demo" + seen.length).catch(() => 0), 4500); } await p.waitForTimeout(200); }
+    const r = [await p.getByTestId("result0").textContent(), await p.getByTestId("result1").textContent()]; const n = (Date.now() - t0) / 1000; ok(17, "guided demo runs to the end", seen.length === 6 && n > 75 && n < 100 && /Crash/.test(r[0]) && !/Crash/.test(r[1]), `${n.toFixed(0)} s, ends with: without "${r[0]}", with "${r[1]}"`); await shot(p, "demo-end");
   },
   async fit() {
     const p = await open("fit"), ids = await S(p, () => [...document.querySelectorAll("[data-vehicle]")].map((x) => x.dataset.vehicle)); let good = 0; await shot(p, "fit");

@@ -1,6 +1,6 @@
 // One running road test, shared by the Device, Wiring and Road test tabs.
 import { useSyncExternalStore } from "react";
-import { EV, F, Sim, defaults, scenarioSeconds, type Detail, type Ev, type SimOptions, type Track } from "./engine";
+import { EV, F, Sim, approach, defaults, scenarioSeconds, type Detail, type Ev, type SimOptions, type Track } from "./engine";
 import nh19 from "./roads/nh19.json";
 import { buzz, speak } from "./sound";
 
@@ -96,5 +96,5 @@ class Session {
   fault(kind: number, v: number) { this.sim.fault(this.selected, kind, v); this.refresh(); }
 }
 export const session = new Session();
-if (typeof window !== "undefined") (window as unknown as { sanket: Session }).sanket = session;      // for the automatic app test
+if (typeof window !== "undefined") Object.assign(window, { sanket: session, sanketApproach: approach });      // for the automatic app test
 export function useSession() { useSyncExternalStore(session.subscribe, session.snapshot); return session; }
