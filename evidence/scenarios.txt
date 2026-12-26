@@ -29,7 +29,7 @@ S09 Broken-down scooter warns a car                5 of 5 seeds pass
 S10 Only the truck has a box                       5 of 5 seeds pass
       T.lamps_on_within_s                    want within 12 s of standing still      got 10.3 s | 9.8 s | 10.6 s | 10.5 s | 10.8 s |
       C.voices                               want 0                                  got 0 | 0 | 0 | 0 | 0 |
-S11 Too close: truck brakes hard 120 m ahead       5 of 5 seeds pass
+S11 Too close: truck brakes hard 120 m ahead       recorded, not judged: a known limit
       record_only                            want recorded, not judged               got first voice at 12 m, 4.6 s after the truck braked; reaches the truck at 91 km/h |
 S12 Fake message is rejected                       5 of 5 seeds pass
       C.voices                               want 0                                  got 0 | 0 | 0 | 0 | 0 |

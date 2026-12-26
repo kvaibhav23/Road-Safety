@@ -1,5 +1,6 @@
 // Laptop runner: the real firmware core inside the virtual world. No window, only numbers.
-//   sanket scenarios SEEDS OUT.csv [ONLY]   sanket sweep FIRST LAST   sanket batch OUT.csv   sanket oncoming N   sanket nmea S01 DIR
+//   sanket scenarios SEEDS OUT.csv [ONLY]   sanket sweep FIRST LAST   sanket batch OUT.csv   sanket oncoming N
+#include <algorithm>
 #include <atomic>
 #include <cmath>
 #include <cstdio>
@@ -41,7 +42,9 @@ static int scenarios(int seeds, const char* out, const char* only) {
     int ok = 0;
     for (auto* r : list) ok += r->pass;
     bad += int(list.size()) - ok;
-    printf("%s %-46s %d of %d seeds %s\n", id.c_str(), list[0]->name.c_str(), ok, int(list.size()), ok == int(list.size()) ? "pass" : "  <-- FAIL");
+    const bool judged = std::any_of(list[0]->rows.begin(), list[0]->rows.end(), [](const CheckRow& c) { return !c.recordOnly; });
+    if (judged) printf("%s %-46s %d of %d seeds %s\n", id.c_str(), list[0]->name.c_str(), ok, int(list.size()), ok == int(list.size()) ? "pass" : "  <-- FAIL");
+    else printf("%s %-46s recorded, not judged: a known limit\n", id.c_str(), list[0]->name.c_str());
     for (size_t c = 0; c < list[0]->rows.size(); c++) {
       printf("      %-38s want %-34s got", list[0]->rows[c].check.c_str(), list[0]->rows[c].expected.c_str());
       for (auto* r : list) { printf(" %s%s |", r->rows[c].pass ? "" : "!! ", r->rows[c].measured.c_str()); if (list[0]->rows[c].measured.size() > 24) break; }

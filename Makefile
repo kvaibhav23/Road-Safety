@@ -56,8 +56,9 @@ sweep:                      ## 100 other seeds, printed as they are
 
 batch:                      ## 8,000 approaches and 1,000 oncoming passes
 	@$(MAKE) -j$(JOBS) build/sanket
-	@build/sanket batch evidence/batch.csv
+	@build/sanket batch evidence/batch.csv | tee evidence/batch.txt; exit $${PIPESTATUS[0]}
 	@build/sanket oncoming 1000 | tee evidence/oncoming.csv
+	@$(PY) tools/make_charts.py
 
 firmware:                   ## ESP32-C3 programs, copied to firmware/bin
 	@$(MAKE) $(GEN) && $(PY) tools/build_firmware.py
@@ -106,3 +107,20 @@ drawings: $(GEN)            ## schematic, six harness drawings, one-page overvie
 	@$(PY) tools/gen_drawings.py
 
 .PHONY: rehearse drawings
+
+sop: studio-build           ## build and fitting manual, PDF and web page
+	@node tools/gen_sop.mjs
+
+report:                     ## test report and README results, from evidence/
+	@$(PY) tools/gen_report.py
+
+zip: studio-build           ## submission ZIP in build/
+	@$(PY) tools/make_zip.py
+
+evidence:                   ## every test again, then the report. Emulator only if tools/setup_qemu.sh was run
+	@$(MAKE) check test scenarios sweep batch wasm wasm-test one-core
+	@$(MAKE) firmware cad drawings
+	@if [ -d .toolchains/qemu ]; then $(MAKE) emulator; fi
+	@$(MAKE) studio-test prove report
+
+.PHONY: sop report zip evidence

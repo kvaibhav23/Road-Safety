@@ -43,6 +43,25 @@ The data files were followed.
 - `K1.COIL_N` is on both `GND` and `SPK_SEL`. This is the transistor Q3, which has no row of its own.
 - The lamp wire check has no source of current: a cut wire and a good lamp both read 0 V while the lamp is off. The chip firmware switches on the weak pull-up inside GPIO3 to make a difference of a few hundredths of a volt. **This has not been tried on real parts.**
 
+## SANKET Studio
+
+- **3D library.** Plain three.js instead of react-three-fiber. Fewer packages, same result.
+- **Voice.** The Hindi lines are not recorded. The app uses the browser's Hindi voice, and a tone where there is none. The box plays a tone until you record the lines and run `tools/make_voices.py`. We looked at the free Piper Hindi voices: two forbid commercial use, and the licence page of the third could not be opened, so none is included.
+- **GPX replay** was tested only with a made-up track along NH-19. No real drive has been replayed yet. The broken-down truck in a replay is virtual.
+- **Low battery** is written in the log, but the health light stays green, because `spec/04` does not list it as a fault. A lost GPS turns the light red after 10 minutes with the engine on.
+- **Top view** is straightened, and the width of the road is drawn larger than its length. The driver's view keeps the real curve.
+- **40 vehicles at 60 frames per second** was measured on one Apple laptop only.
+- **First voice with the limit at 10 s** is about 260 m on average, not 278 m. The same gap of about 17 m exists at 15 s (401 m against 417 m): the box must wait for the next GPS reading and message.
+
+## Drawings and manual
+
+- The schematic is an SVG made from the netlist, not a KiCad project, because KiCad is not on the build machine and its rule check could not be run.
+- WireViz runs with Graphviz compiled to WebAssembly (`tools/dot.mjs`), so Graphviz does not have to be installed.
+- Wire lengths other than the 150 mm fuse rule and the 5 m truck loom, and the size of the thin wires, are our proposal.
+- The SOP has no real photos. Its steps and times have not been tried by a fitter.
+- `tools/bench_test.py` was checked with the real firmware core on the laptop, not with real boards.
+- `tools/windows.ps1` was written but not run on Windows.
+
 ## Tools
 
 - **Chip emulator.** There is no Wokwi licence on the build machine, so the Wokwi project in `firmware/wokwi` is ready but was not run. Instead the compiled ESP32-C3 program ran in Espressif's own QEMU emulator: `evidence/chip-emulator.txt`. That build prints its radio messages, because QEMU has no radio. QEMU is also not a stopwatch, so its "PATHCHECK ms" is not the speed of a real chip.

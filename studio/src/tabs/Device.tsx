@@ -46,7 +46,7 @@ export function Device({ go }: { go: Go }) {
       for (const p of partsOf(m)) { const o = root.getObjectByName(p.name); if (!o) continue; const mesh: THREE.Mesh[] = []; o.traverse((x) => { if ((x as THREE.Mesh).isMesh) { const q = x as THREE.Mesh, old = q.material as THREE.MeshStandardMaterial; q.material = new THREE.MeshStandardMaterial({ color: old.color, roughness: 0.6, metalness: /BRACKET|BOLT|NUT|STRAP/.test(p.name) ? 0.55 : 0.05, transparent: old.transparent || p.name === "RESIN" || p.name === "POD_WINDOW", opacity: p.name === "RESIN" ? 0.35 : old.opacity, side: THREE.DoubleSide }); q.userData.part = p.name; mesh.push(q); } }); nodes.set(p.name, { o, mesh, home: o.position.clone(), layer: p.layer, p }); }
       scene.add(root); setLoading(false);
     }); };
-    three.current = { load, near: (n) => { const q = nodes.get(n); if (!q) return; const b = new THREE.Box3().expandByObject(q.o), c = b.getCenter(new THREE.Vector3()), d = cam.position.clone().sub(ctl.target).normalize(); ctl.target.copy(c); cam.position.copy(c).addScaledVector(d, Math.max(45, b.getSize(new THREE.Vector3()).length() * 2.6)); fitted = st.current.open; } }; load(st.current.model);
+    three.current = { load, near: (n) => { const q = nodes.get(n); if (!q) return; const b = new THREE.Box3().expandByObject(q.o), c = b.getCenter(new THREE.Vector3()), d = cam.position.clone().sub(ctl.target).normalize(); ctl.target.copy(c); cam.position.copy(c).addScaledVector(d, Math.max(150, b.getSize(new THREE.Vector3()).length() * 2.6)); fitted = st.current.open; } }; load(st.current.model);
     let down = [0, 0];
     r.domElement.addEventListener("pointerdown", (e) => { down = [e.clientX, e.clientY]; });
     r.domElement.addEventListener("pointerup", (e) => {
