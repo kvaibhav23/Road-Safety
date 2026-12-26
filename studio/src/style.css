@@ -1,0 +1,106 @@
+:root { --asphalt: #1c2328; --panel: #263037; --raise: #314049; --line: #43545e; --paint: #f3f6f4; --soft: #b4c1c4; --sign: #00593a; --sign-lit: #0f8a5c; --ok: #4fd39a; --amber: #ffb81c; --red: #ff6b61; --link: #8fd0ff;
+  font-family: "Overpass", "Noto Sans Devanagari", sans-serif; font-size: 16px; line-height: 1.45; color: var(--paint); background: var(--asphalt); color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3, p, dl, dd, ul, ol { margin: 0; }
+h2 { font-size: 1.4rem; font-weight: 700; line-height: 1.2; }
+h3 { font-size: 1.05rem; font-weight: 700; line-height: 1.25; }
+button, select, input { font: inherit; color: inherit; }
+button { background: var(--raise); border: 1px solid var(--line); border-radius: 4px; padding: 5px 12px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--paint); }
+button:disabled { opacity: .5; cursor: default; }
+button.main { background: var(--paint); color: #10221a; border-color: var(--paint); font-weight: 700; }
+button[aria-pressed="true"] { background: var(--paint); color: #10221a; border-color: var(--paint); }
+select, input[type="number"] { background: var(--asphalt); border: 1px solid var(--line); border-radius: 4px; padding: 5px 8px; max-width: 100%; }
+input[type="range"] { accent-color: var(--sign-lit); width: 100%; }
+input[type="checkbox"] { accent-color: var(--sign-lit); width: 17px; height: 17px; vertical-align: -3px; margin: 0 7px 0 0; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+a { color: var(--link); }
+canvas, svg { display: block; }
+.soft { color: var(--soft); }
+.ok { color: var(--ok); } .amber { color: var(--amber); } .bad { color: var(--red); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.stack { display: grid; gap: 12px; align-content: start; }
+.num { font-variant-numeric: tabular-nums; }
+.mono { font-family: "Overpass Mono", monospace; font-size: .95rem; overflow-wrap: anywhere; }
+
+/* The gantry: an Indian highway sign over the road */
+.gantry { background: var(--sign); padding: 8px 20px 0; border-bottom: 5px solid var(--paint); }
+.gantry-top { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.gantry h1 { font-size: 1.7rem; font-weight: 800; letter-spacing: .01em; line-height: 1; padding-top: 4px; }
+.gantry-top p { flex: 1; color: #d5ebe0; }
+.gantry button { background: transparent; border-color: #a9d3c0; }
+.gantry button.main { background: var(--amber); border-color: var(--amber); color: #2a1c00; }
+.tabs { display: flex; gap: 4px; margin-top: 8px; }
+.gantry .tabs button { border: 0; border-radius: 6px 6px 0 0; padding: 8px 20px 6px; font-weight: 700; font-size: 1.08rem; }
+.gantry .tabs button:hover { background: #0b6e4a; }
+.gantry .tabs button[aria-selected="true"] { background: var(--paint); color: var(--sign); }
+main { padding: 16px 20px 28px; max-width: 1800px; margin: 0 auto; }
+footer { padding: 10px 20px 18px; color: var(--soft); }
+.panel { background: var(--panel); border-radius: 6px; padding: 14px 16px; }
+.caption { background: var(--amber); color: #2a1c00; padding: 10px 20px; font-weight: 700; font-size: 1.15rem; display: flex; gap: 16px; align-items: center; justify-content: space-between; }
+.caption button { background: #2a1c00; color: #fff; border: 0; }
+table { border-collapse: collapse; width: 100%; }
+th { text-align: left; font-weight: 700; color: var(--soft); }
+td, th { padding: 6px 10px 6px 0; vertical-align: top; border-bottom: 1px solid var(--line); }
+dialog { background: var(--panel); color: inherit; border: 2px solid var(--paint); border-radius: 8px; max-width: 860px; padding: 22px 26px; }
+dialog::backdrop { background: rgb(8 14 17 / .7); }
+
+/* Device */
+.device { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 16px; }
+.viewer { position: relative; background: #dfe7e6; border-radius: 6px; height: calc(100vh - 300px); min-height: 420px; overflow: hidden; }
+.viewer canvas { position: absolute; inset: 0; outline-offset: -4px; }
+.tag { position: absolute; color: #14211b; background: #fff; border: 1px solid #74867f; border-radius: 3px; padding: 0 6px; font-size: 14px; pointer-events: none; transform: translate(-50%, -50%); white-space: nowrap; }
+.parts { max-height: 340px; overflow: auto; }
+.parts button { display: flex; width: 100%; justify-content: space-between; gap: 10px; text-align: left; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; padding: 6px 4px; }
+.parts button:hover, .parts button[aria-pressed="true"] { background: var(--raise); color: var(--paint); }
+.parts button[aria-pressed="true"] { box-shadow: inset 4px 0 var(--amber); padding-left: 12px; }
+.glow { display: inline-flex; gap: 6px; align-items: center; margin-right: 14px; }
+.dot { width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--soft); display: inline-block; flex: none; }
+.dot.on { background: currentColor; border-color: currentColor; }
+
+/* Wiring */
+.wiring { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 16px; }
+.sheet { background: #fff; color: #1b2327; border-radius: 6px; overflow: auto; max-height: calc(100vh - 210px); min-height: 460px; }
+.sheet svg { width: 1880px; height: auto; font-family: "Overpass", sans-serif; }
+.sheet .wire { cursor: pointer; outline: none; }
+.sheet .wire .hit { stroke: transparent; stroke-width: 11; fill: none; }
+.sheet .wire .ink { fill: none; stroke-width: 2; }
+.sheet .wire:hover .ink, .sheet .wire:focus-visible .ink, .sheet .wire.lit .ink { stroke-width: 5; }
+.sheet .wire.live .ink { stroke-width: 4; }
+.netlist { max-height: 300px; overflow: auto; }
+.faults { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+/* Road test */
+.road { display: grid; grid-template-columns: 300px minmax(0, 1fr) 350px; gap: 14px; }
+.road label { display: grid; gap: 3px; }
+.road label.tick { display: block; }
+.view { background: #10171b; border-radius: 6px; overflow: hidden; position: relative; }
+.view canvas { width: 100%; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.board { padding: 8px 14px; font-weight: 700; font-size: 1.1rem; }
+.check { display: grid; grid-template-columns: 26px 1fr; gap: 4px 8px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.check b { font-size: 1.15rem; line-height: 1.2; }
+.events { max-height: 210px; overflow: auto; list-style: none; padding: 0; }
+.events li { padding: 3px 0; border-bottom: 1px solid var(--line); }
+
+/* Vehicle fit */
+.vehicles { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 12px; }
+.vehicles > button { background: #eef2f0; color: #17231e; text-align: left; padding: 10px 12px; display: grid; gap: 4px; align-content: start; border: 3px solid transparent; }
+.vehicles > button[aria-pressed="true"] { border-color: var(--amber); }
+.vehicles svg, .fitcard svg { width: 100%; height: auto; }
+.fitcard { background: #fff; color: #17231e; padding: 22px 26px; border-radius: 6px; display: grid; gap: 14px; }
+.fitcard .soft { color: #4a5a54; } .fitcard td, .fitcard th { border-color: #c5d0cb; } .fitcard th { color: #17231e; width: 170px; }
+.caution { background: #fde7e4; border-left: 8px solid #c8102e; color: #7d0a1c; padding: 10px 14px; font-weight: 700; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+
+/* Evidence */
+.evidence { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.chart { background: #fff; color: #191919; border-radius: 6px; padding: 14px 16px; position: relative; }
+.chart svg { width: 100%; height: auto; }
+.tip { position: absolute; background: #1c2328; color: #fff; border-radius: 4px; padding: 6px 10px; pointer-events: none; }
+
+@media (max-width: 1290px) { .road { grid-template-columns: 270px minmax(0, 1fr); } .road > :last-child { grid-column: 1 / -1; } }
+@media (max-width: 1000px) { .device, .wiring, .road, .evidence, .two { grid-template-columns: minmax(0, 1fr); } .tabs { flex-wrap: wrap; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media print { body, :root { background: #fff; } body.card-print .no-print { display: none !important; } .fitcard { padding: 0; } main { padding: 0; } @page { size: A4; margin: 14mm; } }
