@@ -43,8 +43,7 @@ const jobs = {
     await p.getByRole("button", { name: "Join battery wire" }).click(); await S(p, () => { window.sanket.play(false); window.sanket.skip(5); }); await p.waitForTimeout(150); ok(10, "after the power returns the box starts again", /START.*POWER_CUT/.test(await p.getByTestId("log").textContent())); await shot(p, "faults", true);
   },
   async road() {
-    const p = await open("road"); await shot(p, "road-start"); const first = await S(p, () => { const s = window.sanket; s.start({ scenario: "S01", seed: 1, ignore: true }, { play: false }); s.skip(60); return s.others[0].firstVoiceM; }), C = await S(p, () => document.querySelector('[data-testid="why"]').textContent);
-    const set = Number(/First voice is set to ([\d.]+)/.exec(C)[1]), about = (set * 100) / 3.6; ok(2, `first voice at 100 km/h follows alert.first_voice_s (${set} s)`, first > about - 45 && first < about + 10, `${first.toFixed(1)} m, ${set} s of driving is ${about.toFixed(0)} m`);
+    const p = await open("road"); await shot(p, "road-start");
     await S(p, () => { const s = window.sanket; s.start({ scenario: "S01", seed: 1, ignore: false }, { play: false }); const t = () => s.log.some((l) => l.ev[2] === 2 && l.ev[1] === s.watch && l.t > 0); while (!t()) s.advance(100, false); s.skip(1.2); }); await p.waitForTimeout(300); await shot(p, "road-voice", true);
     ok(5.1, "Why panel shows the five checks with numbers", (await p.locator(".check").count()) === 5, (await p.locator(".check").nth(2).textContent()).slice(1));
     await p.getByTestId("compare").click(); await S(p, () => { const s = window.sanket; s.play(false); s.skip(75); }); await p.waitForTimeout(400); await shot(p, "compare", true);
@@ -55,6 +54,10 @@ const jobs = {
     await p.getByTestId("gpx").setInputFiles({ name: "synthetic-test-track.gpx", mimeType: "application/gpx+xml", buffer: Buffer.from(gpx) }); await p.waitForFunction(() => window.sanket.road === "gpx"); const g = await S(p, () => { const s = window.sanket; s.play(false); const w = s.others[0]; for (let i = 0; i < 400 && !(s.others[0]?.firstVoiceM > 0) && s.time < s.length; i++) s.skip(5); return [s.others[0]?.firstVoiceM, s.time, s.length]; }); ok(5.5, "GPX replay warns (made-up track, only to test the loader)", g[0] > 100, `first voice ${g[0]?.toFixed(0)} m at ${g[1].toFixed(0)} s of ${g[2].toFixed(0)} s`);
     await p.getByTestId("gpx").setInputFiles({ name: "bad.gpx", mimeType: "application/gpx+xml", buffer: Buffer.from("hello") }); await p.waitForTimeout(200); ok(5.6, "a bad GPX file gives a clear message", (await p.locator('[role="alert"]').count()) === 1);
     const [dl] = await Promise.all([p.waitForEvent("download"), p.getByRole("button", { name: "Save message log (CSV)" }).click()]), txt = fs.readFileSync(await dl.path(), "utf8"); ok(5.7, "message log has version and commit", /^# \d+\.\d+\.\d+\+\w+, commit \w+/.test(txt) && /"[0-9a-f]{60}"/i.test(txt), txt.split("\n")[0]);
+  },
+  async firstvoice() {
+    const p = await open("road"); const first = await S(p, () => { const s = window.sanket; s.start({ scenario: "S01", seed: 1, ignore: true }, { play: false }); s.skip(60); return s.others[0].firstVoiceM; }), C = await S(p, () => document.querySelector('[data-testid="why"]').textContent);
+    const set = Number(/First voice is set to ([\d.]+)/.exec(C)[1]), about = (set * 100) / 3.6; ok(2, `first voice at 100 km/h follows alert.first_voice_s (${set} s)`, first > about - 45 && first < about + 10, `${first.toFixed(1)} m, ${set} s of driving is ${about.toFixed(0)} m`);
   },
   async fit() {
     const p = await open("fit"), ids = await S(p, () => [...document.querySelectorAll("[data-vehicle]")].map((x) => x.dataset.vehicle)); let good = 0; await shot(p, "fit");

@@ -71,7 +71,7 @@ export function Device({ go }: { go: Go }) {
       }
       if (root && Math.abs(fitted - open) > 0.5) {                                                                              // keep the whole model in view while it opens
         root.updateMatrixWorld(true); const b = new THREE.Box3(); for (const n of nodes.values()) if (n.o.visible) b.expandByObject(n.o);
-        const c = b.getCenter(v).clone(), size = b.getSize(new THREE.Vector3()).length(), dir = cam.position.clone().sub(ctl.target).normalize(); ctl.target.copy(c); cam.position.copy(c).addScaledVector(dir, (size / 2 / Math.tan((cam.fov * Math.PI) / 360)) * 0.66); fitted = open;
+        const c = b.getCenter(v).clone(), size = b.getSize(new THREE.Vector3()).length(), dir = cam.position.clone().sub(ctl.target).normalize(); ctl.target.copy(c); cam.position.copy(c).addScaledVector(dir, (size / 2 / Math.tan((cam.fov * Math.PI) / 360)) * 0.8); fitted = open;
       }
       ctl.update(); r.render(scene, cam);
       const t = tags.current!; let html = "";

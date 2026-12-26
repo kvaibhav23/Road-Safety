@@ -41,7 +41,7 @@ export function topView(c: CanvasRenderingContext2D, W: number, H: number, sim: 
     c.fillStyle = "#1c2328"; c.fillRect(d > 0 ? x + w / 2 - 5 : x - w / 2 + 2, y - h / 2 + 2, 3, h - 4);
     if (f(i, F.lamp) > 0) { c.fillStyle = "#ffb81c"; for (const q of [-1, 1]) for (const e of [-1, 1]) { c.beginPath(); c.arc(x + (e * w) / 2, y + (q * h) / 2, 4.5, 0, 7); c.fill(); } }
     const tri = LIGHT[f(i, F.triangle)]; if (tri) { c.fillStyle = tri; c.beginPath(); c.moveTo(x, y - h / 2 - 15); c.lineTo(x + 8, y - h / 2 - 2); c.lineTo(x - 8, y - h / 2 - 2); c.fill(); }
-    if (names || i === sel || i === watch || sim.cars[i].role === "hazard") label(c, `${sim.cars[i].box ? "" : "no box, "}${shortName[sim.cars[i].type] ?? sim.cars[i].name} ${fmt(f(i, F.kmh))} km/h`, x, f(i, F.left) < -1 ? y + h / 2 + 22 : y - h / 2 - 19, W, i === sel ? "#ffffff" : "#cfe0d8");
+    if (names || i === sel || i === watch || sim.cars[i].role === "hazard") label(c, `${sim.cars[i].box ? "" : "no box, "}${shortName[sim.cars[i].type] ?? sim.cars[i].name} ${fmt(f(i, F.kmh))} km/h`, x, f(i, F.left) < -1 || (i !== sel && Math.abs(x - sx(me)) < 170) ? y + h / 2 + 24 : y - h / 2 - 19, W, i === sel ? "#ffffff" : "#cfe0d8");
   }
 }
 

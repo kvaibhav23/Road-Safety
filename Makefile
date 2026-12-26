@@ -76,3 +76,21 @@ cad:                        ## STEP, STL, DXF, PDF, GLB
 cad-%: ; @$(PY) cad/build.py $* > build/cad-$*.log 2>&1 || (cat build/cad-$*.log; exit 1)
 
 .PHONY: firmware emulator wasm wasm-test cad
+
+one-core:                   ## the alert rule exists only in firmware/core
+	@$(PY) tools/check_one_core.py | tee evidence/one-core.txt; exit $${PIPESTATUS[0]}
+
+prove:                      ## change one number, rebuild, see the web app change
+	@tools/prove.sh
+
+studio-build: $(GEN)        ## web app as static files in studio/dist
+	@test -f studio/src/wasm/sanket.wasm || tools/build_wasm.sh
+	@cd studio && npm run build --silent
+
+studio: studio-build        ## opens the web app at http://localhost:4173
+	@cd studio && npm run preview --silent -- --open
+
+studio-test: studio-build   ## acceptance checks in the installed Chrome
+	@cd studio && node test/app.mjs
+
+.PHONY: one-core prove studio studio-build studio-test

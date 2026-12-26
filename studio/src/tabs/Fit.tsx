@@ -19,7 +19,7 @@ export function Fit({ vehicle, go }: { vehicle: string; go: Go }) {
       <table><tbody>
         <tr><th>Model and kit</th><td>{v.model}, kit {v.kit} ({v.kit_name}): {v.kit_extra}</td></tr><tr><th>Time</th><td>About {v.minutes} minutes. This is a plan, not a measured time</td></tr>
         <tr><th>1. Box</th><td>{v.box_at}</td></tr><tr><th>2. Light pod</th><td>{v.pod_at}</td></tr><tr><th>3. Power</th><td>{v.power}</td></tr><tr><th>4. Fuse</th><td>{v.fuse_a} A, within 150 mm of the battery tap. Wire {v.wire_mm2} mm2</td></tr>
-        <tr><th>Warning sound</th><td>{v.voice}</td></tr><tr><th>Lamps</th><td>{v.lamp_tap ?? "same as the matching car type"}{v.lamps_assumed ? ". Lamp size is assumed, check the vehicle" : ""}</td></tr>
+        <tr><th>Warning sound</th><td>{v.voice}</td></tr><tr><th>Lamps</th><td>{v.lamp_tap ?? (v.lamp_mode === "HAZ_PULSE" ? "blue wire to the hazard button signal" : "left and right indicator wires. The fitter finds them on the vehicle")}{v.lamps_assumed ? ". Lamp size is assumed, check the vehicle" : ""}</td></tr>
         <tr><th>Wires</th><td>{wiresOf(v).map(([c, t]) => <div key={c}><b>{c}</b>: {t}</div>)}</td></tr><tr><th>Tools</th><td>{tools(v).join(", ")}</td></tr></tbody></table>
       <p className="soft">"Usual" places are common on most models. The fitter must confirm them on the actual vehicle. The drawing shows a general shape, not a make.</p>
     </article>

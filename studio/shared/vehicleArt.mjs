@@ -24,7 +24,7 @@ const ART = {
   moped: { art: line("M82 138L126 112H196L230 66L248 138M126 112L118 80", 7) + body("M130 106H196V130H140Z", "#aab7b1") + seat("M90 80Q94 70 120 70H146Q150 76 146 82H92Z") + line("M230 66L220 48M206 52L228 46", 5) + lamp(92, 86) + lamp(243, 88) + bikeWheels, box: [120, 90], pod: [214, 44], bat: [134, 100], fuse: [150, 98], voice: null },
   escooter: { art: scooter(true), box: [240, 100], pod: [222, 34], bat: [142, 102], fuse: [160, 112], voice: null, batName: "12 V converter output" },
   auto_rickshaw: { art: three(false), box: [240, 108], pod: [230, 92], bat: [170, 122], fuse: [190, 124], voice: null },
-  e_rickshaw: { art: three(true) + `<rect x="84" y="120" width="56" height="16" rx="3" fill="#f07a1a"/><text x="112" y="161" font-size="16" text-anchor="middle" fill="#9a4a00">do not touch</text>`, box: [242, 108], pod: [232, 92], bat: [164, 122], fuse: [186, 124], voice: null, batName: "48 V to 12 V converter output" },
+  e_rickshaw: { art: three(true) + `<rect x="84" y="120" width="56" height="16" rx="3" fill="#f07a1a"/><text x="160" y="161" font-size="16" text-anchor="middle" fill="#9a4a00">do not touch</text>`, box: [242, 108], pod: [232, 92], bat: [164, 122], fuse: [186, 124], voice: null, batName: "48 V to 12 V converter output" },
 };
 const mark = (n, [x, y], c) => `<circle cx="${x}" cy="${y}" r="10" fill="${c}" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y + 5.5}" font-size="16" font-weight="bold" text-anchor="middle" fill="#fff">${n}</text>`;
 /** SVG text for one vehicle type */
