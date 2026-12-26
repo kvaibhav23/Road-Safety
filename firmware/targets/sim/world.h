@@ -85,7 +85,7 @@ struct Vehicle : sanket::Hal {
   int64_t txStart = -1000, txEnd = -1000;
   // power
   double batteryAh = 60, soc = 1.0, ampNow = 0, blinkAh = 0;
-  bool engine = true, wireCut = false, dead = false, sealBroken = false, cutL = false, cutR = false;
+  bool engine = true, breakdown = false, wireCut = false, dead = false, sealBroken = false, cutL = false, cutR = false;
   int64_t cutMs = 0;
   // lamps and sound as the vehicle's own parts see them
   bool lampL = false, lampR = false, buzz = false, hazSwitch = false, buzzRose = false;

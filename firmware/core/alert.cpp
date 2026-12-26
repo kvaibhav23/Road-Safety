@@ -103,7 +103,7 @@ void Alert::update(uint32_t now, const Own& me) {
   view_ = best.has ? best : shown;
 
   if (active_ && me.speedKmh < k::alert::clear_speed_kmh) { clear(); return; }
-  if (best.has) {
+  if (best.has && (active_ || now - me.fixMs <= tune::kFixFreshMs)) {      // a new alert needs a fresh position
     target_ = best.id;
     slowTarget_ = !still(best.state);
     misses_ = 0;

@@ -305,7 +305,7 @@ void World::move(Vehicle& c) {
   }
   c.a = (c.v - before) / kDt;
   if (c.v > 1) c.moved = true;
-  if (c.v < 0.01 && c.moved && c.restMs < 0) { c.restMs = t; event(c.index, EV_STOPPED); }
+  if (c.v < 0.01 && c.moved && c.restMs < 0) { c.restMs = t; if (c.breakdown) c.engine = false; event(c.index, EV_STOPPED); }
   if (c.v > 1) c.restMs = -1;
   road.at(c.x, c.left, c.e, c.n, c.heading);
   if (c.dir < 0) c.heading = std::fmod(c.heading + 180, 360);
@@ -314,6 +314,7 @@ void World::move(Vehicle& c) {
 void World::gps(Vehicle& c) {
   if (t < c.nextFixMs) return;
   c.nextFixMs += 1000;
+  if (c.dead) return;                                                      // the GPS module has no power either
   const double f = std::exp(-1.0 / Model::kGpsDriftS), g = Model::kGpsSigmaM * std::sqrt(1 - f * f);
   c.ge = c.ge * f + g * c.gpsRng.gauss(); c.gn = c.gn * f + g * c.gpsRng.gauss();
   const double sp = std::fabs(c.v + c.gpsRng.gauss() * Model::kGpsSpeedNoise), hd = c.heading + c.gpsRng.gauss() * std::min(20.0, 3.0 / std::max(0.2, c.v));
@@ -351,7 +352,7 @@ void World::step() {
     if (!c.fw && !c.dead) c.boot();
     if (c.wireCut && !c.dead) {                                            // 940 uF feeds the 5 V converter for a moment: C (V1^2 - 7^2) / 2 / 0.5 W
       const double v0 = c.volts(), hold = 940e-6 * (v0 * v0 - 49) / 2 / 0.5 * 1000;
-      if (double(t - c.cutMs) > hold) { c.dead = true; c.fw.reset(); c.lampL = c.lampR = c.buzz = false; c.blinkingNow = false; }
+      if (double(t - c.cutMs) > hold) { c.dead = true; c.fw.reset(); c.uart.clear(); c.uartPos = 0; c.lampL = c.lampR = c.buzz = false; c.blinkingNow = false; }
     }
     if (c.dead) continue;
     c.buzzRose = false;

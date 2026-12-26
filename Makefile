@@ -1,0 +1,60 @@
+# SANKET. Everything runs on a laptop. First time: tools/setup.sh
+# To start again from nothing, delete the build folder by hand.
+SHELL := /bin/bash
+MAKEFLAGS += --no-print-directory
+JOBS ?= $(shell n=$$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4); echo $$((n>2?n-1:1)))
+PY := .venv/bin/python
+CXX ?= c++
+INC := -Ifirmware/core -Ifirmware/hal -Ifirmware/targets/sim -Ifirmware/targets/host
+STRICT := -Wall -Wextra -Wshadow -Wconversion -Wno-sign-conversion -Werror -fno-exceptions
+CORE := $(wildcard firmware/core/*.cpp)
+SIM := $(wildcard firmware/targets/sim/*.cpp)
+HDR := $(wildcard firmware/core/*.h firmware/hal/*.h firmware/targets/sim/*.h firmware/targets/host/*.h)
+GEN := build/.generated
+
+.PHONY: all check test scenarios sweep batch
+
+all: check test scenarios batch
+
+check:                      ## data agrees with itself
+	@$(PY) tools/check_pack.py | tail -1
+
+$(GEN): $(wildcard data/*) tools/gen_constants.py
+	@mkdir -p build && $(PY) tools/gen_constants.py && touch $@
+$(HDR): ;
+
+# release objects for the runner, checked objects (address and undefined-behaviour sanitizers) for the tests
+build/o/core/%.o: firmware/core/%.cpp $(HDR) $(GEN)
+	@mkdir -p $(@D) && $(CXX) -std=c++17 -O2 $(STRICT) $(INC) -c $< -o $@
+build/o/%.o: firmware/targets/%.cpp $(HDR) $(GEN)
+	@mkdir -p $(@D) && $(CXX) -std=c++17 -O2 -Wall -Wextra $(INC) -c $< -o $@
+build/t/core/%.o: firmware/core/%.cpp $(HDR) $(GEN)
+	@mkdir -p $(@D) && $(CXX) -std=c++17 -O1 -g -fsanitize=address,undefined $(STRICT) $(INC) -c $< -o $@
+build/t/%.o: firmware/targets/%.cpp $(HDR) $(GEN)
+	@mkdir -p $(@D) && $(CXX) -std=c++17 -O1 -fsanitize=address,undefined -Wall $(INC) -c $< -o $@
+
+OBJ := $(CORE:firmware/core/%.cpp=build/o/core/%.o) $(SIM:firmware/targets/%.cpp=build/o/%.o)
+TOBJ := $(CORE:firmware/core/%.cpp=build/t/core/%.o) $(SIM:firmware/targets/%.cpp=build/t/%.o)
+build/sanket: $(OBJ) build/o/host/main.o
+	@$(CXX) $^ -pthread -o $@
+build/tests: $(TOBJ) build/t/host/tests.o
+	@$(CXX) $^ -fsanitize=address,undefined -o $@
+build/path_cases.txt: reference/sanket_ref.py tools/gen_path_cases.py
+	@mkdir -p build && $(PY) tools/gen_path_cases.py $@
+
+test:                       ## firmware tests on the laptop
+	@$(MAKE) -j$(JOBS) build/tests build/path_cases.txt
+	@$(PY) tools/run_tests.py build/tests evidence/host-tests.txt
+
+scenarios:                  ## S01 to S15 with five seeds
+	@$(MAKE) -j$(JOBS) build/sanket
+	@build/sanket scenarios 5 evidence/scenarios.csv | tee evidence/scenarios.txt; exit $${PIPESTATUS[0]}
+
+sweep:                      ## 100 other seeds, printed as they are
+	@$(MAKE) -j$(JOBS) build/sanket
+	@build/sanket sweep 101 200 | tee evidence/seed-sweep.csv
+
+batch:                      ## 8,000 approaches and 1,000 oncoming passes
+	@$(MAKE) -j$(JOBS) build/sanket
+	@build/sanket batch evidence/batch.csv
+	@build/sanket oncoming 1000 | tee evidence/oncoming.csv
