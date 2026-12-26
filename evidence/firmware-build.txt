@@ -1,0 +1,8 @@
+ESP32-C3 build (Arduino-ESP32 2.0.17, GCC 8.4 RISC-V)
+
+pass  core/ compiles for the chip with all warnings treated as errors (13 files)
+pass  sanket: program 862 KB of a 1408 KB slot, memory 62 KB of 320 KB
+pass  laptop: program 834 KB of a 1408 KB slot, memory 62 KB of 320 KB
+pass  testprogram: program 302 KB of a 1408 KB slot, memory 15 KB of 320 KB
+pass  emulator: program 288 KB of a 1408 KB slot, memory 24 KB of 320 KB
+pass  flash plan ends at 3.73 MB of 4 MB: 2 x 1.38 MB programs, 0.63 MB voices, 0.20 MB safe places, 0.10 MB log
