@@ -10,7 +10,7 @@ PASS  5.3  same seed gives the same run
 PASS  5.4  real NH-19 road: warns: first voice 414 m
 PASS  5.5  GPX replay warns (made-up track, only to test the loader): first voice 328 m at 500 s of 858 s
 PASS  5.6  a bad GPX file gives a clear message
-PASS  5.7  message log has version and commit: # 1.0.0+a433498, commit df29b45, simulation with real firmware, GPX replay, seed 1
+PASS  5.7  message log has version and commit: # 1.0.0+826f165, commit 63e7520, simulation with real firmware, GPX replay, seed 1
 PASS  8  every part in parts3d.json can be picked, both models: 28 of 28 
 PASS  8  clicking in the 3D view picks parts: 17 different parts hit by a grid of clicks
 PASS  9  every netlist row is drawn, nothing extra: 63 of 63
@@ -27,6 +27,6 @@ PASS  12  each card prints on one page: 13 of 13
 PASS  12  Test this vehicle opens the road test
 PASS  13  works with the network off: no outside requests
 PASS  15  no text under 14 px and no sideways scroll at 1366 x 768
-PASS  16  40 vehicles at normal speed: 42 vehicles, 60 frames per second, 2 ms of computing per second of road time
+PASS  16  40 vehicles at normal speed: 42 vehicles, 2.3 ms of work per frame (60 frames per second leaves 16.7 ms). Shown: 30 frames per second; an empty page gets 30 on this computer right now
 PASS  17  guided demo runs to the end: 86 s, ends with: without "Crash: hits the vehicle ahead at 91 km/h", with "Speed 30 km/h, 121 m to go. First voice at 414 m"
 RESULT ALL OK (30 of 30)

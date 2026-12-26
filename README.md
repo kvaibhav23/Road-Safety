@@ -85,6 +85,36 @@ More: `make prove`, `make one-core`, `make studio-test`, `make sop`, `make rehea
 ## 6. Results
 
 <!-- results: filled by tools/gen_report.py -->
+All of this is **simulation with the real firmware**, unless a line says otherwise. No physical box was built or driven.
+
+| Between the vehicles | Speed | Warned in time | First voice, average | Stopping distance |
+|---|---|---|---|---|
+| Clear road | 60 km/h | 100.0 % | 239 m | 80 m |
+| Clear road | 80 km/h | 100.0 % | 319 m | 127 m |
+| Clear road | 100 km/h | 100.0 % | 400 m | 184 m |
+| Clear road | 120 km/h | 100.0 % | 479 m | 252 m |
+| Trucks | 60 km/h | 99.8 % | 239 m | 80 m |
+| Trucks | 80 km/h | 99.5 % | 310 m | 127 m |
+| Trucks | 100 km/h | 96.1 % | 357 m | 184 m |
+| Trucks | 120 km/h | 86.9 % | 375 m | 252 m |
+
+Conditions: 2 s driver reaction, 3 m/s2 braking, GPS error of about 5 m between two boxes, radio loss as in `data/scenarios.json`. 1,000 approaches per row. "In time" means the first voice came at or before the stopping distance.
+
+![First voice against stopping distance](evidence/batch-chart.png)
+
+- **Scenarios:** S01 to S15 meet their targets with five seeds each. S11 is only recorded, because it is a known limit.
+- **Oncoming vehicles:** 0 wrong warnings in 1,000 passes.
+- **One example, S01 at night with the same seed:** without SANKET the car hits the truck at 91 km/h. With SANKET it hears the first voice at 414 m and does not crash.
+- **Change one number:** with `first_voice_s` at 15 the first voice comes at 401 m on average. At 10 it comes at 260 m.
+- **Chip emulator:** the compiled ESP32-C3 program boots, reads GPS text, sends signed 30-byte messages and blinks both lamps in Espressif QEMU.
+
+### Where it fails
+
+- **Trucks block the radio.** At 120 km/h with trucks between, only 86.9 % are warned in time.
+- **Following too close (S11).** A truck brakes hard 120 m ahead: first voice at 12 m, 4.6 s after the truck braked; reaches the truck at 91 km/h. Too late to help.
+- **Parked vehicle 18 m beside the road.** 85 % of passing cars are warned wrongly. The pack's earlier study expected about 65 %. GPS cannot tell 18 m from the road well enough.
+- **Service road 32 m away (S04).** 3 of 100 extra seeds gave a wrong warning.
+- **Not tested at all:** real radio range, GPS under a dashboard, heat, water, and the phone page and fitting steps with real fitters.
 <!-- end of results -->
 
 Full numbers: [docs/TEST-REPORT.md](docs/TEST-REPORT.md). Where we did not follow the plan exactly: [docs/deviations.md](docs/deviations.md). Security, and what is weak: [docs/security.md](docs/security.md).

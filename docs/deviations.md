@@ -50,7 +50,7 @@ The data files were followed.
 - **GPX replay** was tested only with a made-up track along NH-19. No real drive has been replayed yet. The broken-down truck in a replay is virtual.
 - **Low battery** is written in the log, but the health light stays green, because `spec/04` does not list it as a fault. A lost GPS turns the light red after 10 minutes with the engine on.
 - **Top view** is straightened, and the width of the road is drawn larger than its length. The driver's view keeps the real curve.
-- **40 vehicles at 60 frames per second** was measured on one Apple laptop only.
+- **40 vehicles at 60 frames per second** was tried on one Apple laptop only. It showed 60 in normal mode and 30 in battery saving mode, where even an empty page gets 30. So the check compares with an empty page and also records the work per frame.
 - **First voice with the limit at 10 s** is about 260 m on average, not 278 m. The same gap of about 17 m exists at 15 s (401 m against 417 m): the box must wait for the next GPS reading and message.
 
 ## Drawings and manual
