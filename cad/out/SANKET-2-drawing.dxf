@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461402.0343981483
+2461402.0375694446
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461402.0343981483
+2461402.0375694446
   9
 $TDUUPDATE
  40
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{19E74244-6365-47A7-A857-493ED40CB68B}
+{5A14C8FB-1632-468B-96DE-DA71AD1B5A3F}
   9
 $VERSIONGUID
   2
-{1445EDFC-1B0E-4908-BCB4-1354468B4004}
+{46373386-E9DF-4AE1-8A20-BC4FC70344C6}
   9
 $EXTNAMES
 290
@@ -1323,9 +1323,9 @@ ISM
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -1339,9 +1339,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -6245,13 +6245,13 @@ AcDbEntity
 100
 AcDbLine
  10
-51.5
+51.2
  20
 219.0
  30
 0.0
  11
-51.5
+51.2
  21
 243.0
  31
@@ -6269,13 +6269,13 @@ AcDbEntity
 100
 AcDbLine
  10
-128.5
+128.8
  20
 219.0
  30
 0.0
  11
-128.5
+128.8
  21
 243.0
  31
@@ -6297,7 +6297,7 @@ AcDbBlockReference
   2
 _ARCHTICK
  10
-51.5
+51.2
  20
 242.0
  30
@@ -6325,7 +6325,7 @@ AcDbBlockReference
   2
 _ARCHTICK
  10
-128.5
+128.8
  20
 242.0
  30
@@ -6349,13 +6349,13 @@ AcDbEntity
 100
 AcDbLine
  10
-51.5
+51.2
  20
 242.0
  30
 0.0
  11
-128.5
+128.8
  21
 242.0
  31
@@ -6385,7 +6385,7 @@ AcDbMText
  71
 5
   1
-77
+77.6
   7
 OpenSansCondensed-Light
   0
@@ -6401,7 +6401,7 @@ Defpoints
 100
 AcDbPoint
  10
-51.5
+51.2
  20
 242.0
  30
@@ -6419,7 +6419,7 @@ Defpoints
 100
 AcDbPoint
  10
-51.5
+51.2
  20
 218.0
  30
@@ -6437,7 +6437,7 @@ Defpoints
 100
 AcDbPoint
  10
-128.5
+128.8
  20
 218.0
  30
@@ -15685,7 +15685,7 @@ AcDbDimension
   3
 EZDXF
  10
-51.5
+51.2
  20
 242.0
  30
@@ -15705,13 +15705,13 @@ EZDXF
 100
 AcDbAlignedDimension
  13
-51.5
+51.2
  23
 218.0
  33
 0.0
  14
-128.5
+128.8
  24
 218.0
  34
@@ -16191,7 +16191,7 @@ AcDbText
  10
 50.0
  20
-240.0
+256.0
  30
 0.0
  40
@@ -16201,7 +16201,7 @@ TOP (label side, faces the sky)
  11
 50.0
  21
-240.0
+256.0
  31
 0.0
 100
@@ -16539,7 +16539,7 @@ AcDbText
  40
 3.0
   1
-Scale 1:1 on A3   Sizes in mm   First-principles design, not yet built
+Scale 1:1 on A3   Sizes in mm   Design only, not yet built
  11
 254.0
  21
@@ -17681,7 +17681,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-26T19:19:32.040370+00:00
+1.4.5 @ 2026-12-26T19:24:06.049970+00:00
   0
 VISUALSTYLE
   5
@@ -18393,7 +18393,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-26T19:19:32.808238+00:00
+1.4.5 @ 2026-12-26T19:24:06.251745+00:00
   0
 ENDSEC
   0
