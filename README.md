@@ -21,7 +21,7 @@ One circuit board and one program, in two boxes:
 | Warns with | Voice through the vehicle's own speakers, and a light | Loud buzzer and a light |
 | Parts for one prototype | Rs 1,406 | Rs 1,356 |
 
-Who uses it: highway drivers, truck and bus fleets, farmers and riders. Six wiring kits cover 13 vehicle types. A driver without a box is helped too, because the stopped vehicle blinks its hazards by itself.
+Who uses it: highway drivers, truck and bus fleets, farmers and riders. Six wiring kits cover 13 vehicle types. A driver without a box should gain too, because the stopped vehicle blinks its hazards by itself.
 
 ## 3. How it works
 
