@@ -1,0 +1,4 @@
+63 connections in 38 nets, 99 pins. No net with only one end: ok
+schematic.svg: 63 connections drawn, 63 match the netlist
+harness K1 to K6: every box wire is in the netlist, no loose ends, 10 of 10 harness wires used
+RESULT ALL OK

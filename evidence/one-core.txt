@@ -1,0 +1,6 @@
+Searched 54 files outside firmware/core and reference for 10 rule values and for code that picks a warning.
+  only shown or tested: studio/src/tabs/RoadTest.tsx:17: ["Closing speed", (c, own) => `closing at ${fmt(c.value)} km/h, needs ${fmt(c.limit)}. Own speed ${fmt(own)} k
+  only shown or tested: studio/src/tabs/RoadTest.tsx:74: <p className="soft" style={{ marginTop: 6 }}>Read from the firmware. First voice is set to {C.alert.first_voic
+  only shown or tested: studio/test/app.mjs:60: const set = Number(/First voice is set to ([\d.]+)/.exec(C)[1]), about = (set * 100) / 3.6; ok(2, `first voice
+  used in firmware/core: 20 times
+RESULT ALL OK, one set of alert code

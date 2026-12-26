@@ -7,3 +7,6 @@ dist/
 __pycache__/
 .DS_Store
 *.pyc
+studio/public/
+studio/src/generated/evidence/
+studio/src/generated/cad/

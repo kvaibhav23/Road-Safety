@@ -1,0 +1,151 @@
+# Made by tools/gen_drawings.py. For: Petrol scooter, Moped and small utility two-wheeler
+metadata:
+  title: 'SANKET harness K5: Scooter and moped'
+options:
+  fontname: Helvetica
+  bgcolor: white
+connectors:
+  BOX:
+    type: SANKET-2 box
+    pinlabels:
+    - RED
+    - BLACK
+    - YELLOW
+    - GREEN
+    - SEAL_LOOP
+    subtype: wires leave through the gland, no plug
+    notes: Name on each wire end = pin HARNESS.* in data/netlist.csv
+    hide_disconnected_pins: true
+  BOX_POD:
+    type: SANKET-2 box
+    pinlabels: &id001
+    - SEAL
+    - 5V
+    - GND
+    - DIN
+    - BUZZER
+    subtype: pod cable
+  POD:
+    type: Light pod POD-B, with buzzer
+    pinlabels: *id001
+  FUSE:
+    type: Fuse 7.5 A
+    pinlabels:
+    - OUT
+    - IN
+    subtype: blade holder, within 150 mm of the battery tap
+  BATTERY:
+    type: Battery + 12 V
+    pinlabels:
+    - PLUS
+    subtype: ring or tap
+  BODY:
+    type: Vehicle body
+    pinlabels:
+    - EARTH
+    subtype: M6 ring on bare metal
+  LEFT:
+    type: Left indicator wire
+    pinlabels:
+    - LEFT
+    subtype: solder and glued sleeve
+  RIGHT:
+    type: Right indicator wire
+    pinlabels:
+    - RIGHT
+    subtype: solder and glued sleeve
+  BOLT:
+    type: Bracket bolt hole
+    pinlabels:
+    - LOOP
+    subtype: passes through, ends on the bracket
+cables:
+  W1:
+    wirecount: 4
+    gauge: 0.75 mm2
+    length: 1.2
+    colors:
+    - RD
+    - BK
+    - YE
+    - GN
+    wirelabels:
+    - RED
+    - BLACK
+    - YELLOW
+    - GREEN
+    notes: Proposed length, measure on the vehicle
+  W2:
+    wirecount: 1
+    gauge: 0.75 mm2
+    length: 0.15
+    colors:
+    - RD
+    notes: 150 mm at most
+  W3:
+    wirecount: 1
+    gauge: 0.22 mm2
+    length: 0.3
+    colors:
+    - BN
+    wirelabels:
+    - SEAL_LOOP
+    notes: Glue it. Cutting it is recorded
+  W4:
+    wirecount: 5
+    gauge: 0.22 mm2
+    length: 1.0
+    colors:
+    - BN
+    - RD
+    - BK
+    - WH
+    - VT
+    wirelabels: *id001
+    category: bundle
+    notes: Pod cable. Proposed length
+connections:
+- - BOX:
+    - RED
+  - W1:
+    - 1
+  - FUSE:
+    - OUT
+- - FUSE:
+    - IN
+  - W2:
+    - 1
+  - BATTERY:
+    - PLUS
+- - BOX:
+    - BLACK
+  - W1:
+    - 2
+  - BODY:
+    - EARTH
+- - BOX:
+    - YELLOW
+  - W1:
+    - 3
+  - LEFT:
+    - LEFT
+- - BOX:
+    - GREEN
+  - W1:
+    - 4
+  - RIGHT:
+    - RIGHT
+- - BOX:
+    - SEAL_LOOP
+  - W3:
+    - 1
+  - BOLT:
+    - LOOP
+- - BOX_POD: *id001
+  - W4:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+  - POD: *id001
