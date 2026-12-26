@@ -4,7 +4,7 @@ const rows: [string, string, string][] = [
   ["Messages", "Real 30 bytes", "Made and checked by the firmware. You can save and decode them"],
   ["Radio", "Modelled", "71.9 ms on air, messages can collide, a box cannot hear while it sends, and the chance of hearing falls with distance"],
   ["GPS error", "Modelled", "A slow drift of 3.5 m in each box, so about 5 m between two boxes"],
-  ["Vehicles and drivers", "Modelled", "A driver reacts in 2 s and brakes at 3 m/s2 after the voice. Without a box, the driver brakes only when the hazard is in sight"],
+  ["Vehicles and drivers", "Modelled", "A driver reacts in 2 s and brakes at 3 m/s2 after the voice. Without a box, the driver brakes only when the hazard is in sight. Our assumption: blinking hazard lamps are seen from 3 times as far, at most 400 m"],
   ["Battery", "Modelled", "Size, lamp load and voltage drop"],
   ["The box itself", "Not built yet", "The 3D model, sizes and prices are a design. No unit has been built, fitted or driven"],
 ];

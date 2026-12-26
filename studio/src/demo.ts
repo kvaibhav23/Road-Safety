@@ -25,8 +25,8 @@ export async function runDemo() {
   skipTo(EV.LAMPS_ON, -2, "S03");
   await show("S03: this car comes from the other side. It hears the same message and stays silent.", 16);
   if (!alive()) return;
-  skipTo(EV.LAMPS_ON, 4, "S10");
-  await show("S10: only the truck has a box. Its blinking hazards still help a driver without one.", 16);
+  skipTo(EV.BRAKE, 9, "S10");
+  await show("S10: only the truck has a box. In this model, a driver without one sees the blinking hazards earlier and stops.", 16);
   if (!alive()) return;
   skipTo(EV.CLIP, 4, "S01", true);
   await show("The same event twice, at night. Left: no SANKET. Right: with SANKET.", 27);
