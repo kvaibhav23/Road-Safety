@@ -7,6 +7,7 @@ pass  1,000 random path checks agree with the Python reference within 1 m  (5 ch
         1000 cases: 596 on the path, 404 not on the path, 0 disagreements, largest difference 1.02318e-12 m
 pass  NMEA: bad checksums, empty fields, no fix  (14 checks)
 pass  states: driving, slow, stopped, possible breakdown, driving again  (12 checks)
+pass  GPS readings that come a little early do not cost a second  (3 checks)
 pass  a car that was never fast stays silent, a tractor does not need the highway test  (6 checks)
 pass  safe place, sleep and wake  (8 checks)
 pass  sleep also ends when the 60 s look finds the vehicle somewhere else  (2 checks)
@@ -44,4 +45,4 @@ pass  self-test passes on a good box and names what is wrong on a bad one  (4 ch
 pass  alert level and stopping distance equal the reference  (8 checks)
 pass  same seed, same result  (4 checks)
 
-35 of 35 tests pass, 3555 checks
+36 of 36 tests pass, 3558 checks

@@ -171,6 +171,11 @@ def build(model):
 def bb(s): return s.val().BoundingBox() if len(s.vals()) == 1 else cq.Compound.makeCompound(s.vals()).BoundingBox()
 
 
+def true_size(shapes):                                                          # from a fine mesh: exact for curved parts, where OpenCascade's own box is loose
+    v = [q for s in shapes for q in s.tessellate(0.01, 0.1)[0]]
+    return [max(getattr(q, k) for q in v) - min(getattr(q, k) for q in v) for k in "xyz"]
+
+
 def check(model, P, G):
     boxes = [(n, s, bb(s)) for n, s, _, _ in P]
     clash = []
@@ -326,8 +331,8 @@ def export(model, P, G):
     for n, s, col, _ in P: a.add(s, name=n, color=cq.Color(*[(int(col[k:k + 2], 16) / 255) ** 2.2 for k in (1, 3, 5)], 1))
     f = os.path.join(OUT, model + ".step"); a.save(f, exportType="STEP"); a.save(os.path.join(OUT, model + ".glb"), tolerance=0.08, angularTolerance=0.3)
     back = importers.importStep(f); n1 = sum(len(s.solids().vals()) for _, s, _, _ in P); n2 = len(back.solids().vals())
-    b1 = cq.Compound.makeCompound([v for _, s, _, _ in P for v in s.vals()]).BoundingBox(); b2 = cq.Compound.makeCompound(back.vals()).BoundingBox()
-    ok(n1 == n2 and all(abs(getattr(b1, k) - getattr(b2, k)) < 0.05 for k in ("xlen", "ylen", "zlen")), f"{model}: STEP opens again with {n2} of {n1} solids, {b2.xlen:.1f} x {b2.ylen:.1f} x {b2.zlen:.1f} mm outside (made {b1.xlen:.1f} x {b1.ylen:.1f} x {b1.zlen:.1f})")
+    b1, b2 = true_size([v for _, s, _, _ in P for v in s.vals()]), true_size(back.vals())
+    ok(n1 == n2 and all(abs(u - v) < 0.05 for u, v in zip(b1, b2)), f"{model}: STEP opens again with {n2} of {n1} solids, {b2[0]:.2f} x {b2[1]:.2f} x {b2[2]:.2f} mm outside, same as made")
     by = {n: s for n, s, _, _ in P}; pre = "" if model == "SANKET-4" else "sanket2-"
     stl = lambda s, n: exporters.export(s, os.path.join(OUT, n + ".stl"), tolerance=0.05, angularTolerance=0.2)
     printable(f"{model} base", by["BASE"]); printable(f"{model} lid (printed upside down)", by["LID"], -1); printable(f"{model} pod shell (printed face down)", by["POD_SHELL"], -1)

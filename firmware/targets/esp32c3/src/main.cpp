@@ -25,10 +25,12 @@ void setup() {
 #endif
 }
 
+#if !LAPTOP_GPS
 static void command(const String& c) {         // USB cable = authorised fitter
   if (c == "wifi") page::open(box, chip);
   else if (c == "test") { chip.calibrateLamps(); box.startSelfTest(); }
 }
+#endif
 
 void loop() {
   esp_task_wdt_reset();
