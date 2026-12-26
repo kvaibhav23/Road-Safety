@@ -1,0 +1,1962 @@
+{
+ "vehicles": [
+  {
+   "id": "car_older",
+   "name": "Car, SUV or van with a normal indicator relay",
+   "model": "SANKET-4",
+   "kit": "K1",
+   "power": "12 V battery +, usual: under the bonnet. Tap at the fuse box if easier",
+   "lamps": {
+    "mode": "DIRECT",
+    "count": 4,
+    "watt_each": 21,
+    "side": "2 x 5 W"
+   },
+   "lamp_tap": "indicator wires behind the dashboard or at the hazard switch plug",
+   "box_at": "on a metal bracket under the plastic dashboard top, near the instrument cluster",
+   "pod_at": "dashboard top, near the odometer",
+   "voice": "driver-side front speaker, through the stereo plug",
+   "vclass": "CAR",
+   "voltage": 12,
+   "fuse_a": 15,
+   "minutes": 60,
+   "kit_name": "Car and van",
+   "kit_extra": "stereo lead (ISO plug or model adapter)",
+   "wire_mm2": 1.5,
+   "lamp_count": 4,
+   "lamp_watt": 21,
+   "lamp_mode": "DIRECT",
+   "lamps_assumed": false,
+   "sound": "SPEAKER"
+  },
+  {
+   "id": "car_newer",
+   "name": "Car whose lamps are computer controlled (hazard button is a push-and-release button)",
+   "model": "SANKET-4",
+   "kit": "K1",
+   "power": "12 V battery +",
+   "lamps": {
+    "mode": "HAZ_PULSE",
+    "count": 4,
+    "watt_each": 21
+   },
+   "lamp_tap": "BLUE wire to the hazard button signal. Yellow and green only listen",
+   "box_at": "on a metal bracket under the plastic dashboard top, near the instrument cluster",
+   "pod_at": "dashboard top, near the odometer",
+   "voice": "driver-side front speaker, through a model-specific adapter lead",
+   "caution": "Do not feed power into lamp wires here. It can set a fault code. Test one car of each model first",
+   "vclass": "CAR",
+   "voltage": 12,
+   "fuse_a": 15,
+   "minutes": 60,
+   "kit_name": "Car and van",
+   "kit_extra": "stereo lead (ISO plug or model adapter)",
+   "wire_mm2": 1.5,
+   "lamp_count": 4,
+   "lamp_watt": 21,
+   "lamp_mode": "HAZ_PULSE",
+   "lamps_assumed": false,
+   "sound": "SPEAKER"
+  },
+  {
+   "id": "car_electric",
+   "name": "Electric car",
+   "model": "SANKET-4",
+   "kit": "K1",
+   "power": "the small 12 V battery only",
+   "lamps": {
+    "mode": "HAZ_PULSE"
+   },
+   "box_at": "on a metal bracket under the plastic dashboard top, near the instrument cluster",
+   "pod_at": "dashboard top, near the odometer",
+   "voice": "driver-side front speaker",
+   "caution": "Never open or touch orange high-voltage cables or the main battery",
+   "vclass": "CAR",
+   "voltage": 12,
+   "fuse_a": 15,
+   "minutes": 60,
+   "kit_name": "Car and van",
+   "kit_extra": "stereo lead (ISO plug or model adapter)",
+   "wire_mm2": 1.5,
+   "lamp_count": 4,
+   "lamp_watt": 21,
+   "lamp_mode": "HAZ_PULSE",
+   "lamps_assumed": true,
+   "sound": "SPEAKER",
+   "lamp_tap": null
+  },
+  {
+   "id": "pickup_lcv",
+   "name": "Pickup and small goods vehicle",
+   "model": "SANKET-4",
+   "kit": "K1",
+   "power": "12 V battery +, usual: beside the frame or under the seat",
+   "lamps": {
+    "mode": "DIRECT",
+    "count": 4,
+    "watt_each": 21
+   },
+   "box_at": "behind the dashboard panel",
+   "pod_at": "dashboard top",
+   "voice": "stereo speaker. If there is no stereo, use POD-B",
+   "vclass": "CAR",
+   "voltage": 12,
+   "fuse_a": 15,
+   "minutes": 60,
+   "kit_name": "Car and van",
+   "kit_extra": "stereo lead (ISO plug or model adapter)",
+   "wire_mm2": 1.5,
+   "lamp_count": 4,
+   "lamp_watt": 21,
+   "lamp_mode": "DIRECT",
+   "lamps_assumed": false,
+   "sound": "SPEAKER",
+   "lamp_tap": null
+  },
+  {
+   "id": "truck",
+   "name": "Truck and trailer",
+   "model": "SANKET-4",
+   "kit": "K2",
+   "power": "24 V battery +, usual: on the frame. Tap inside the cab at the fuse box",
+   "lamps": {
+    "mode": "DIRECT",
+    "count": 6,
+    "watt_each": 21
+   },
+   "lamp_tap": "indicator wires at the fuse box or hazard switch, so the trailer lamps blink too",
+   "box_at": "metal bracket behind the dashboard panel, under a plastic cover",
+   "pod_at": "dashboard, in front of the driver",
+   "voice": "cab speaker. If there is no stereo, use POD-B",
+   "vclass": "HEAVY",
+   "voltage": 24,
+   "fuse_a": 15,
+   "minutes": 60,
+   "kit_name": "Truck and bus",
+   "kit_extra": "stereo lead, 5 m loom",
+   "wire_mm2": 1.5,
+   "lamp_count": 6,
+   "lamp_watt": 21,
+   "lamp_mode": "DIRECT",
+   "lamps_assumed": false,
+   "sound": "SPEAKER"
+  },
+  {
+   "id": "bus",
+   "name": "Bus",
+   "model": "SANKET-4",
+   "kit": "K2",
+   "power": "24 V, driver's fuse box",
+   "lamps": {
+    "mode": "DIRECT",
+    "count": 6,
+    "watt_each": 21
+   },
+   "box_at": "behind the driver's panel",
+   "pod_at": "driver's dashboard",
+   "voice": "driver-side speaker only, not the passenger speakers",
+   "vclass": "HEAVY",
+   "voltage": 24,
+   "fuse_a": 15,
+   "minutes": 60,
+   "kit_name": "Truck and bus",
+   "kit_extra": "stereo lead, 5 m loom",
+   "wire_mm2": 1.5,
+   "lamp_count": 6,
+   "lamp_watt": 21,
+   "lamp_mode": "DIRECT",
+   "lamps_assumed": false,
+   "sound": "SPEAKER",
+   "lamp_tap": null
+  },
+  {
+   "id": "tractor",
+   "name": "Tractor, with or without trolley",
+   "model": "SANKET-2",
+   "kit": "K3",
+   "power": "12 V battery +",
+   "lamps": {
+    "mode": "DIRECT",
+    "count": 4,
+    "watt_each": 21
+   },
+   "lamp_tap": "at the 7-pin trailer socket feed, so the trolley lamps blink too",
+   "box_at": "under the plastic meter panel. Metal blocks GPS",
+   "pod_at": "beside the meter panel",
+   "voice": "buzzer. The engine is loud, so the light matters more",
+   "vclass": "TRACTOR",
+   "voltage": 12,
+   "fuse_a": 15,
+   "minutes": 45,
+   "kit_name": "Tractor",
+   "kit_extra": "plastic cover for metal dashboards",
+   "wire_mm2": 1.5,
+   "lamp_count": 4,
+   "lamp_watt": 21,
+   "lamp_mode": "DIRECT",
+   "lamps_assumed": false,
+   "sound": "BUZZER"
+  },
+  {
+   "id": "motorcycle",
+   "name": "Motorcycle",
+   "model": "SANKET-2",
+   "kit": "K4",
+   "power": "12 V battery +, usual: under the seat or behind a side panel",
+   "lamps": {
+    "mode": "DIRECT",
+    "count": 4,
+    "watt_each": 10
+   },
+   "lamp_tap": "indicator wires near the flasher relay, usual: under the seat or tank",
+   "box_at": "under the seat, strapped to the frame, label side up. Never under a metal tank or grab rail",
+   "pod_at": "handlebar clamp beside the meter",
+   "voice": "buzzer pattern and red light. No speech",
+   "vclass": "TWO_WHEELER",
+   "voltage": 12,
+   "fuse_a": 7.5,
+   "minutes": 30,
+   "kit_name": "Motorcycle",
+   "kit_extra": "handlebar clamp, zip-tie loom",
+   "wire_mm2": 0.75,
+   "lamp_count": 4,
+   "lamp_watt": 10,
+   "lamp_mode": "DIRECT",
+   "lamps_assumed": false,
+   "sound": "BUZZER"
+  },
+  {
+   "id": "scooter",
+   "name": "Petrol scooter",
+   "model": "SANKET-2",
+   "kit": "K5",
+   "power": "12 V battery +, usual: under the floorboard, seat or front apron",
+   "lamps": {
+    "mode": "DIRECT",
+    "count": 4,
+    "watt_each": 10
+   },
+   "box_at": "inside the plastic front apron or under the seat rim. Plastic body, so GPS works well",
+   "pod_at": "mirror stem",
+   "voice": "buzzer and light",
+   "vclass": "TWO_WHEELER",
+   "voltage": 12,
+   "fuse_a": 7.5,
+   "minutes": 30,
+   "kit_name": "Scooter and moped",
+   "kit_extra": "mirror-stem washer mount",
+   "wire_mm2": 0.75,
+   "lamp_count": 4,
+   "lamp_watt": 10,
+   "lamp_mode": "DIRECT",
+   "lamps_assumed": false,
+   "sound": "BUZZER",
+   "lamp_tap": null
+  },
+  {
+   "id": "moped",
+   "name": "Moped and small utility two-wheeler",
+   "model": "SANKET-2",
+   "kit": "K5",
+   "power": "12 V battery +. Models with no battery or with 6 V cannot use SANKET",
+   "lamps": {
+    "mode": "DIRECT",
+    "count": 4,
+    "watt_each": 10
+   },
+   "box_at": "under the seat",
+   "pod_at": "handlebar or mirror stem",
+   "voice": "buzzer and light",
+   "vclass": "TWO_WHEELER",
+   "voltage": 12,
+   "fuse_a": 7.5,
+   "minutes": 30,
+   "kit_name": "Scooter and moped",
+   "kit_extra": "mirror-stem washer mount",
+   "wire_mm2": 0.75,
+   "lamp_count": 4,
+   "lamp_watt": 10,
+   "lamp_mode": "DIRECT",
+   "lamps_assumed": false,
+   "sound": "BUZZER",
+   "lamp_tap": null
+  },
+  {
+   "id": "escooter",
+   "name": "Electric scooter",
+   "model": "SANKET-2",
+   "kit": "K6",
+   "power": "output of the 12 V converter that feeds the lamps. Prefer a point that stays live with the key off",
+   "lamps": {
+    "mode": "DIRECT",
+    "count": 4,
+    "watt_each": 3
+   },
+   "box_at": "front apron or under the seat rim, away from the main battery",
+   "pod_at": "mirror stem",
+   "voice": "buzzer and light",
+   "caution": "Never connect to the 48 to 72 V main battery. If 12 V dies with the key, the warning works only while the key is on",
+   "vclass": "TWO_WHEELER",
+   "voltage": 12,
+   "fuse_a": 7.5,
+   "minutes": 40,
+   "kit_name": "Electric and three-wheeler",
+   "kit_extra": "tap for the 12 V converter output",
+   "wire_mm2": 0.75,
+   "lamp_count": 4,
+   "lamp_watt": 3,
+   "lamp_mode": "DIRECT",
+   "lamps_assumed": false,
+   "sound": "BUZZER",
+   "lamp_tap": null
+  },
+  {
+   "id": "auto_rickshaw",
+   "name": "Auto-rickshaw (petrol, CNG, diesel)",
+   "model": "SANKET-2",
+   "kit": "K6",
+   "power": "12 V battery +, usual: under the driver or rear seat",
+   "lamps": {
+    "mode": "DIRECT",
+    "count": 4,
+    "watt_each": 10
+   },
+   "box_at": "behind the front plastic panel, below the windscreen",
+   "pod_at": "beside the meter",
+   "voice": "buzzer and light",
+   "vclass": "THREE_WHEELER",
+   "voltage": 12,
+   "fuse_a": 7.5,
+   "minutes": 40,
+   "kit_name": "Electric and three-wheeler",
+   "kit_extra": "tap for the 12 V converter output",
+   "wire_mm2": 0.75,
+   "lamp_count": 4,
+   "lamp_watt": 10,
+   "lamp_mode": "DIRECT",
+   "lamps_assumed": false,
+   "sound": "BUZZER",
+   "lamp_tap": null
+  },
+  {
+   "id": "e_rickshaw",
+   "name": "E-rickshaw and electric goods three-wheeler",
+   "model": "SANKET-2",
+   "kit": "K6",
+   "power": "output of the 48 V to 12 V converter",
+   "lamps": {
+    "mode": "DIRECT",
+    "count": 4,
+    "watt_each": 10
+   },
+   "box_at": "behind the front panel",
+   "pod_at": "beside the meter",
+   "voice": "buzzer and light",
+   "caution": "Never connect to the 48 V battery directly",
+   "vclass": "THREE_WHEELER",
+   "voltage": 12,
+   "fuse_a": 7.5,
+   "minutes": 40,
+   "kit_name": "Electric and three-wheeler",
+   "kit_extra": "tap for the 12 V converter output",
+   "wire_mm2": 0.75,
+   "lamp_count": 4,
+   "lamp_watt": 10,
+   "lamp_mode": "DIRECT",
+   "lamps_assumed": false,
+   "sound": "BUZZER",
+   "lamp_tap": null
+  }
+ ],
+ "models": {
+  "SANKET-4": {
+   "box": "62 x 50 x 22 mm, hidden",
+   "pod": "POD-L",
+   "voice": "vehicle's own speakers",
+   "for": "closed vehicles with a cabin"
+  },
+  "SANKET-2": {
+   "box": "68 x 56 x 28 mm, waterproof",
+   "pod": "POD-B",
+   "voice": "95 dB buzzer patterns and light",
+   "for": "open vehicles"
+  }
+ },
+ "kits": {
+  "K1": {
+   "name": "Car and van",
+   "voltage": 12,
+   "fuse_a": 15,
+   "wire_mm2": 1.5,
+   "extra": "stereo lead (ISO plug or model adapter)",
+   "minutes": 60
+  },
+  "K2": {
+   "name": "Truck and bus",
+   "voltage": 24,
+   "fuse_a": 15,
+   "wire_mm2": 1.5,
+   "extra": "stereo lead, 5 m loom",
+   "minutes": 60
+  },
+  "K3": {
+   "name": "Tractor",
+   "voltage": 12,
+   "fuse_a": 15,
+   "wire_mm2": 1.5,
+   "extra": "plastic cover for metal dashboards",
+   "minutes": 45
+  },
+  "K4": {
+   "name": "Motorcycle",
+   "voltage": 12,
+   "fuse_a": 7.5,
+   "wire_mm2": 0.75,
+   "extra": "handlebar clamp, zip-tie loom",
+   "minutes": 30
+  },
+  "K5": {
+   "name": "Scooter and moped",
+   "voltage": 12,
+   "fuse_a": 7.5,
+   "wire_mm2": 0.75,
+   "extra": "mirror-stem washer mount",
+   "minutes": 30
+  },
+  "K6": {
+   "name": "Electric and three-wheeler",
+   "voltage": 12,
+   "fuse_a": 7.5,
+   "wire_mm2": 0.75,
+   "extra": "tap for the 12 V converter output",
+   "minutes": 40
+  }
+ },
+ "not_supported": [
+  "Vehicles with no battery or a 6 V system",
+  "Bicycles, animal carts and hand carts (no power)"
+ ],
+ "wire_colours": {
+  "RED": "battery +, through the fuse",
+  "BLACK": "vehicle body earth",
+  "YELLOW": "left indicator",
+  "GREEN": "right indicator",
+  "BLUE": "hazard button signal, newer cars only",
+  "WHITE_and_WHITE_BLACK": "to the driver-side speaker, + and -",
+  "GREY_and_GREY_BLACK": "from the stereo, + and -",
+  "THIN_BROWN": "seal loop through the bracket bolt"
+ },
+ "netlist": [
+  {
+   "id": 0,
+   "net": "VBAT_IN",
+   "from": "HARNESS.RED",
+   "to": "F1.1",
+   "note": "Battery + from the vehicle. F1 is in the harness within 150 mm of the battery"
+  },
+  {
+   "id": 1,
+   "net": "VBAT_F",
+   "from": "F1.2",
+   "to": "U4.VIN",
+   "note": "After the fuse"
+  },
+  {
+   "id": 2,
+   "net": "VBAT_F",
+   "from": "F1.2",
+   "to": "D1.K",
+   "note": "SMCJ33A surge guard to GND"
+  },
+  {
+   "id": 3,
+   "net": "VBAT_F",
+   "from": "F1.2",
+   "to": "Q1.S",
+   "note": "Left lamp switch source"
+  },
+  {
+   "id": 4,
+   "net": "VBAT_F",
+   "from": "F1.2",
+   "to": "Q2.S",
+   "note": "Right lamp switch source"
+  },
+  {
+   "id": 5,
+   "net": "VBAT_F",
+   "from": "F1.2",
+   "to": "R1.1",
+   "note": "Battery sense divider top (150k)"
+  },
+  {
+   "id": 6,
+   "net": "VBAT_F",
+   "from": "F1.2",
+   "to": "C1.P",
+   "note": "Hold-up capacitor (2 x 470 uF 50 V) after a series diode in U4 input path"
+  },
+  {
+   "id": 7,
+   "net": "GND",
+   "from": "HARNESS.BLACK",
+   "to": "U4.GND",
+   "note": "Vehicle body earth. One star point on the board"
+  },
+  {
+   "id": 8,
+   "net": "GND",
+   "from": "U4.GND",
+   "to": "D1.A",
+   "note": ""
+  },
+  {
+   "id": 9,
+   "net": "GND",
+   "from": "U4.GND",
+   "to": "C1.N",
+   "note": ""
+  },
+  {
+   "id": 10,
+   "net": "GND",
+   "from": "U4.GND",
+   "to": "U1.GND",
+   "note": ""
+  },
+  {
+   "id": 11,
+   "net": "GND",
+   "from": "U4.GND",
+   "to": "U2.GND",
+   "note": ""
+  },
+  {
+   "id": 12,
+   "net": "GND",
+   "from": "U4.GND",
+   "to": "U3.GND",
+   "note": ""
+  },
+  {
+   "id": 13,
+   "net": "GND",
+   "from": "U4.GND",
+   "to": "U5.GND",
+   "note": ""
+  },
+  {
+   "id": 14,
+   "net": "GND",
+   "from": "U4.GND",
+   "to": "U6.GND",
+   "note": ""
+  },
+  {
+   "id": 15,
+   "net": "GND",
+   "from": "U4.GND",
+   "to": "K1.COIL_N",
+   "note": "Through transistor Q3"
+  },
+  {
+   "id": 16,
+   "net": "GND",
+   "from": "U4.GND",
+   "to": "POD.GND",
+   "note": ""
+  },
+  {
+   "id": 17,
+   "net": "GND",
+   "from": "U4.GND",
+   "to": "R2.2",
+   "note": "Battery sense divider bottom (10k)"
+  },
+  {
+   "id": 18,
+   "net": "5V",
+   "from": "U4.VOUT",
+   "to": "U1.5V",
+   "note": "ESP32-C3 board makes 3V3 from this"
+  },
+  {
+   "id": 19,
+   "net": "5V",
+   "from": "U4.VOUT",
+   "to": "U5.VCC",
+   "note": "Amplifier"
+  },
+  {
+   "id": 20,
+   "net": "5V",
+   "from": "U4.VOUT",
+   "to": "K1.COIL_P",
+   "note": "Speaker changeover relay coil"
+  },
+  {
+   "id": 21,
+   "net": "5V",
+   "from": "U4.VOUT",
+   "to": "POD.5V",
+   "note": "Light pod supply through a 1N4148 (drops to 4.3 V so 3.3 V data is read correctly)"
+  },
+  {
+   "id": 22,
+   "net": "3V3",
+   "from": "U1.3V3",
+   "to": "U2.VCC",
+   "note": "GPS"
+  },
+  {
+   "id": 23,
+   "net": "3V3",
+   "from": "U1.3V3",
+   "to": "U3.VCC",
+   "note": "Radio. NEVER 5 V"
+  },
+  {
+   "id": 24,
+   "net": "3V3",
+   "from": "U1.3V3",
+   "to": "U6.VCC",
+   "note": "Shift register"
+  },
+  {
+   "id": 25,
+   "net": "VBAT_SENSE",
+   "from": "R1.2",
+   "to": "U1.GPIO0",
+   "note": "Divider 1/16: 36 V reads 2.25 V"
+  },
+  {
+   "id": 26,
+   "net": "VBAT_SENSE",
+   "from": "R1.2",
+   "to": "R2.1",
+   "note": ""
+  },
+  {
+   "id": 27,
+   "net": "SEAL",
+   "from": "POD.SEAL",
+   "to": "U1.GPIO1",
+   "note": "Seal loop runs through pod cable and bracket. Broken = high"
+  },
+  {
+   "id": 28,
+   "net": "SEAL_RET",
+   "from": "HARNESS.SEAL_LOOP",
+   "to": "POD.SEAL_RET",
+   "note": "Return leg through the bracket bolt hole to GND"
+  },
+  {
+   "id": 29,
+   "net": "RADIO_CS",
+   "from": "U1.GPIO2",
+   "to": "U3.NSS",
+   "note": "10k pull-up (GPIO2 is a boot pin and must be high)"
+  },
+  {
+   "id": 30,
+   "net": "LAMP_SENSE",
+   "from": "Q1.D",
+   "to": "R3.1",
+   "note": "Lamp wire check through 100k"
+  },
+  {
+   "id": 31,
+   "net": "LAMP_SENSE",
+   "from": "Q2.D",
+   "to": "R4.1",
+   "note": "Lamp wire check through 220k (different value so left and right can be told apart)"
+  },
+  {
+   "id": 32,
+   "net": "LAMP_SENSE_ADC",
+   "from": "R3.2",
+   "to": "U1.GPIO3",
+   "note": "Joined node with 10k to GND and 3V6 clamp"
+  },
+  {
+   "id": 33,
+   "net": "LAMP_SENSE_ADC",
+   "from": "R4.2",
+   "to": "U1.GPIO3",
+   "note": ""
+  },
+  {
+   "id": 34,
+   "net": "SPI_SCK",
+   "from": "U1.GPIO4",
+   "to": "U3.SCK",
+   "note": ""
+  },
+  {
+   "id": 35,
+   "net": "SPI_SCK",
+   "from": "U1.GPIO4",
+   "to": "U6.SRCLK",
+   "note": "Shared with the shift register"
+  },
+  {
+   "id": 36,
+   "net": "SPI_MISO",
+   "from": "U3.MISO",
+   "to": "U1.GPIO5",
+   "note": ""
+  },
+  {
+   "id": 37,
+   "net": "SPI_MOSI",
+   "from": "U1.GPIO6",
+   "to": "U3.MOSI",
+   "note": ""
+  },
+  {
+   "id": 38,
+   "net": "SPI_MOSI",
+   "from": "U1.GPIO6",
+   "to": "U6.SER",
+   "note": "Shared with the shift register"
+  },
+  {
+   "id": 39,
+   "net": "RADIO_IRQ",
+   "from": "U3.DIO0",
+   "to": "U1.GPIO7",
+   "note": ""
+  },
+  {
+   "id": 40,
+   "net": "POD_DATA",
+   "from": "U1.GPIO8",
+   "to": "POD.DIN",
+   "note": "Addressable LEDs. 10k pull-up (boot pin)"
+  },
+  {
+   "id": 41,
+   "net": "SR_LATCH",
+   "from": "U1.GPIO9",
+   "to": "U6.RCLK",
+   "note": "10k pull-up (boot pin)"
+  },
+  {
+   "id": 42,
+   "net": "SR_OE_N",
+   "from": "U1.GPIO10",
+   "to": "U6.OE_N",
+   "note": "10k pull-up. ALL OUTPUTS OFF until firmware is running"
+  },
+  {
+   "id": 43,
+   "net": "GPS_TX",
+   "from": "U2.TX",
+   "to": "U1.GPIO20",
+   "note": "NMEA 9600 baud"
+  },
+  {
+   "id": 44,
+   "net": "AUDIO_PWM",
+   "from": "U1.GPIO21",
+   "to": "U5.IN",
+   "note": "Through RC filter 1k / 10 nF and 1 uF"
+  },
+  {
+   "id": 45,
+   "net": "LAMP_L_CTL",
+   "from": "U6.Q0",
+   "to": "Q1.G",
+   "note": "Through NPN level shifter. 10k gate to source and 12 V zener clamp"
+  },
+  {
+   "id": 46,
+   "net": "LAMP_R_CTL",
+   "from": "U6.Q1",
+   "to": "Q2.G",
+   "note": "Same circuit"
+  },
+  {
+   "id": 47,
+   "net": "SPK_SEL",
+   "from": "U6.Q2",
+   "to": "K1.COIL_N",
+   "note": "Drives Q3. Off = car stereo connected"
+  },
+  {
+   "id": 48,
+   "net": "BUZZER",
+   "from": "U6.Q3",
+   "to": "POD.BUZZER",
+   "note": "SANKET-2 only. Through NPN"
+  },
+  {
+   "id": 49,
+   "net": "AMP_EN",
+   "from": "U6.Q4",
+   "to": "U5.EN",
+   "note": "Mute when idle"
+  },
+  {
+   "id": 50,
+   "net": "RADIO_RST",
+   "from": "U6.Q5",
+   "to": "U3.RESET",
+   "note": "10k pull-up. Low = reset"
+  },
+  {
+   "id": 51,
+   "net": "GPS_PWR",
+   "from": "U6.Q6",
+   "to": "U2.EN",
+   "note": "High = GPS on"
+  },
+  {
+   "id": 52,
+   "net": "HAZ_PULSE",
+   "from": "U6.Q7",
+   "to": "HARNESS.BLUE",
+   "note": "Open-collector pulse to the hazard button wire. For new cars whose lamps are computer controlled"
+  },
+  {
+   "id": 53,
+   "net": "LAMP_LEFT",
+   "from": "Q1.D",
+   "to": "HARNESS.YELLOW",
+   "note": "Left indicator wire"
+  },
+  {
+   "id": 54,
+   "net": "LAMP_RIGHT",
+   "from": "Q2.D",
+   "to": "HARNESS.GREEN",
+   "note": "Right indicator wire"
+  },
+  {
+   "id": 55,
+   "net": "AMP_OUT_P",
+   "from": "U5.OUT_P",
+   "to": "K1.NO1",
+   "note": ""
+  },
+  {
+   "id": 56,
+   "net": "AMP_OUT_N",
+   "from": "U5.OUT_N",
+   "to": "K1.NO2",
+   "note": ""
+  },
+  {
+   "id": 57,
+   "net": "STEREO_P",
+   "from": "HARNESS.STEREO_P",
+   "to": "K1.NC1",
+   "note": "From the car stereo"
+  },
+  {
+   "id": 58,
+   "net": "STEREO_N",
+   "from": "HARNESS.STEREO_N",
+   "to": "K1.NC2",
+   "note": "From the car stereo. Never join this to GND"
+  },
+  {
+   "id": 59,
+   "net": "SPK_P",
+   "from": "K1.COM1",
+   "to": "HARNESS.SPEAKER_P",
+   "note": "To the driver-side front speaker"
+  },
+  {
+   "id": 60,
+   "net": "SPK_N",
+   "from": "K1.COM2",
+   "to": "HARNESS.SPEAKER_N",
+   "note": "To the driver-side front speaker"
+  },
+  {
+   "id": 61,
+   "net": "ANT_868",
+   "from": "U3.ANT",
+   "to": "AE1.1",
+   "note": "82 mm wire or helical antenna"
+  },
+  {
+   "id": 62,
+   "net": "ANT_GPS",
+   "from": "U2.RF_IN",
+   "to": "AE2.1",
+   "note": "25 x 25 mm patch facing the sky"
+  }
+ ],
+ "bom": [
+  {
+   "ref": "U1",
+   "part": "Brain",
+   "prototype_part": "ESP32-C3 SuperMini",
+   "product_part": "ESP32-C3-MINI-1-N4",
+   "qty_sanket4": "1",
+   "qty_sanket2": "1",
+   "price_inr_each": "254",
+   "price_basis": "listing",
+   "where_seen": "Robocraze"
+  },
+  {
+   "ref": "U2",
+   "part": "GPS receiver with patch antenna",
+   "prototype_part": "NEO-6M module",
+   "product_part": "ATGM336H-5N31 + 25x25x4 patch",
+   "qty_sanket4": "1",
+   "qty_sanket2": "1",
+   "price_inr_each": "260",
+   "price_basis": "listing",
+   "where_seen": "IndiaMART (Robotrox)"
+  },
+  {
+   "ref": "U3",
+   "part": "868 MHz LoRa radio",
+   "prototype_part": "RFM95W 868 MHz",
+   "product_part": "LLCC68 or SX1276 868 MHz module",
+   "qty_sanket4": "1",
+   "qty_sanket2": "1",
+   "price_inr_each": "400",
+   "price_basis": "listing",
+   "where_seen": "IndiaMART (Omatom)"
+  },
+  {
+   "ref": "U4",
+   "part": "Power converter 5-80 V in 5 V out",
+   "prototype_part": "XL7015 module",
+   "product_part": "XL7015E1 + 12x12x7 inductor",
+   "qty_sanket4": "1",
+   "qty_sanket2": "1",
+   "price_inr_each": "57",
+   "price_basis": "listing",
+   "where_seen": "Robocraze"
+  },
+  {
+   "ref": "U5",
+   "part": "Amplifier",
+   "prototype_part": "PAM8403 module",
+   "product_part": "PAM8403D",
+   "qty_sanket4": "1",
+   "qty_sanket2": "0",
+   "price_inr_each": "20",
+   "price_basis": "listing",
+   "where_seen": "Probots"
+  },
+  {
+   "ref": "K1",
+   "part": "Speaker changeover relay and stereo lead",
+   "prototype_part": "5 V DPDT relay 2 A",
+   "product_part": "DPDT 2 A 15x7.5x9.5",
+   "qty_sanket4": "1",
+   "qty_sanket2": "0",
+   "price_inr_each": "60",
+   "price_basis": "estimate",
+   "where_seen": "any electronics shop"
+  },
+  {
+   "ref": "Q1Q2",
+   "part": "Two lamp switches",
+   "prototype_part": "2 x 5 V relay board",
+   "product_part": "2 x IRF4905S P-MOSFET",
+   "qty_sanket4": "1",
+   "qty_sanket2": "1",
+   "price_inr_each": "90",
+   "price_basis": "listing",
+   "where_seen": "MakerBazar (2 x 45)"
+  },
+  {
+   "ref": "MISC",
+   "part": "74HC595, capacitors, SMCJ33A, seal loop, resistors, fuse",
+   "prototype_part": "through-hole",
+   "product_part": "SMD",
+   "qty_sanket4": "1",
+   "qty_sanket2": "1",
+   "price_inr_each": "65",
+   "price_basis": "estimate",
+   "where_seen": "any electronics shop"
+  },
+  {
+   "ref": "POD-L",
+   "part": "Light pod and cable",
+   "prototype_part": "3D print + 7 LEDs",
+   "product_part": "moulded 40x28x14",
+   "qty_sanket4": "1",
+   "qty_sanket2": "0",
+   "price_inr_each": "50",
+   "price_basis": "estimate",
+   "where_seen": "3D print shop"
+  },
+  {
+   "ref": "POD-B",
+   "part": "Light and buzzer pod and cable",
+   "prototype_part": "3D print + 7 LEDs + 95 dB buzzer",
+   "product_part": "moulded 40x28x14 IP67",
+   "qty_sanket4": "0",
+   "qty_sanket2": "1",
+   "price_inr_each": "70",
+   "price_basis": "estimate",
+   "where_seen": "3D print shop"
+  },
+  {
+   "ref": "BOX-4",
+   "part": "Sealed box, bracket, break-off bolts, wires",
+   "prototype_part": "3D print + steel strip",
+   "product_part": "moulded 62x50x22",
+   "qty_sanket4": "1",
+   "qty_sanket2": "0",
+   "price_inr_each": "150",
+   "price_basis": "estimate",
+   "where_seen": "3D print shop"
+  },
+  {
+   "ref": "BOX-2",
+   "part": "Waterproof box, strap plate, break-off bolts, wires, resin",
+   "prototype_part": "3D print + resin",
+   "product_part": "moulded 68x56x28 IP67",
+   "qty_sanket4": "0",
+   "qty_sanket2": "1",
+   "price_inr_each": "160",
+   "price_basis": "estimate",
+   "where_seen": "3D print shop"
+  }
+ ],
+ "parts3d": {
+  "_about": "Product board and boxes. Units mm. PCB origin = lower-left corner of the board, z = 0 at the board's top face. x,y = lower-left corner of the part; size = [x, y, z]. side 'top' grows up, 'bottom' grows down. The CAD script and the 3D viewer must both read this file.",
+  "pcb": {
+   "size": [
+    56,
+    44,
+    1.6
+   ],
+   "corner_radius": 3,
+   "holes_mm": [
+    [
+     3,
+     3
+    ],
+    [
+     53,
+     3
+    ],
+    [
+     3,
+     41
+    ],
+    [
+     53,
+     41
+    ]
+   ],
+   "hole_d": 2.4
+  },
+  "boxes": {
+   "SANKET-4": {
+    "outer": [
+     62,
+     50,
+     22
+    ],
+    "wall": 2,
+    "corner_radius": 4,
+    "sealing": "glued lid, resin-coated board",
+    "lugs": {
+     "size": [
+      9,
+      16,
+      3
+     ],
+     "bolt": "M5 break-off head"
+    }
+   },
+   "SANKET-2": {
+    "outer": [
+     68,
+     56,
+     28
+    ],
+    "wall": 3,
+    "corner_radius": 5,
+    "sealing": "fully potted, IP67 target",
+    "lugs": {
+     "size": [
+      9,
+      16,
+      4
+     ],
+     "bolt": "M5 break-off head"
+    }
+   }
+  },
+  "clearance_below_pcb": 3.0,
+  "pods": {
+   "POD-L": {
+    "outer": [
+     40,
+     28,
+     14
+    ],
+    "contains": [
+     "7 LED triangle",
+     "health LED"
+    ]
+   },
+   "POD-B": {
+    "outer": [
+     40,
+     28,
+     14
+    ],
+    "contains": [
+     "7 LED triangle",
+     "health LED",
+     "95 dB buzzer 12 mm"
+    ],
+    "mounts": "22-32 mm handlebar clamp or mirror-stem washer"
+   }
+  },
+  "parts": [
+   {
+    "ref": "U1",
+    "name": "Brain: ESP32-C3-MINI-1",
+    "side": "bottom",
+    "at": [
+     6,
+     26
+    ],
+    "size": [
+     16.6,
+     13.2,
+     2.4
+    ],
+    "color": "#1f7a4d",
+    "note": "Antenna end faces the board edge. Keep copper away under it"
+   },
+   {
+    "ref": "U3",
+    "name": "868 MHz LoRa radio",
+    "side": "bottom",
+    "at": [
+     26,
+     25
+    ],
+    "size": [
+     17,
+     16,
+     2.8
+    ],
+    "color": "#2b6cb0",
+    "note": "Antenna wire leaves at the edge"
+   },
+   {
+    "ref": "U2",
+    "name": "GPS receiver: ATGM336H",
+    "side": "bottom",
+    "at": [
+     6,
+     9
+    ],
+    "size": [
+     10.1,
+     9.7,
+     2.4
+    ],
+    "color": "#6b46c1",
+    "note": "Coax to the patch antenna"
+   },
+   {
+    "ref": "U6",
+    "name": "Output expander: 74HC595",
+    "side": "bottom",
+    "at": [
+     20,
+     11
+    ],
+    "size": [
+     10,
+     6.2,
+     1.8
+    ],
+    "color": "#4a5568",
+    "note": "All outputs off until firmware runs"
+   },
+   {
+    "ref": "U5",
+    "name": "Amplifier: PAM8403",
+    "side": "bottom",
+    "at": [
+     34,
+     11
+    ],
+    "size": [
+     10,
+     6.2,
+     1.8
+    ],
+    "color": "#b7791f",
+    "only": "SANKET-4"
+   },
+   {
+    "ref": "U4",
+    "name": "Power converter: XL7015",
+    "side": "top",
+    "at": [
+     6,
+     6
+    ],
+    "size": [
+     6.6,
+     10,
+     2.4
+    ],
+    "color": "#c05621"
+   },
+   {
+    "ref": "L1",
+    "name": "Power inductor",
+    "side": "top",
+    "at": [
+     14,
+     5
+    ],
+    "size": [
+     12,
+     12,
+     7
+    ],
+    "color": "#2d3748"
+   },
+   {
+    "ref": "C1a",
+    "name": "Hold-up capacitor 470 uF 50 V",
+    "side": "top",
+    "at": [
+     6,
+     30
+    ],
+    "size": [
+     20,
+     10,
+     10
+    ],
+    "color": "#2c5282",
+    "shape": "cylinder-x"
+   },
+   {
+    "ref": "C1b",
+    "name": "Hold-up capacitor 470 uF 50 V",
+    "side": "top",
+    "at": [
+     6,
+     19
+    ],
+    "size": [
+     20,
+     10,
+     10
+    ],
+    "color": "#2c5282",
+    "shape": "cylinder-x"
+   },
+   {
+    "ref": "Q1",
+    "name": "Left lamp switch: IRF4905S",
+    "side": "top",
+    "at": [
+     28,
+     5
+    ],
+    "size": [
+     10.2,
+     15,
+     4.7
+    ],
+    "color": "#1a202c"
+   },
+   {
+    "ref": "Q2",
+    "name": "Right lamp switch: IRF4905S",
+    "side": "top",
+    "at": [
+     39.5,
+     5
+    ],
+    "size": [
+     10.2,
+     15,
+     4.7
+    ],
+    "color": "#1a202c"
+   },
+   {
+    "ref": "D1",
+    "name": "Surge guard: SMCJ33A",
+    "side": "top",
+    "at": [
+     28,
+     21.5
+    ],
+    "size": [
+     8,
+     6,
+     2.4
+    ],
+    "color": "#718096"
+   },
+   {
+    "ref": "K1",
+    "name": "Speaker changeover relay",
+    "side": "top",
+    "at": [
+     28,
+     32
+    ],
+    "size": [
+     15,
+     7.5,
+     9.5
+    ],
+    "color": "#ecc94b",
+    "only": "SANKET-4"
+   },
+   {
+    "ref": "J1",
+    "name": "Wire exit block",
+    "side": "top",
+    "at": [
+     45,
+     21.5
+    ],
+    "size": [
+     8,
+     16,
+     8
+    ],
+    "color": "#a0aec0",
+    "note": "Wires are soldered and glued. No connector on the outside"
+   },
+   {
+    "ref": "AE2",
+    "name": "GPS patch antenna (glued under the lid)",
+    "side": "lid",
+    "at": [
+     28,
+     3
+    ],
+    "size": [
+     25,
+     25,
+     4
+    ],
+    "color": "#ed8936",
+    "note": "Must face the sky. Keep metal away from above it"
+   }
+  ],
+  "layers_for_exploded_view": [
+   "lid",
+   "AE2",
+   "top parts",
+   "pcb",
+   "bottom parts",
+   "base",
+   "bracket and bolts",
+   "harness",
+   "pod"
+  ]
+ },
+ "scenarios": {
+  "_about": "Road tests the simulator must ship with. 'expect' is what the test runner asserts. s = metres behind the hazard along the road, lane +1 = same direction, -1 = oncoming. All vehicles run the real firmware unless box=false. Type 'mixed' = random types from vehicles.yaml; 'mixed_cars_and_bikes' leaves out tractors and three-wheelers; 'attacker' sends messages signed with a wrong key, plus old recorded ones.",
+  "scenarios": [
+   {
+    "id": "S01",
+    "name": "Truck breaks down, car behind at 100",
+    "road": "straight",
+    "vehicles": [
+     {
+      "id": "T",
+      "type": "truck",
+      "event": "stop",
+      "at_s": 0,
+      "lane": 1
+     },
+     {
+      "id": "C",
+      "type": "car_older",
+      "s": 1100,
+      "kmh": 100,
+      "lane": 1
+     }
+    ],
+    "expect": {
+     "C.first_voice_m": [
+      380,
+      420
+     ],
+     "C.second_voice_m": [
+      190,
+      225
+     ],
+     "C.stops_or_slows_below_kmh": 40,
+     "T.lamps_on_within_s": 12
+    }
+   },
+   {
+    "id": "S02",
+    "name": "Same, on a bend of 800 m radius",
+    "road": "curve_800",
+    "copy_of": "S01",
+    "expect": {
+     "C.first_voice_m": [
+      370,
+      425
+     ]
+    }
+   },
+   {
+    "id": "S03",
+    "name": "Oncoming car stays silent",
+    "road": "straight",
+    "vehicles": [
+     {
+      "id": "T",
+      "type": "truck",
+      "event": "stop",
+      "lane": 1
+     },
+     {
+      "id": "O",
+      "type": "car_older",
+      "s": -1100,
+      "kmh": 100,
+      "lane": -1
+     }
+    ],
+    "expect": {
+     "O.voices": 0
+    }
+   },
+   {
+    "id": "S04",
+    "name": "Car on a service road 32 m away stays silent",
+    "road": "service_road_32",
+    "vehicles": [
+     {
+      "id": "T",
+      "type": "truck",
+      "event": "stop",
+      "lane": 1
+     },
+     {
+      "id": "X",
+      "type": "car_older",
+      "s": 1100,
+      "kmh": 60,
+      "lane": "service"
+     }
+    ],
+    "expect": {
+     "X.voices": 0
+    }
+   },
+   {
+    "id": "S05",
+    "name": "Jam of 20 vehicles, one fast car arrives",
+    "road": "straight",
+    "vehicles": [
+     {
+      "id": "Q",
+      "type": "mixed",
+      "count": 20,
+      "gap_m": 12,
+      "event": "stopped",
+      "lane": 1
+     },
+     {
+      "id": "C",
+      "type": "car_older",
+      "s": 1300,
+      "kmh": 90,
+      "lane": 1
+     }
+    ],
+    "expect": {
+     "messages_per_s_max": 1.5,
+     "last_vehicle_heard_min": 0.8,
+     "C.first_voice_m": [
+      330,
+      380
+     ]
+    }
+   },
+   {
+    "id": "S06",
+    "name": "Slow tractor at 18 km/h at night",
+    "road": "straight",
+    "vehicles": [
+     {
+      "id": "R",
+      "type": "tractor",
+      "kmh": 18,
+      "lane": 1
+     },
+     {
+      "id": "C",
+      "type": "car_older",
+      "s": 1300,
+      "kmh": 90,
+      "lane": 1
+     }
+    ],
+    "expect": {
+     "C.voices_min": 1,
+     "C.clip": "SLOW_AHEAD",
+     "R.lamps_on": false
+    }
+   },
+   {
+    "id": "S07",
+    "name": "Truck parks at a marked dhaba",
+    "road": "straight",
+    "vehicles": [
+     {
+      "id": "T",
+      "type": "truck",
+      "event": "stop_in_safe_place",
+      "lane": 1
+     },
+     {
+      "id": "C",
+      "type": "car_older",
+      "s": 1100,
+      "kmh": 90,
+      "lane": 1
+     }
+    ],
+    "expect": {
+     "T.messages": 0,
+     "C.voices": 0
+    }
+   },
+   {
+    "id": "S08",
+    "name": "Motorcycle rider warned by buzzer",
+    "road": "straight",
+    "vehicles": [
+     {
+      "id": "T",
+      "type": "truck",
+      "event": "stop",
+      "lane": 1
+     },
+     {
+      "id": "M",
+      "type": "motorcycle",
+      "s": 1000,
+      "kmh": 70,
+      "lane": 1
+     }
+    ],
+    "expect": {
+     "M.first_voice_m": [
+      260,
+      295
+     ],
+     "M.sound": "BUZZER"
+    }
+   },
+   {
+    "id": "S09",
+    "name": "Broken-down scooter warns a car",
+    "road": "straight",
+    "vehicles": [
+     {
+      "id": "B",
+      "type": "scooter",
+      "event": "stop",
+      "lane": 1
+     },
+     {
+      "id": "C",
+      "type": "car_older",
+      "s": 1100,
+      "kmh": 80,
+      "lane": 1
+     }
+    ],
+    "expect": {
+     "C.first_voice_m": [
+      300,
+      336
+     ],
+     "B.lamps_stop_by_s": 1210
+    }
+   },
+   {
+    "id": "S10",
+    "name": "Only the truck has a box",
+    "road": "straight",
+    "vehicles": [
+     {
+      "id": "T",
+      "type": "truck",
+      "event": "stop",
+      "lane": 1
+     },
+     {
+      "id": "C",
+      "type": "car_older",
+      "box": false,
+      "s": 1100,
+      "kmh": 90,
+      "lane": 1
+     }
+    ],
+    "expect": {
+     "T.lamps_on_within_s": 12,
+     "C.voices": 0
+    }
+   },
+   {
+    "id": "S11",
+    "name": "Too close: truck brakes hard 120 m ahead",
+    "road": "straight",
+    "vehicles": [
+     {
+      "id": "T",
+      "type": "truck",
+      "event": "hard_brake",
+      "s": 0,
+      "kmh": 60,
+      "lane": 1
+     },
+     {
+      "id": "C",
+      "type": "car_older",
+      "s": 120,
+      "kmh": 100,
+      "lane": 1
+     }
+    ],
+    "expect": {
+     "record_only": true
+    },
+    "note": "Known limit. Show honestly that the voice is too late here"
+   },
+   {
+    "id": "S12",
+    "name": "Fake message is rejected",
+    "road": "straight",
+    "vehicles": [
+     {
+      "id": "A",
+      "type": "attacker",
+      "s": 0
+     },
+     {
+      "id": "C",
+      "type": "car_older",
+      "s": 900,
+      "kmh": 90,
+      "lane": 1
+     }
+    ],
+    "expect": {
+     "C.voices": 0,
+     "C.rejected_min": 1
+    }
+   },
+   {
+    "id": "S13",
+    "name": "Power wire cut",
+    "road": "bench",
+    "vehicles": [
+     {
+      "id": "T",
+      "type": "truck",
+      "event": "cut_power",
+      "at_s": 20
+     }
+    ],
+    "expect": {
+     "T.log_contains": "POWER_CUT",
+     "T.health_light_after_return": "red_if_long_or_repeated"
+    }
+   },
+   {
+    "id": "S14",
+    "name": "Truck battery runs low while blinking",
+    "road": "bench",
+    "vehicles": [
+     {
+      "id": "T",
+      "type": "truck",
+      "event": "stop",
+      "battery_ah": 10
+     }
+    ],
+    "expect": {
+     "T.lamps_off_below_v": 23.6,
+     "T.radio_still_on": true
+    }
+   },
+   {
+    "id": "S15",
+    "name": "Slow traffic inside a town",
+    "road": "town",
+    "vehicles": [
+     {
+      "id": "V",
+      "type": "mixed_cars_and_bikes",
+      "count": 15,
+      "kmh_max": 35
+     }
+    ],
+    "expect": {
+     "messages": 0,
+     "voices": 0
+    }
+   }
+  ],
+  "batch_runs": {
+   "_about": "Run headless with GPS error (5 m, 1 sigma between two boxes) and random message loss. Expected shares come from the earlier Python study; allow +/-3 percentage points.",
+   "runs_each": 1000,
+   "warned_in_time_percent": {
+    "clear": {
+     "60": 100,
+     "80": 100,
+     "100": 99.8,
+     "120": 99.9
+    },
+    "trucks_between": {
+     "60": 99.9,
+     "80": 99.2,
+     "100": 95.9,
+     "120": 84.6
+    }
+   },
+   "message_heard_probability": {
+    "clear": "0.95 / (1 + exp((d - 750) / 90))",
+    "trucks_between": "0.70 / (1 + exp((d - 450) / 80))"
+   },
+   "known_weak_spot": "Vehicle parked 18 m beside the road: about 65 % of main-road cars are warned wrongly. Report it, do not hide it"
+  }
+ },
+ "vectors": {
+  "key_ascii": "SANKET-TEST-KEY-NOT-FOR-PRODUCTS",
+  "airtime_ms": 71.936,
+  "messages": [
+   {
+    "input": {
+     "state": 2,
+     "vclass": 1,
+     "temp_id": 1223476,
+     "lat": 25.93,
+     "lon": 80.8,
+     "heading_deg": 112.5,
+     "speed_kmh": 0,
+     "utc_s": 45296,
+     "trail_en": [
+      [
+       -92.388,
+       38.268
+      ],
+      [
+       -203.253,
+       84.19
+      ],
+      [
+       -351.074,
+       145.42
+      ],
+      [
+       -554.328,
+       229.61
+      ],
+      [
+       -831.492,
+       344.415
+      ]
+     ]
+    },
+    "hex": "5112ab340f749aa030291a005000f405e70bd412bb1d982b5878641628b5",
+    "decoded": {
+     "version": 1,
+     "state": 2,
+     "vclass": 1,
+     "temp_id": 1223476,
+     "lat": 25.93,
+     "lon": 80.8,
+     "heading_deg": 112.5,
+     "speed_kmh": 0.0,
+     "trail": [
+      [
+       -96,
+       40
+      ],
+      [
+       -200,
+       88
+      ],
+      [
+       -352,
+       144
+      ],
+      [
+       -552,
+       232
+      ],
+      [
+       -832,
+       344
+      ]
+     ],
+     "utc_s": 45296
+    }
+   },
+   {
+    "input": {
+     "state": 1,
+     "vclass": 2,
+     "temp_id": 7,
+     "lat": 26.4499,
+     "lon": 80.3319,
+     "heading_deg": 0,
+     "speed_kmh": 18,
+     "utc_s": 0,
+     "trail_en": [
+      [
+       0,
+       -100
+      ],
+      [
+       0,
+       -220
+      ],
+      [
+       0,
+       -380
+      ],
+      [
+       0,
+       -600
+      ],
+      [
+       0,
+       -900
+      ]
+     ]
+    },
+    "hex": "4a0000070fc3ef382fe1acd8002400f400e400d000b500900000eec85f5a",
+    "decoded": {
+     "version": 1,
+     "state": 1,
+     "vclass": 2,
+     "temp_id": 7,
+     "lat": 26.4499,
+     "lon": 80.3319,
+     "heading_deg": 0.0,
+     "speed_kmh": 18.0,
+     "trail": [
+      [
+       0,
+       -96
+      ],
+      [
+       0,
+       -224
+      ],
+      [
+       0,
+       -384
+      ],
+      [
+       0,
+       -600
+      ],
+      [
+       0,
+       -896
+      ]
+     ],
+     "utc_s": 0
+    }
+   },
+   {
+    "input": {
+     "state": 3,
+     "vclass": 3,
+     "temp_id": 16777215,
+     "lat": -1e-07,
+     "lon": 179.9999999,
+     "heading_deg": 359.9,
+     "speed_kmh": 200,
+     "utc_s": 86399,
+     "trail_en": [
+      [
+       100,
+       0
+      ],
+      [
+       220,
+       0
+      ],
+      [
+       380,
+       0
+      ],
+      [
+       600,
+       0
+      ],
+      [
+       900,
+       0
+      ]
+     ]
+    },
+    "hex": "5bffffffffffffff6b49d1ff00ff0c001c0030004b007000a8bfb3cc8c14",
+    "decoded": {
+     "version": 1,
+     "state": 3,
+     "vclass": 3,
+     "temp_id": 16777215,
+     "lat": -1e-07,
+     "lon": 179.9999999,
+     "heading_deg": 0.0,
+     "speed_kmh": 127.5,
+     "trail": [
+      [
+       96,
+       0
+      ],
+      [
+       224,
+       0
+      ],
+      [
+       384,
+       0
+      ],
+      [
+       600,
+       0
+      ],
+      [
+       896,
+       0
+      ]
+     ],
+     "utc_s": 86398
+    }
+   }
+  ],
+  "stopping_distance_m": {
+   "60": 79.6,
+   "80": 126.7,
+   "100": 184.2,
+   "120": 251.9
+  }
+ }
+}
