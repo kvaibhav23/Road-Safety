@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { EV, version, type Check, type Ev } from "../engine";
 import { readGpx } from "../gpx";
 import { session, useSession, type LogLine } from "../session";
-import { hindiVoice } from "../sound";
 import { driverView, newView, topView } from "../views";
 import { C, clips, data, download, fmt, lightWord, logWord, shortName, stateWord } from "../words";
 
@@ -72,7 +71,7 @@ export function RoadTest() {
       <div className="panel" data-testid="why"><h3>Why it warns or stays silent</h3>
         {view?.has ? <><p className="soft">About vehicle {view.id.toString(16).toUpperCase().padStart(4, "0")}</p>{WHY.map(([name, text], i) => { const c = view.checks[i]; return <div className="check" key={name}><b className={c.ok ? "ok" : "bad"} aria-hidden>{c.ok ? "✓" : "✗"}</b><span><b style={{ fontSize: "1rem" }}>{name}</b>: {text(c, fw!.kmh)}. <span className={c.ok ? "ok" : "bad"}>{c.ok ? "OK" : "Not met"}</span></span></div>; })}<p style={{ marginTop: 8 }}><b className={view.level > 1 ? "bad" : view.level ? "amber" : ""}>{fw!.alertActive ? (view.level > 1 ? "Second warning, red light" : "First warning, amber light") : view.checks.every((c) => c.ok) ? "All five are met. The rule must hold for 2 s before the voice" : "Silent, because not all five are met"}</b></p></> : <p className="soft">{fw ? "No message heard yet. The five checks start with the first message." : "Pick a vehicle with a box."}</p>}
         <p className="soft" style={{ marginTop: 6 }}>Read from the firmware. First voice is set to {C.alert.first_voice_s} s before reaching the hazard.</p></div>
-      <div className="panel stack"><h3>Proof files</h3><button onClick={exportLog}>Save message log (CSV)</button><p className="soft">Every 30-byte message with who heard it. {hindiVoice() ? "" : "This computer has no Hindi voice, so you hear a tone and read the words."}</p></div>
+      <div className="panel stack"><h3>Proof files</h3><button onClick={exportLog}>Save message log (CSV)</button><p className="soft">Every 30-byte message with who heard it.</p></div>
     </section>
   </div>;
 }

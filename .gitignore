@@ -10,3 +10,4 @@ __pycache__/
 studio/public/
 studio/src/generated/evidence/
 studio/src/generated/cad/
+studio/src/generated/voices/

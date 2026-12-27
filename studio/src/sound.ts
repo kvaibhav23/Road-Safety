@@ -1,8 +1,9 @@
-// Plays what the firmware asks for: the browser's Hindi voice for SANKET-4, a buzzer tone for SANKET-2.
+// Plays what the firmware asks for: the recorded Hindi lines for SANKET-4, a buzzer tone for SANKET-2.
+import { bytes } from "./files";
 import { clips } from "./words";
 let ctx: AudioContext | null = null, osc: OscillatorNode | null = null, gain: GainNode | null = null, on = true;
 export const soundOn = () => on;
-export function setSound(v: boolean) { on = v; if (!v) { buzz(false); window.speechSynthesis?.cancel(); } }
+export function setSound(v: boolean) { on = v; if (!v) { buzz(false); stopVoice(); } }
 function audio() { ctx ??= new AudioContext(); if (ctx.state === "suspended") void ctx.resume(); return ctx; }
 export function buzz(active: boolean) {
   if (!active || !on) { if (gain && ctx) gain.gain.setTargetAtTime(0, ctx.currentTime, 0.005); return; }
@@ -10,13 +11,21 @@ export function buzz(active: boolean) {
   if (!osc) { osc = a.createOscillator(); osc.type = "square"; osc.frequency.value = 2700; gain = a.createGain(); gain.gain.value = 0; osc.connect(gain).connect(a.destination); osc.start(); }
   gain!.gain.setTargetAtTime(0.05, a.currentTime, 0.005);
 }
-export function hindiVoice() { return window.speechSynthesis?.getVoices().find((v) => v.lang.replace("_", "-").toLowerCase().startsWith("hi")); }
-export function speak(clip: number, volume: number) {
-  if (!on || !clips[clip]) return;
-  const v = hindiVoice();
-  if (!v) { buzz(true); setTimeout(() => buzz(false), clip === 4 ? 700 : 300); return; }      // no Hindi voice on this computer: a tone, the words stay on screen
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(clips[clip].speak);
-  u.voice = v; u.lang = "hi-IN"; u.volume = volume / 100; u.rate = clip === 4 ? 1.15 : 1;
-  speechSynthesis.speak(u);
+/** The same recordings as in the box: voices/1.wav to 8.wav, an open computer voice (tools/speak_voices.py) */
+const files = import.meta.glob("./generated/voices/*.wav", { query: "?inline", import: "default", eager: true }) as Record<string, string>;
+const ready = new Map<number, Promise<AudioBuffer>>();
+let playing: AudioBufferSourceNode | null = null;
+/** What was really played, for the tests */
+export const played: { clip: number; seconds: number }[] = [];
+function stopVoice() { try { playing?.stop(); } catch { /* it had ended already */ } playing = null; }
+export async function speak(clip: number, volume: number) {
+  if (!on || !clips[clip]?.words) return;
+  const a = audio(), f = files[`./generated/voices/${clip}.wav`];
+  if (!ready.has(clip)) ready.set(clip, a.decodeAudioData(bytes(f).buffer));
+  const sound = await ready.get(clip)!;
+  if (!on) return;
+  stopVoice();
+  const src = a.createBufferSource(), g = a.createGain();
+  src.buffer = sound; g.gain.value = volume / 100; src.connect(g).connect(a.destination); src.start(); playing = src;
+  played.push({ clip, seconds: sound.duration }); if (played.length > 50) played.shift();
 }

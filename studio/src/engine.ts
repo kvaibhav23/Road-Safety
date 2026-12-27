@@ -1,6 +1,7 @@
 // The door to the firmware. Everything the app knows comes from here: the C++ core and virtual world, compiled to WebAssembly.
 import createModule from "./wasm/sanket.js";
-import wasmUrl from "./wasm/sanket.wasm?url";
+import wasmFile from "./wasm/sanket.wasm?inline";
+import { bytes } from "./files";
 
 export interface CarInfo { id: string; type: string; name: string; box: boolean; lane: string; vclass: number; attacker: boolean; role: "hazard" | "watch" | ""; volts: number; lamps: number; watt: number }
 export interface Check { ok: boolean; value: number; limit: number }
@@ -39,7 +40,7 @@ function withNumbers<T>(list: number[], f: (ptr: number) => T): T {
   try { return f(p); } finally { M._free(p); }
 }
 
-export async function loadEngine() { if (!M) M = (await createModule({ locateFile: () => wasmUrl })) as typeof M; }
+export async function loadEngine() { if (!M) M = (await createModule({ wasmBinary: bytes(wasmFile) })) as typeof M; }
 export const version = () => call<string>("sk_version", "string");
 export const vectorsOk = () => call<number>("sk_vectors", "number");
 export const decode = (hex: string) => json<Decoded | null>("sk_decode", hex);

@@ -1,2 +1,2 @@
-declare const create: (o?: { locateFile?: (f: string) => string }) => Promise<unknown>;
+declare const create: (o?: { wasmBinary?: Uint8Array }) => Promise<unknown>;
 export default create;

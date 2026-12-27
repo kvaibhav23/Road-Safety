@@ -10,7 +10,8 @@ const copy = (from, to, ok = () => true) => {
   for (const n of fs.readdirSync(f)) if (ok(n) && fs.statSync(path.join(f, n)).isFile()) fs.copyFileSync(path.join(f, n), path.join(t, n));
 };
 copy("cad/out", "public/cad", (n) => !n.endsWith("-parts.json"));
-copy("cad/out", "src/generated/cad", (n) => n.endsWith("-parts.json"));
+copy("cad/out", "src/generated/cad", (n) => /-parts\.json$|\.glb$/.test(n));
+copy("voices", "src/generated/voices", (n) => /^\d\.wav$/.test(n));
 copy("drawings", "public/drawings", (n) => /\.(svg|pdf)$/.test(n));
 copy("docs", "public/docs", (n) => /^SANKET-SOP\.(html|pdf)$/.test(n));
 copy("evidence", "src/generated/evidence", (n) => /\.(csv|txt)$/.test(n));

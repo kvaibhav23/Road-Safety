@@ -3,6 +3,9 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { Go } from "../App";
+import glb2 from "../generated/cad/SANKET-2.glb?inline";
+import glb4 from "../generated/cad/SANKET-4.glb?inline";
+import { bytes, fileLink } from "../files";
 import parts2 from "../generated/cad/SANKET-2-parts.json";
 import parts4 from "../generated/cad/SANKET-4-parts.json";
 import { session, useSession } from "../session";
@@ -40,12 +43,12 @@ export function Device({ go }: { go: Go }) {
     cam.position.set(190, 150, 260); ctl.enableDamping = !matchMedia("(prefers-reduced-motion: reduce)").matches;
     scene.add(new THREE.HemisphereLight(0xffffff, 0x8a9a94, 2.2)); const sun = new THREE.DirectionalLight(0xffffff, 2.4); sun.position.set(150, 300, 200); scene.add(sun);
     let root: THREE.Object3D | null = null, dead = false, frame = 0, fitted = -1; const nodes = new Map<string, { o: THREE.Object3D; mesh: THREE.Mesh[]; home: THREE.Vector3; layer: string; p: P }>();
-    const load = (m: Model) => { setLoading(true); new GLTFLoader().load(`./cad/${m}.glb`, (g) => {
+    const load = (m: Model) => { setLoading(true); new GLTFLoader().parse(bytes(m === "SANKET-4" ? glb4 : glb2).buffer, "", (g) => {
       if (dead || st.current.model !== m) return;
       if (root) scene.remove(root); nodes.clear(); root = g.scene; fitted = -1;
       for (const p of partsOf(m)) { const o = root.getObjectByName(p.name); if (!o) continue; const mesh: THREE.Mesh[] = []; o.traverse((x) => { if ((x as THREE.Mesh).isMesh) { const q = x as THREE.Mesh, old = q.material as THREE.MeshStandardMaterial; q.material = new THREE.MeshStandardMaterial({ color: old.color, roughness: 0.6, metalness: /BRACKET|BOLT|NUT|STRAP/.test(p.name) ? 0.55 : 0.05, transparent: old.transparent || p.name === "RESIN" || p.name === "POD_WINDOW", opacity: p.name === "RESIN" ? 0.35 : old.opacity, side: THREE.DoubleSide }); q.userData.part = p.name; mesh.push(q); } }); nodes.set(p.name, { o, mesh, home: o.position.clone(), layer: p.layer, p }); }
       scene.add(root); setLoading(false);
-    }); };
+    }, (e) => console.error("3D model", e)); };
     three.current = { load, near: (n) => { const q = nodes.get(n); if (!q) return; const b = new THREE.Box3().expandByObject(q.o), c = b.getCenter(new THREE.Vector3()), d = cam.position.clone().sub(ctl.target).normalize(); ctl.target.copy(c); cam.position.copy(c).addScaledVector(d, Math.max(150, b.getSize(new THREE.Vector3()).length() * 2.6)); fitted = st.current.open; } }; load(st.current.model);
     let down = [0, 0];
     r.domElement.addEventListener("pointerdown", (e) => { down = [e.clientX, e.clientY]; });
@@ -100,7 +103,7 @@ export function Device({ go }: { go: Go }) {
         <div><button onClick={() => three.current?.near(part.name)}>Look closer</button></div>{pins.length > 0 && <div style={{ maxHeight: 180, overflow: "auto" }}><table><thead><tr><th>Net</th><th>From</th><th>To</th></tr></thead><tbody>{pins.map((r) => <tr key={r.id}><td>{r.net}</td><td>{r.from}</td><td>{r.to}</td></tr>)}</tbody></table></div>}</section>
       <section className="panel stack"><h3>All parts</h3><div className="parts" data-testid="parts">{parts.map((p) => <button key={p.name} data-part={p.name} aria-pressed={p.name === part.name} onClick={() => setPick(p.name)}><span>{p.label === "RESIN" ? "Resin filling" : p.label}</span><span className="soft">{p.layer}</span></button>)}</div></section>
       <section className="panel stack"><h3>Parts cost for one {model}</h3><table><tbody>{bom.map((b) => <tr key={b.ref}><td>{b.part}</td><td className="num" style={{ textAlign: "right", whiteSpace: "nowrap" }}>{rupees(+b.price_inr_each)}</td></tr>)}<tr><td><b>Total</b></td><td className="num" style={{ textAlign: "right" }}><b>{rupees(total)}</b></td></tr></tbody></table><p className="soft">Single-piece prices from shop listings and estimates. Fitting work is not included.</p></section>
-      <section className="panel stack"><h3>CAD files</h3><div className="row">{[["STEP", `${model}.step`], ["DXF drawing", `${model}-drawing.dxf`], ["PDF drawing", `${model}-drawing.pdf`], ...(model === "SANKET-4" ? [["Base STL", "base.stl"], ["Lid STL", "lid.stl"], ["Pod STL", "pod.stl"]] : [["Base STL", "sanket2-base.stl"], ["Lid STL", "sanket2-lid.stl"], ["Pod STL", "sanket2-pod.stl"], ["Clamp STL", "clamp.stl"], ["Clamp bottom STL", "clamp-bottom.stl"]])].map(([t, f]) => <a key={f} href={`./cad/${f}`} download>{t}</a>)}</div></section>
+      <section className="panel stack"><h3>CAD files</h3><div className="row">{[["STEP", `${model}.step`], ["DXF drawing", `${model}-drawing.dxf`], ["PDF drawing", `${model}-drawing.pdf`], ...(model === "SANKET-4" ? [["Base STL", "base.stl"], ["Lid STL", "lid.stl"], ["Pod STL", "pod.stl"]] : [["Base STL", "sanket2-base.stl"], ["Lid STL", "sanket2-lid.stl"], ["Pod STL", "sanket2-pod.stl"], ["Clamp STL", "clamp.stl"], ["Clamp bottom STL", "clamp-bottom.stl"]])].map(([t, f]) => <a key={f} href={fileLink(`cad/${f}`)} download>{t}</a>)}</div></section>
     </div>
   </div>;
 }

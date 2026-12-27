@@ -1,4 +1,4 @@
-import "@fontsource/overpass/400.css"; import "@fontsource/overpass/700.css"; import "@fontsource/overpass/800.css"; import "@fontsource/overpass-mono/400.css";
+import "@fontsource/overpass/latin-400.css"; import "@fontsource/overpass/latin-700.css"; import "@fontsource/overpass/latin-800.css"; import "@fontsource/overpass-mono/latin-400.css";
 import "./style.css";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";

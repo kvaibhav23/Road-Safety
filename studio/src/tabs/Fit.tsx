@@ -1,3 +1,4 @@
+import { fileLink } from "../files";
 import { useEffect, useState } from "react";
 import { artLegend, vehicleArt } from "../../shared/vehicleArt.mjs";
 import type { Go } from "../App";
@@ -23,7 +24,7 @@ export function Fit({ vehicle, go }: { vehicle: string; go: Go }) {
         <tr><th>Wires</th><td>{wiresOf(v).map(([c, t]) => <div key={c}><b>{c}</b>: {t}</div>)}</td></tr><tr><th>Tools</th><td>{tools(v).join(", ")}</td></tr></tbody></table>
       <p className="soft">"Usual" places are common on most models. The fitter must confirm them on the actual vehicle. The drawing shows a general shape, not a make.</p>
     </article>
-    <p className="no-print">Full build and fitting manual: <a href="./docs/SANKET-SOP.html">web page</a>, <a href="./docs/SANKET-SOP.pdf">PDF</a>. One-page overview: <a href="./drawings/how-it-connects.pdf">how it connects</a>.</p>
+    <p className="no-print">Full build and fitting manual: <a href={fileLink("docs/SANKET-SOP.html")}>web page</a>, <a href={fileLink("docs/SANKET-SOP.pdf")}>PDF</a>. One-page overview: <a href={fileLink("drawings/how-it-connects.pdf")}>how it connects</a>.</p>
     <p className="soft no-print">Not supported: {data.not_supported.join("; ")}.</p>
   </div>;
 }
