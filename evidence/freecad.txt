@@ -1,0 +1,25 @@
+Opened in FreeCAD 1.0.2. Made by: FreeCAD, without a window
+
+  ok    SANKET-4.step: 49 solids (expected 49), 0 damaged, 81.42 x 166.00 x 29.00 mm outside
+  ok    SANKET-2.step: 49 solids (expected 49), 0 damaged, 104.00 x 193.00 x 61.50 mm outside
+  ok    PROTOTYPE.step: 11 solids, 0 damaged, 130.00 x 90.00 x 40.00 mm outside
+  ok    bolt-before.step: 1 solids, 0 damaged, 9.24 x 9.00 x 17.50 mm outside
+  ok    bolt-after.step: 1 solids, 0 damaged, 9.00 x 9.00 x 12.50 mm outside
+  ok    SANKET-4.step: 43 of 43 parts found by name with the right size 
+  ok    SANKET-4: lid is 62.0 x 50.0 mm, the data says 62 x 50
+  ok    SANKET-2.step: 43 of 43 parts found by name with the right size 
+  ok    SANKET-2: lid is 68.0 x 56.0 mm, the data says 68 x 56
+  ok    base.stl: closed shape ready to print, 6980 triangles, 80.0 x 50.0 x 20.0 mm
+  ok    clamp-bottom.stl: closed shape ready to print, 764 triangles, 58.0 x 19.0 x 16.0 mm
+  ok    clamp.stl: closed shape ready to print, 740 triangles, 58.0 x 19.0 x 16.0 mm
+  ok    lid.stl: closed shape ready to print, 812 triangles, 62.0 x 50.0 x 3.6 mm
+  ok    pod.stl: closed shape ready to print, 1068 triangles, 40.0 x 28.0 x 12.5 mm
+  ok    prototype-base.stl: closed shape ready to print, 1244 triangles, 130.0 x 90.0 x 37.0 mm
+  ok    prototype-lid.stl: closed shape ready to print, 1068 triangles, 130.0 x 90.0 x 5.0 mm
+  ok    sanket2-base.stl: closed shape ready to print, 6980 triangles, 86.0 x 56.0 x 25.0 mm
+  ok    sanket2-lid.stl: closed shape ready to print, 812 triangles, 68.0 x 56.0 x 4.6 mm
+  ok    sanket2-pod.stl: closed shape ready to print, 2348 triangles, 40.0 x 28.0 x 12.5 mm
+  ok    SANKET-4-drawing.dxf: opens, lines per layer {'OUTLINE': 718, 'BOARD': 145}
+  ok    SANKET-2-drawing.dxf: opens, lines per layer {'BOARD': 141, 'OUTLINE': 677}
+
+RESULT ALL OK
