@@ -12,12 +12,13 @@ import sanket_ref as S
 from run_qemu import Q, env, flash_image, nmea
 CLIP = {1: "READY", 2: "STOPPED_AHEAD", 3: "SLOW_AHEAD", 4: "BRAKE_NOW", 5: "BEHIND"}
 WARN = (2, 3, 4)
+FLASH = flash_image()
 
 
 class Chip:
     def __init__(self, name, no, vclass):
         self.name, self.lines, self.other, self.pos, self.clips, self.sent, self.ready, self.lock = name, [], None, None, [], 0, threading.Event(), threading.Lock()
-        img = os.path.join(R, "build", f"qemu-{name}.bin"); shutil.copy(flash_image(), img)
+        img = os.path.join(R, "build", f"qemu-{name}.bin"); shutil.copy(FLASH, img)
         self.p = subprocess.Popen([os.path.join(Q, "qemu/bin/qemu-system-riscv32"), "-nographic", "-M", "esp32c3", "-drive", f"file={img},if=mtd,format=raw", "-serial", "stdio", "-monitor", "none",
                                    "-global", "driver=timer.esp32c3.timg,property=wdt_disable,value=true"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env, bufsize=0)
         self.setup = f"BOX {no} {vclass}\n".encode(); threading.Thread(target=self.read, daemon=True).start()

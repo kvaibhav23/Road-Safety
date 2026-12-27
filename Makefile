@@ -63,8 +63,8 @@ batch:                      ## 8,000 approaches and 1,000 oncoming passes
 firmware:                   ## ESP32-C3 programs, copied to firmware/bin
 	@$(MAKE) $(GEN) && $(PY) tools/build_firmware.py
 
-emulator:                   ## runs the chip program in Espressif QEMU (first: tools/setup_qemu.sh)
-	@$(PY) tools/run_qemu.py
+emulator:                   ## one chip, then two chips that hear each other, in Espressif QEMU (first: tools/setup_qemu.sh)
+	@$(PY) tools/run_qemu.py & a=$$!; $(PY) tools/run_qemu_pair.py; b=$$?; wait $$a && exit $$b
 
 wasm: $(GEN)                ## firmware core and virtual world for the web app
 	@tools/build_wasm.sh
