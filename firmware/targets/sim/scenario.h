@@ -12,5 +12,5 @@ Result runScenario(const std::string& id, uint64_t seed);
 
 struct Approach { bool warned, inTime; double firstM; int voices; };
 // One vehicle driving at constant speed towards a stopped truck. lane "1" behind it, "-1" oncoming; truckLane "beside18" = parked beside the road
-Approach approach(double kmh, bool trucksBetween, uint64_t seed, const char* truckLane = "1", const char* carLane = "1");
+Approach approach(double kmh, bool trucksBetween, uint64_t seed, const char* truckLane = "1", const char* carLane = "1", double stoodS = 0);
 }  // namespace sim

@@ -82,7 +82,7 @@ struct Vehicle : sanket::Hal {
   double lastV = 0;
   // radio
   std::vector<std::vector<uint8_t>> inbox;
-  int64_t txStart = -1000, txEnd = -1000;
+  int64_t txStart = -(int64_t(1) << 60), txEnd = txStart;      // never sent anything yet
   // power
   double batteryAh = 60, soc = 1.0, ampNow = 0, blinkAh = 0;
   bool engine = true, breakdown = false, wireCut = false, dead = false, sealBroken = false, cutL = false, cutR = false;
@@ -135,6 +135,7 @@ struct Options {
   bool trucksBetween = false;
   double sightM = Model::kNightSightM;
   std::string frontType, rearType;                          // empty = as in the scenario
+  double rearGapM = 0;                                      // 0 = as in the scenario
   double rearKmh = 0;                                       // 0 = as in the scenario
   int frontBox = -1, rearBox = -1;                          // -1 = as in the scenario
   Driver driver = Driver::OBEY;

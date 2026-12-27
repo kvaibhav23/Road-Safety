@@ -60,7 +60,7 @@ std::unique_ptr<World> build(const Options& o) {
       const std::string id = q.count > 1 ? std::string(q.id) + std::to_string(k + 1) : q.id;
       double kmh = q.kmh > 0 ? q.kmh : usualSpeed(p);
       if (!front && o.rearKmh > 0) kmh = o.rearKmh;
-      const double v = kmh / 3.6, x = -(q.s + k * q.gapM);
+      const double v = kmh / 3.6, x = -((!front && o.rearGapM > 0 ? o.rearGapM : q.s) + k * q.gapM);
       int i;
       if (attack) { i = w->add(id, "truck", q.lane, x, 0, Plan::ATTACKER, -2000); w->cars[size_t(i)]->box = false; }
       else if (ev == "stop" || ev == "stopped" || ev == "stop_in_safe_place") {
@@ -187,17 +187,18 @@ Result runScenario(const std::string& id, uint64_t seed) {
   return r;
 }
 
-Approach approach(double kmh, bool trucksBetween, uint64_t seed, const char* truckLane, const char* carLane) {
+Approach approach(double kmh, bool trucksBetween, uint64_t seed, const char* truckLane, const char* carLane, double stoodS) {
   World w(seed);
   w.keepRadio = false; w.trucksBetween = trucksBetween;
   const double v0 = 60 / 3.6, lead = kTrailWarmupM / v0 + v0 / Model::kNormalStop / 2;
-  const int T = w.add("T", "truck", truckLane, -kTrailWarmupM, 60, Plan::STOP, int64_t(-lead * 1000));
+  const int T = w.add("T", "truck", truckLane, -kTrailWarmupM, 60, Plan::STOP, int64_t(-(lead + stoodS) * 1000));
+  w.cars[size_t(T)]->stopAtS = -stoodS;
   w.cars[size_t(T)]->breakdown = true;
   const double start = 1400 + w.rng.uni() * 150, v = kmh / 3.6, dir = strcmp(carLane, "-1") ? 1 : -1;
   const int C = w.add("C", "car_older", carLane, -dir * start, kmh, Plan::CRUISE, 0);
   w.cars[size_t(C)]->driver = Driver::IGNORE;
   w.watch = C; w.hazard = T;
-  w.t = -int64_t(lead) * 1000 - 1000;
+  w.t = -int64_t(lead + stoodS) * 1000 - 1000;
   w.run(start / v + 3);
   const Vehicle& c = *w.cars[size_t(C)];
   // measured along the road to the truck, whatever lane it stands in

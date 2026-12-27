@@ -169,7 +169,7 @@ int World::add(const std::string& id, const std::string& type, const std::string
   auto c = std::make_unique<Vehicle>();
   c->w = this; c->index = int(cars.size()); c->id = id; c->profile = profileIndex(type); c->plan = plan; c->lane = lane;
   c->dir = lane == "-1" ? -1 : 1;
-  c->left = lane == "-1" ? -Model::kLaneRight : lane == "service" ? Model::kServiceLeft : lane == "beside18" ? 18 : 0;
+  c->left = lane == "-1" ? -Model::kLaneRight : lane == "service" ? Model::kServiceLeft : lane.rfind("beside", 0) == 0 ? std::atof(lane.c_str() + 6) : 0;
   c->x = x; c->cruise = c->v = kmh / 3.6; c->spawnMs = spawn;
   const uint64_t h = seed * 1000003ull + uint64_t(c->index) * 7919ull;
   c->gpsRng = Rng(h + 11); c->misc = Rng(h + 23);

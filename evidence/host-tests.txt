@@ -13,15 +13,16 @@ pass  safe place, sleep and wake  (8 checks)
 pass  sleep also ends when the 60 s look finds the vehicle somewhere else  (2 checks)
 pass  start-up burst, period and jitter  (82 checks)
 pass  listen before talk  (3 checks)
-pass  duty limit holds under stress: 3 hours of stopping and starting  (3 checks)
-        3753 messages in 3 h, busiest hour 1251 messages = 2.49853 % airtime
+pass  duty limit holds under stress: 3 hours of stopping and starting  (5 checks)
+        1500 messages in 3 h, busiest hour 500 messages = 0.998611 % airtime
+        3-hour breakdown: 1498 messages, busiest hour 500 = 0.998611 % airtime, longest silence 9.18 s
 pass  queue rule with 2 to 40 vehicles  (18 checks)
         2 vehicles in a queue of 12 m: 0.325 messages/s, 1 talking, last vehicle sent 39 in 2 min
         3 vehicles in a queue of 24 m: 0.333333 messages/s, 1 talking, last vehicle sent 40 in 2 min
         5 vehicles in a queue of 48 m: 0.333333 messages/s, 1 talking, last vehicle sent 40 in 2 min
         10 vehicles in a queue of 108 m: 0.333333 messages/s, 1 talking, last vehicle sent 40 in 2 min
         20 vehicles in a queue of 228 m: 0.666667 messages/s, 2 talking, last vehicle sent 39 in 2 min
-        40 vehicles in a queue of 468 m: 1.125 messages/s, 4 talking, last vehicle sent 40 in 2 min
+        40 vehicles in a queue of 468 m: 1.13333 messages/s, 4 talking, last vehicle sent 40 in 2 min
 pass  temporary ID: changes every 10 minutes, never during a stop, new at each start  (4 checks)
 pass  first voice, louder voice, repeat, clear  (12 checks)
 pass  each rule on its own keeps the driver in peace  (9 checks)
@@ -33,6 +34,7 @@ pass  GPS loss during an alert: carries on, then stops by itself  (7 checks)
 pass  GPS fault after 10 minutes, only with the engine running  (8 checks)
 pass  lamps: 75 flashes a minute after 10 s, both sides, off when moving  (3005 checks)
 pass  hard braking blinks at once, normal braking does not  (2 checks)
+pass  hard braking on a highway is told to the vehicles behind at once  (8 checks)
 pass  battery: lamps stop to save it, the radio goes on  (15 checks)
 pass  two-wheelers stop blinking after 20 minutes, the radio goes on  (4 checks)
 pass  HAZ_PULSE: presses the button once, checks the lamps, presses again to stop  (7 checks)
@@ -45,4 +47,4 @@ pass  self-test passes on a good box and names what is wrong on a bad one  (4 ch
 pass  alert level and stopping distance equal the reference  (8 checks)
 pass  same seed, same result  (4 checks)
 
-36 of 36 tests pass, 3558 checks
+37 of 37 tests pass, 3568 checks

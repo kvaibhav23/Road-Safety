@@ -158,7 +158,7 @@ TEST_CASE("GPS readings that come a little early do not cost a second") {
 
 TEST_CASE("a car that was never fast stays silent, a tractor does not need the highway test") {
   Bench car; car.begin(); car.kmh = 30; car.run(60); car.kmh = 0; car.run(60); CHECK(car.out.empty()); CHECK(car.st().state == State::DRIVING);
-  Bench old; old.begin(); old.kmh = 60; old.run(10); old.kmh = 30; old.run(310); old.kmh = 0; old.run(20); CHECK(old.out.empty());   // fast, but more than 5 minutes ago
+  Bench old; old.begin(); old.kmh = 60; old.run(10); old.run(3, -2.78); old.kmh = 30; old.run(310); old.kmh = 0; old.run(20); CHECK(old.out.empty());   // fast, but more than 5 minutes ago
   Bench t(VClass::TRACTOR); t.begin(); t.kmh = 18; t.run(10); CHECK(t.st().state == State::SLOW); CHECK(t.out.size() >= 3); CHECK_FALSE(t.st().blinking);
 }
 
@@ -200,12 +200,16 @@ TEST_CASE("duty limit holds under stress: 3 hours of stopping and starting") {
   for (size_t i = 0, j = 0; i < x.out.size(); i++) { while (x.out[i].first - x.out[j].first >= 3600000u) j++; worst = std::max(worst, i - j + 1); }
   const double duty = double(worst) * k::radio::airtime_ms / 3600000;
   MESSAGE(x.out.size() << " messages in 3 h, busiest hour " << worst << " messages = " << duty * 100 << " % airtime");
-  CHECK(duty <= k::radio::duty_limit);
+  CHECK(duty <= tune::kDutyLimit); CHECK(tune::kDutyLimit <= k::radio::duty_limit);
   // and a plain 3-hour breakdown
   Bench y; y.begin(); y.driveThenStop(); y.run(3 * 3600);
   worst = 0;
   for (size_t i = 0, j = 0; i < y.out.size(); i++) { while (y.out[i].first - y.out[j].first >= 3600000u) j++; worst = std::max(worst, i - j + 1); }
-  CHECK(double(worst) * k::radio::airtime_ms / 3600000 <= k::radio::duty_limit); CHECK(worst > 1100);
+  CHECK(double(worst) * k::radio::airtime_ms / 3600000 <= tune::kDutyLimit); CHECK(worst > 440);
+  uint32_t gap = 0;                                       // the limit must never make a broken-down vehicle fall silent
+  for (size_t i = 1; i < y.out.size(); i++) gap = std::max(gap, y.out[i].first - y.out[i - 1].first);
+  MESSAGE("3-hour breakdown: " << y.out.size() << " messages, busiest hour " << worst << " = " << double(worst) * k::radio::airtime_ms / 36000 << " % airtime, longest silence " << gap / 1000.0 << " s");
+  CHECK(gap < 10000);
 }
 
 TEST_CASE("queue rule with 2 to 40 vehicles") {
@@ -321,6 +325,15 @@ TEST_CASE("hard braking blinks at once, normal braking does not") {
   Bench y; y.begin(); y.kmh = 60; y.run(10); y.run(5.6, -3); y.kmh = 0; y.run(1.2); CHECK_FALSE(y.st().blinking);
 }
 
+TEST_CASE("hard braking on a highway is told to the vehicles behind at once") {
+  Bench x; x.begin(); x.kmh = 60; x.run(10); REQUIRE(x.out.empty());
+  const uint32_t t0 = x.ms; x.run(2.4, -7);
+  REQUIRE(!x.out.empty()); CHECK(x.out[0].first - t0 <= 1300); CHECK(x.st().state == State::DRIVING);      // long before "under 20 km/h for 2 s"
+  Bench soft; soft.begin(); soft.kmh = 60; soft.run(10); soft.run(2.4, -3); CHECK(soft.out.empty());                // normal braking says nothing
+  Bench town; town.begin(); town.kmh = 35; town.run(60); town.run(1.2, -7); town.run(1); CHECK(town.out.empty());   // nor does a town
+  Bench on; on.begin(); on.kmh = 90; on.run(10); on.run(1.2, -7); on.kmh = 60; on.run(8); const size_t n = on.out.size(); CHECK(n >= 3); on.run(20); CHECK(on.out.size() == n);   // drives on: stops telling
+}
+
 TEST_CASE("battery: lamps stop to save it, the radio goes on") {
   struct C { VClass c; float ok, low; } cs[] = {{VClass::CAR, 12.2f, 11.7f}, {VClass::TWO_WHEELER, 12.2f, 11.9f}, {VClass::HEAVY, 24.4f, 23.5f}};
   for (auto& c : cs) {
@@ -332,7 +345,7 @@ TEST_CASE("battery: lamps stop to save it, the radio goes on") {
 
 TEST_CASE("two-wheelers stop blinking after 20 minutes, the radio goes on") {
   Bench x(VClass::TWO_WHEELER, SoundType::BUZZER); x.volts = 12.7f; x.begin(); x.driveThenStop(50); x.run(1180); CHECK(x.st().blinking); x.run(40); CHECK_FALSE(x.st().blinking);
-  const size_t n = x.out.size(); x.run(60); CHECK(x.out.size() > n + 15); CHECK(x.clips.empty());
+  const size_t n = x.out.size(); x.run(60); CHECK(x.out.size() >= n + 6); CHECK(x.clips.empty());
 }
 
 TEST_CASE("HAZ_PULSE: presses the button once, checks the lamps, presses again to stop") {
@@ -380,7 +393,7 @@ TEST_CASE("buzzer patterns replace speech on open vehicles") {
 }
 
 TEST_CASE("tractor parked for an hour with the engine off goes quiet") {
-  Bench x(VClass::TRACTOR, SoundType::BUZZER); x.volts = 12.7f; x.begin(); x.kmh = 18; x.run(60); x.kmh = 0; x.run(3000); const size_t a = x.out.size(); CHECK(a > 900);
+  Bench x(VClass::TRACTOR, SoundType::BUZZER); x.volts = 12.7f; x.begin(); x.kmh = 18; x.run(60); x.kmh = 0; x.run(3000); const size_t a = x.out.size(); CHECK(a > 400);
   x.run(800); const size_t b = x.out.size(); x.run(300); CHECK(x.out.size() == b); CHECK_FALSE(x.st().blinking);
 }
 

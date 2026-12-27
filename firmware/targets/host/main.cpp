@@ -110,12 +110,58 @@ static int oncoming(int n) {
   return warned != 0;
 }
 
+// Long stops: after about 5 minutes the 1 % radio limit makes the messages rarer. How much does that cost?
+static int longstop(int n) {
+  printf("condition,speed_kmh,runs,standing_s,warned_in_time_percent,made_by\n");
+  for (int cond = 0; cond < 2; cond++) for (int s = 0; s < 4; s++) for (int stood : {0, 1200}) {
+    std::atomic<int> ok{0};
+    parallel(n, [&](int i) { if (approach(kBatchSpeeds[s], cond == 1, uint64_t(2000000 + 10000 * s + i), "1", "1", stood).inTime) ok++; });
+    printf("%s,%d,%d,%d,%.1f,\"simulation, real firmware\"\n", cond ? "trucks_between" : "clear", kBatchSpeeds[s], n, stood, 100.0 * ok / n);
+  }
+  return 0;
+}
+
+// S11 with other gaps: how far behind must a car at 100 km/h be, to stop when a truck brakes hard from 60?
+static int gaps(int n) {
+  printf("gap_m,runs,first_voice_mean_m,stopped_in_time_percent,mean_hit_kmh,made_by\n");
+  for (int g : {80, 120, 160, 200, 240, 280, 320}) {
+    std::atomic<int> ok{0};
+    std::vector<double> v(size_t(n), -1), h(size_t(n), 0);
+    parallel(n, [&](int i) {
+      Options o; o.scenario = "S11"; o.seed = uint64_t(500 + i); o.rearGapM = g;
+      auto w = build(o); w->run(90);
+      const Vehicle& c = *w->cars[size_t(w->watch)];
+      v[size_t(i)] = c.firstVoiceM; if (c.hit) h[size_t(i)] = c.hitKmh; else ok++;
+    });
+    double mv = 0, mh = 0; int nv = 0;
+    for (double x : v) if (x >= 0) { mv += x; nv++; }
+    for (double x : h) mh += x;
+    printf("%d,%d,%.0f,%.0f,%.0f,\"simulation, real firmware\"\n", g, n, nv ? mv / nv : -1, 100.0 * ok / n, ok < n ? mh / (n - ok) : 0);
+  }
+  return 0;
+}
+
+// Truck N metres to the left of the car's line, car at 100 km/h: how many cars are warned? 10 m = truck on the shoulder, car in the fast lane (must be warned). 18 m = parked beside the road (should not)
+static int beside(int n) {
+  printf("metres_beside,runs,warned_percent,made_by\n");
+  for (int m : {0, 7, 10, 18, 25}) {
+    std::atomic<int> w{0};
+    const std::string lane = "beside" + std::to_string(m);
+    parallel(n, [&](int i) { if (approach(100, false, uint64_t(3000000 + i), lane.c_str()).warned) w++; });
+    printf("%d,%d,%.1f,\"simulation, real firmware\"\n", m, n, 100.0 * w / n);
+  }
+  return 0;
+}
+
 int main(int argc, char** argv) {
   const std::string cmd = argc > 1 ? argv[1] : "";
   if (cmd == "scenarios" && argc > 3) return scenarios(atoi(argv[2]), argv[3], argc > 4 ? argv[4] : nullptr);
   if (cmd == "sweep" && argc > 3) return sweep(atoi(argv[2]), atoi(argv[3]));
   if (cmd == "batch" && argc > 2) return batch(argv[2]);
   if (cmd == "oncoming") return oncoming(argc > 2 ? atoi(argv[2]) : 1000);
-  fprintf(stderr, "usage: sanket scenarios SEEDS OUT.csv [ONLY] | sweep FIRST LAST | batch OUT.csv | oncoming N\n");
+  if (cmd == "longstop") return longstop(argc > 2 ? atoi(argv[2]) : 1000);
+  if (cmd == "gaps") return gaps(argc > 2 ? atoi(argv[2]) : 200);
+  if (cmd == "beside") return beside(argc > 2 ? atoi(argv[2]) : 1000);
+  fprintf(stderr, "usage: sanket scenarios SEEDS OUT.csv [ONLY] | sweep FIRST LAST | batch OUT.csv | oncoming N | longstop N | gaps N | beside N\n");
   return 2;
 }

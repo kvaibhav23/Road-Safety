@@ -16,6 +16,11 @@ constexpr uint32_t kFixJitterMs = 200;       // GPS readings come 1 s apart, giv
 constexpr uint32_t kBlindMs = 10000;        // GPS lost during an alert: carry on from the last speed for this long
 constexpr uint32_t kBurstGapMs = 700;       // spec/04: three messages 0.7 s apart
 constexpr int kBurstCount = 3;
+// Radio law: 2.5 % (data/constants.yaml) is a class for tracking devices. The general class in India's 2021 rules is reported as 1 %,
+// so the box keeps to the stricter one until the authority confirms. First kFastSends messages of any hour go every 3 s, the rest are spread out.
+constexpr double kDutyLimit = 0.01;
+constexpr int kFastSends = 100;             // about 5 minutes
+constexpr uint32_t kBrakeTellMs = 4000;     // after hard braking on a highway: tell the vehicles behind at once, for this long
 constexpr uint32_t kBusyMinMs = 20, kBusyMaxMs = 120;     // spec/04
 constexpr uint32_t kIdLifeMs = 600000;      // spec/04: new ID every 10 minutes
 constexpr uint32_t kSleepAfterMs = 300000, kSleepCheckMs = 60000, kSleepLookMs = 5000;   // spec/04

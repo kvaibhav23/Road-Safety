@@ -25,6 +25,7 @@ MsgState VehicleState::msgState() const {
     case State::SLOW: return MsgState::SLOW;
     case State::STOPPED: return MsgState::STOPPED;
     case State::POSSIBLE_BREAKDOWN: return MsgState::POSSIBLE_BREAKDOWN;
+    case State::DRIVING: return brakeTell_ ? MsgState::SLOW : MsgState::NONE;
     default: return MsgState::NONE;
   }
 }
@@ -36,8 +37,9 @@ void VehicleState::onFix(const Fix& f, const Config& c) {
   // hard braking, from the change in speed between two fixes
   if (haveSpeed_ && t != lastMs_ && t - lastMs_ < 2500) {
     const double decel = (lastSpeed_ - v) / 3.6 / ((t - lastMs_) / 1000.0);
-    if (decel > k::detect::hard_brake_ms2) { hardSeen_ = true; hardMs_ = t; }
+    if (decel > k::detect::hard_brake_ms2) { hardSeen_ = true; hardMs_ = t; brakeTell_ = highway_; }
   }
+  if (brakeTell_ && t - hardMs_ > tune::kBrakeTellMs) brakeTell_ = false;
   if (hardSeen_ && t - hardMs_ > 2000) hardSeen_ = false;
   if (hardSeen_ && v < k::detect::slow_speed_kmh) hardBrake_ = true;
   if (hardBrake_ && (v >= k::detect::slow_speed_kmh || (v >= k::detect::stopped_speed_kmh && t - hardMs_ > 5000))) hardBrake_ = false;

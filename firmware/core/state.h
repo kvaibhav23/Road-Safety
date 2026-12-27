@@ -17,7 +17,7 @@ class VehicleState {
  private:
   bool nearSafePlace(const Fix& f, const Config& c) const;
   State state_ = State::DRIVING;
-  bool haveSpeed_ = false, slow_ = false, fast_ = false, highway_ = false, hardBrake_ = false, hardSeen_ = false;
+  bool haveSpeed_ = false, slow_ = false, fast_ = false, highway_ = false, hardBrake_ = false, hardSeen_ = false, brakeTell_ = false;
   bool engineOff_ = false, looking_ = false, parkedQuiet_ = false;
   int movingFixes_ = 0;
   double lastSpeed_ = 0;

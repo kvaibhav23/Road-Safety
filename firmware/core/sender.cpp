@@ -15,10 +15,25 @@ bool Sender::dutyOk(uint32_t now) const {
   return count_ < kMaxTx || now - times_[head_] >= uint32_t(k::radio::duty_window_s) * 1000;
 }
 
-double Sender::dutyUsed(uint32_t now) const {
+int Sender::sentInWindow(uint32_t now) const {
   int n = 0;
   for (int i = 0; i < count_; i++) if (now - times_[i] < uint32_t(k::radio::duty_window_s) * 1000) n++;
-  return n * k::radio::airtime_ms / (k::radio::duty_window_s * 1000.0);
+  return n;
+}
+
+// Every 3 s at first, when a stop is newest and nobody expects it. Then the rest of the hour's allowance is spread evenly, so the box never falls silent.
+uint32_t Sender::periodMs(uint32_t now) const {
+  const uint32_t fast = uint32_t(k::radio::period_s * 1000), slow = uint32_t(k::radio::fallback_period_s * 1000), window = uint32_t(k::radio::duty_window_s) * 1000;
+  const int used = sentInWindow(now), left = kMaxTx - used;
+  if (used < tune::kFastSends) return fast;
+  uint32_t oldest = 0;
+  for (int i = 0; i < count_; i++) if (now - times_[i] < window && now - times_[i] > oldest) oldest = now - times_[i];
+  const uint32_t even = (window - oldest) / uint32_t(left > 1 ? left : 1);
+  return even > slow ? even : slow;
+}
+
+double Sender::dutyUsed(uint32_t now) const {
+  return sentInWindow(now) * k::radio::airtime_ms / (k::radio::duty_window_s * 1000.0);
 }
 
 Sender::Go Sender::poll(uint32_t now, bool quiet, bool (*busy)(void*), void* ctx) {
@@ -53,7 +68,7 @@ void Sender::sent(uint32_t now) {
   blockedNoted_ = false;
   if (extra_) { extra_ = false; return; }
   if (++burst_ < tune::kBurstCount) { nextMs_ = now + tune::kBurstGapMs; return; }
-  const uint32_t p = uint32_t(k::radio::period_s * 1000), j = uint32_t(p * k::radio::jitter);
+  const uint32_t p = periodMs(now), j = uint32_t(p * k::radio::jitter);
   nextMs_ = now + random(p - j, p + j);
 }
 }  // namespace sanket
