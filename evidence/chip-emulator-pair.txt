@@ -1,0 +1,331 @@
+Two emulated ESP32-C3 boxes exchanging messages. Made by: chip emulator, Espressif QEMU (not real hardware; a cable in software takes the place of the radio, so nothing is lost)
+
+pass  all four chips start
+pass  warning case: the car's chip heard 12 of the 12 messages the truck's chip sent
+pass  warning case: the car's chip says STOPPED_AHEAD at 394 m (15 s at 100 km/h is 417 m)
+pass  warning case: then BRAKE_NOW closer in
+pass  warning case: the truck's chip hears the car's answer and tells its driver BEHIND
+pass  oncoming case: the car's chip heard 12 of 12 messages and passed the truck
+pass  oncoming case: no warning at all (0 wrong)
+
+Voices in the car, warning case: STOPPED_AHEAD at 394 m, STOPPED_AHEAD at 283 m, BRAKE_NOW at 200 m, BRAKE_NOW at 89 m, BRAKE_NOW at -22 m
+
+--- serial output, warning: truck
+Adding SPI flash device
+Build:Feb  7 2021
+E (176) esp_core_dump_flash: No core dump partition found!
+E (176) esp_core_dump_flash: No core dump partition found!
+
+SANKET 1.0.0 on ESP32-C3 rev 3, 80 MHz
+VECTOR 1 5112ab340f749aa030291a005000f405e70bd412bb1d982b5878641628b5 OK
+VECTOR 2 4a0000070fc3ef382fe1acd8002400f400e400d000b500900000eec85f5a OK
+VECTOR 3 5bffffffffffffff6b49d1ff00ff0c001c0030004b007000a8bfb3cc8c14 OK
+VECTORS 3 of 3
+PATHCHECK 5.13 ms
+BOX?
+BUZZER 0
+POD 0 1
+READY
+POD 0 1
+STATE 1224 0
+ST 1224 state=0 v=0.0 alert=0 dist=0 sent=0 heard=0 refused=0
+LOG 1
+CLIP 1247 1 50
+ST 2227 state=0 v=60.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 3247 state=0 v=60.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 4258 state=0 v=60.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 5261 state=0 v=60.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 6261 state=0 v=60.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 7262 state=0 v=60.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 8266 state=0 v=60.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 9266 state=0 v=60.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 10267 state=0 v=60.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 11271 state=0 v=60.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 12274 state=0 v=60.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 13278 state=0 v=60.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 14279 state=0 v=60.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 15283 state=0 v=60.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 16285 state=0 v=60.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 17289 state=0 v=45.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 18292 state=0 v=30.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 19294 state=0 v=15.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 20297 state=0 v=8.0 alert=0 dist=0 sent=0 heard=0 refused=0
+TX 21246 51aeb90a0f7501f230291a00000400f400e400d000b5009057ee9d520a27
+STATE 21250 2
+ST 21301 state=2 v=2.0 alert=0 dist=0 sent=1 heard=0 refused=0
+TX 21948 51aeb90a0f7501f230291a00000400f400e400d000b5009057ee9d520a27
+ST 22301 state=2 v=0.0 alert=0 dist=0 sent=2 heard=0 refused=0
+TX 22649 51aeb90a0f7501f230291a00000000f400e400d000b5009057ee91e9bbce
+ST 23301 state=2 v=0.0 alert=0 dist=0 sent=3 heard=0 refused=0
+ST 24304 state=2 v=0.0 alert=0 dist=0 sent=3 heard=0 refused=0
+ST 25305 state=2 v=0.0 alert=0 dist=0 sent=3 heard=0 refused=0
+TX 25514 51aeb90a0f7501f230291a00000000f400e400d000b5009057f0429ac9c7
+ST 26305 state=2 v=0.0 alert=0 dist=0 sent=4 heard=0 refused=0
+ST 27305 state=2 v=0.0 alert=0 dist=0 sent=4 heard=0 refused=0
+ST 28308 state=2 v=0.0 alert=0 dist=0 sent=4 heard=0 refused=0
+TX 28375 51aeb90a0f7501f230291a00000000f400e400d000b5009057f10660b9b9
+ST 29312 state=2 v=0.0 alert=0 dist=0 sent=5 heard=0 refused=0
+ST 30314 state=2 v=0.0 alert=0 dist=0 sent=5 heard=0 refused=0
+TX 31231 51aeb90a0f7501f230291a00000000f400e400d000b5009057f242d6f1b1
+ST 31315 state=2 v=0.0 alert=0 dist=0 sent=6 heard=0 refused=0
+ST 32316 state=2 v=0.0 alert=0 dist=0 sent=6 heard=0 refused=0
+ST 33318 state=2 v=0.0 alert=0 dist=0 sent=6 heard=0 refused=0
+TX 34066 51aeb90a0f7501f230291a00000000f400e400d000b5009057f4ac5da3fa
+ST 34319 state=2 v=0.0 alert=0 dist=0 sent=7 heard=0 refused=0
+ST 35323 state=2 v=0.0 alert=0 dist=0 sent=7 heard=0 refused=0
+ST 36327 state=2 v=0.0 alert=0 dist=0 sent=7 heard=0 refused=0
+TX 37028 51aeb90a0f7501f230291a00000000f400e400d000b5009057f5f38bb6d0
+ST 37328 state=2 v=0.0 alert=0 dist=0 sent=8 heard=0 refused=0
+ST 38328 state=2 v=0.0 alert=0 dist=0 sent=8 heard=0 refused=0
+ST 39331 state=2 v=0.0 alert=0 dist=0 sent=8 heard=0 refused=0
+TX 40013 51aeb90a0f7501f230291a00000000f400e400d000b5009057f7be7f31c0
+CLIP 40267 5 100
+ST 40333 state=2 v=0.0 alert=0 dist=0 sent=9 heard=1 refused=0
+ST 41337 state=2 v=0.0 alert=0 dist=0 sent=9 heard=1 refused=0
+ST 42337 state=2 v=0.0 alert=0 dist=0 sent=9 heard=1 refused=0
+TX 43268 51aeb90a0f7501f230291a00000000f400e400d000b5009057f954621211
+ST 43341 state=2 v=0.0 alert=0 dist=0 sent=10 heard=1 refused=0
+ST 44344 state=2 v=0.0 alert=0 dist=0 sent=10 heard=1 refused=0
+ST 45344 state=2 v=0.0 alert=0 dist=0 sent=10 heard=1 refused=0
+ST 46346 state=2 v=0.0 alert=0 dist=0 sent=10 heard=1 refused=0
+TX 46373 51aeb90a0f7501f230291a00000000f400e400d000b5009057faa9eb3cf4
+ST 47346 state=2 v=0.0 alert=0 dist=0 sent=11 heard=1 refused=0
+ST 48346 state=2 v=0.0 alert=0 dist=0 sent=11 heard=1 refused=0
+TX 49115 51aeb90a0f7501f230291a00000000f400e400d000b5009057fb5a7eab3e
+ST 49350 state=2 v=0.0 alert=0 dist=0 sent=12 heard=1 refused=0
+ST 50353 state=2 v=0.0 alert=0 dist=0 sent=12 heard=1 refused=0
+
+--- serial output, warning: car
+Adding SPI flash device
+Build:Feb  7 2021
+E (185) esp_core_dump_flash: No core dump partition found!
+E (185) esp_core_dump_flash: No core dump partition found!
+
+SANKET 1.0.0 on ESP32-C3 rev 3, 80 MHz
+VECTOR 1 5112ab340f749aa030291a005000f405e70bd412bb1d982b5878641628b5 OK
+VECTOR 2 4a0000070fc3ef382fe1acd8002400f400e400d000b500900000eec85f5a OK
+VECTOR 3 5bffffffffffffff6b49d1ff00ff0c001c0030004b007000a8bfb3cc8c14 OK
+VECTORS 3 of 3
+PATHCHECK 5.41 ms
+BOX?
+BUZZER 0
+POD 0 1
+READY
+POD 0 1
+STATE 1231 0
+ST 1231 state=0 v=0.0 alert=0 dist=0 sent=0 heard=0 refused=0
+LOG 1
+CLIP 1251 1 50
+ST 2232 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 3268 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 4270 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 5270 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 6270 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 7274 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 8275 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 9275 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 10277 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 11277 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 12279 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 13280 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 14285 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 15288 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 16290 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 17291 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 18293 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 19297 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 20297 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 21301 state=0 v=100.0 alert=0 dist=725 sent=0 heard=1 refused=0
+ST 22302 state=0 v=100.0 alert=0 dist=700 sent=0 heard=2 refused=0
+ST 23303 state=0 v=100.0 alert=0 dist=670 sent=0 heard=3 refused=0
+ST 24307 state=0 v=100.0 alert=0 dist=645 sent=0 heard=3 refused=0
+ST 25310 state=0 v=100.0 alert=0 dist=615 sent=0 heard=3 refused=0
+ST 26314 state=0 v=100.0 alert=0 dist=590 sent=0 heard=4 refused=0
+ST 27314 state=0 v=100.0 alert=0 dist=560 sent=0 heard=4 refused=0
+ST 28316 state=0 v=100.0 alert=0 dist=535 sent=0 heard=4 refused=0
+ST 29316 state=0 v=100.0 alert=0 dist=505 sent=0 heard=5 refused=0
+ST 30317 state=0 v=100.0 alert=0 dist=479 sent=0 heard=5 refused=0
+ST 31319 state=0 v=100.0 alert=0 dist=449 sent=0 heard=6 refused=0
+ST 32322 state=0 v=100.0 alert=0 dist=424 sent=0 heard=6 refused=0
+CLIP 33246 2 70
+POD 2 1
+ST 33326 state=0 v=100.0 alert=1 dist=394 sent=0 heard=6 refused=0
+ST 34326 state=0 v=100.0 alert=1 dist=369 sent=0 heard=7 refused=0
+ST 35327 state=0 v=100.0 alert=1 dist=339 sent=0 heard=7 refused=0
+ST 36327 state=0 v=100.0 alert=1 dist=309 sent=0 heard=7 refused=0
+CLIP 37255 2 70
+ST 37330 state=0 v=100.0 alert=1 dist=284 sent=0 heard=8 refused=0
+ST 38333 state=0 v=100.0 alert=1 dist=254 sent=0 heard=8 refused=0
+ST 39333 state=0 v=100.0 alert=1 dist=229 sent=0 heard=8 refused=0
+CLIP 40246 4 100
+TX 40247 604aed150f74bbc330291a0000c800f400e400d000b5009057f7aa8513bb
+POD 3 1
+ST 40336 state=0 v=100.0 alert=2 dist=198 sent=1 heard=9 refused=0
+ST 41337 state=0 v=100.0 alert=2 dist=173 sent=1 heard=9 refused=0
+ST 42341 state=0 v=100.0 alert=2 dist=142 sent=1 heard=9 refused=0
+ST 43344 state=0 v=100.0 alert=2 dist=116 sent=1 heard=10 refused=0
+CLIP 44248 4 100
+ST 44344 state=0 v=100.0 alert=2 dist=91 sent=1 heard=10 refused=0
+ST 45345 state=0 v=100.0 alert=2 dist=61 sent=1 heard=10 refused=0
+ST 46346 state=0 v=100.0 alert=2 dist=35 sent=1 heard=10 refused=0
+ST 47350 state=0 v=100.0 alert=2 dist=5 sent=1 heard=11 refused=0
+CLIP 48249 4 100
+ST 48350 state=0 v=100.0 alert=2 dist=0 sent=1 heard=11 refused=0
+POD 0 1
+ST 49352 state=0 v=100.0 alert=0 dist=0 sent=1 heard=12 refused=0
+ST 50354 state=0 v=100.0 alert=0 dist=0 sent=1 heard=12 refused=0
+
+--- serial output, oncoming: truck
+Adding SPI flash device
+Build:Feb  7 2021
+E (182) esp_core_dump_flash: No core dump partition found!
+E (183) esp_core_dump_flash: No core dump partition found!
+
+SANKET 1.0.0 on ESP32-C3 rev 3, 80 MHz
+VECTOR 1 5112ab340f749aa030291a005000f405e70bd412bb1d982b5878641628b5 OK
+VECTOR 2 4a0000070fc3ef382fe1acd8002400f400e400d000b500900000eec85f5a OK
+VECTOR 3 5bffffffffffffff6b49d1ff00ff0c001c0030004b007000a8bfb3cc8c14 OK
+VECTORS 3 of 3
+PATHCHECK 4.58 ms
+BOX?
+BUZZER 0
+POD 0 1
+READY
+POD 0 1
+STATE 1235 0
+ST 1235 state=0 v=0.0 alert=0 dist=0 sent=0 heard=0 refused=0
+LOG 1
+CLIP 1254 1 50
+ST 2252 state=0 v=60.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 3570 state=0 v=60.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 4574 state=0 v=60.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 5576 state=0 v=60.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 6580 state=0 v=60.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 7582 state=0 v=60.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 8584 state=0 v=60.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 9586 state=0 v=60.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 10586 state=0 v=60.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 11589 state=0 v=60.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 12591 state=0 v=60.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 13594 state=0 v=60.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 14595 state=0 v=60.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 15599 state=0 v=60.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 16600 state=0 v=60.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 17601 state=0 v=45.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 18603 state=0 v=30.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 19606 state=0 v=15.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 20611 state=0 v=8.0 alert=0 dist=0 sent=0 heard=0 refused=0
+TX 21249 51aeb90a0f7501f230291a00000400f400e400d000b5009057ee9d520a27
+STATE 21253 2
+ST 21614 state=2 v=2.0 alert=0 dist=0 sent=1 heard=0 refused=0
+TX 21949 51aeb90a0f7501f230291a00000400f400e400d000b5009057ee9d520a27
+ST 22618 state=2 v=0.0 alert=0 dist=0 sent=2 heard=0 refused=0
+TX 22649 51aeb90a0f7501f230291a00000000f400e400d000b5009057ee91e9bbce
+ST 23621 state=2 v=0.0 alert=0 dist=0 sent=3 heard=0 refused=0
+ST 24622 state=2 v=0.0 alert=0 dist=0 sent=3 heard=0 refused=0
+TX 25516 51aeb90a0f7501f230291a00000000f400e400d000b5009057f0429ac9c7
+ST 25626 state=2 v=0.0 alert=0 dist=0 sent=4 heard=0 refused=0
+ST 26628 state=2 v=0.0 alert=0 dist=0 sent=4 heard=0 refused=0
+ST 27629 state=2 v=0.0 alert=0 dist=0 sent=4 heard=0 refused=0
+TX 28372 51aeb90a0f7501f230291a00000000f400e400d000b5009057f10660b9b9
+ST 28633 state=2 v=0.0 alert=0 dist=0 sent=5 heard=0 refused=0
+ST 29637 state=2 v=0.0 alert=0 dist=0 sent=5 heard=0 refused=0
+ST 30640 state=2 v=0.0 alert=0 dist=0 sent=5 heard=0 refused=0
+TX 31229 51aeb90a0f7501f230291a00000000f400e400d000b5009057f242d6f1b1
+ST 31642 state=2 v=0.0 alert=0 dist=0 sent=6 heard=0 refused=0
+ST 32642 state=2 v=0.0 alert=0 dist=0 sent=6 heard=0 refused=0
+ST 33643 state=2 v=0.0 alert=0 dist=0 sent=6 heard=0 refused=0
+TX 34066 51aeb90a0f7501f230291a00000000f400e400d000b5009057f4ac5da3fa
+ST 34643 state=2 v=0.0 alert=0 dist=0 sent=7 heard=0 refused=0
+ST 35643 state=2 v=0.0 alert=0 dist=0 sent=7 heard=0 refused=0
+ST 36643 state=2 v=0.0 alert=0 dist=0 sent=7 heard=0 refused=0
+TX 37027 51aeb90a0f7501f230291a00000000f400e400d000b5009057f5f38bb6d0
+ST 37643 state=2 v=0.0 alert=0 dist=0 sent=8 heard=0 refused=0
+ST 38647 state=2 v=0.0 alert=0 dist=0 sent=8 heard=0 refused=0
+ST 39647 state=2 v=0.0 alert=0 dist=0 sent=8 heard=0 refused=0
+TX 40010 51aeb90a0f7501f230291a00000000f400e400d000b5009057f7be7f31c0
+ST 40651 state=2 v=0.0 alert=0 dist=0 sent=9 heard=0 refused=0
+ST 41656 state=2 v=0.0 alert=0 dist=0 sent=9 heard=0 refused=0
+ST 42658 state=2 v=0.0 alert=0 dist=0 sent=9 heard=0 refused=0
+TX 43266 51aeb90a0f7501f230291a00000000f400e400d000b5009057f954621211
+ST 43661 state=2 v=0.0 alert=0 dist=0 sent=10 heard=0 refused=0
+ST 44665 state=2 v=0.0 alert=0 dist=0 sent=10 heard=0 refused=0
+ST 45666 state=2 v=0.0 alert=0 dist=0 sent=10 heard=0 refused=0
+TX 46373 51aeb90a0f7501f230291a00000000f400e400d000b5009057faa9eb3cf4
+ST 46667 state=2 v=0.0 alert=0 dist=0 sent=11 heard=0 refused=0
+ST 47670 state=2 v=0.0 alert=0 dist=0 sent=11 heard=0 refused=0
+ST 48674 state=2 v=0.0 alert=0 dist=0 sent=11 heard=0 refused=0
+TX 49115 51aeb90a0f7501f230291a00000000f400e400d000b5009057fb5a7eab3e
+ST 49677 state=2 v=0.0 alert=0 dist=0 sent=12 heard=0 refused=0
+ST 50681 state=2 v=0.0 alert=0 dist=0 sent=12 heard=0 refused=0
+
+--- serial output, oncoming: car
+Adding SPI flash device
+Build:Feb  7 2021
+E (193) esp_core_dump_flash: No core dump partition found!
+E (194) esp_core_dump_flash: No core dump partition found!
+
+SANKET 1.0.0 on ESP32-C3 rev 3, 80 MHz
+VECTOR 1 5112ab340f749aa030291a005000f405e70bd412bb1d982b5878641628b5 OK
+VECTOR 2 4a0000070fc3ef382fe1acd8002400f400e400d000b500900000eec85f5a OK
+VECTOR 3 5bffffffffffffff6b49d1ff00ff0c001c0030004b007000a8bfb3cc8c14 OK
+VECTORS 3 of 3
+PATHCHECK 3.40 ms
+BOX?
+BUZZER 0
+POD 0 1
+READY
+POD 0 1
+STATE 1232 0
+ST 1232 state=0 v=0.0 alert=0 dist=0 sent=0 heard=0 refused=0
+LOG 1
+CLIP 1252 1 50
+ST 2233 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 3248 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 4259 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 5263 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 6265 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 7269 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 8272 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 9272 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 10274 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 11276 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 12278 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 13280 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 14280 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 15280 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 16280 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 17282 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 18286 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 19289 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 20291 state=0 v=100.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 21295 state=0 v=100.0 alert=0 dist=0 sent=0 heard=1 refused=0
+ST 22297 state=0 v=100.0 alert=0 dist=0 sent=0 heard=2 refused=0
+ST 23300 state=0 v=100.0 alert=0 dist=0 sent=0 heard=3 refused=0
+ST 24302 state=0 v=100.0 alert=0 dist=0 sent=0 heard=3 refused=0
+ST 25302 state=0 v=100.0 alert=0 dist=0 sent=0 heard=3 refused=0
+ST 26306 state=0 v=100.0 alert=0 dist=0 sent=0 heard=4 refused=0
+ST 27309 state=0 v=100.0 alert=0 dist=0 sent=0 heard=4 refused=0
+ST 28310 state=0 v=100.0 alert=0 dist=0 sent=0 heard=4 refused=0
+ST 29310 state=0 v=100.0 alert=0 dist=0 sent=0 heard=5 refused=0
+ST 30313 state=0 v=100.0 alert=0 dist=0 sent=0 heard=5 refused=0
+ST 31317 state=0 v=100.0 alert=0 dist=0 sent=0 heard=6 refused=0
+ST 32318 state=0 v=100.0 alert=0 dist=0 sent=0 heard=6 refused=0
+ST 33321 state=0 v=100.0 alert=0 dist=0 sent=0 heard=6 refused=0
+ST 34324 state=0 v=100.0 alert=0 dist=0 sent=0 heard=7 refused=0
+ST 35329 state=0 v=100.0 alert=0 dist=0 sent=0 heard=7 refused=0
+ST 36330 state=0 v=100.0 alert=0 dist=0 sent=0 heard=7 refused=0
+ST 37334 state=0 v=100.0 alert=0 dist=0 sent=0 heard=8 refused=0
+ST 38335 state=0 v=100.0 alert=0 dist=0 sent=0 heard=8 refused=0
+ST 39337 state=0 v=100.0 alert=0 dist=0 sent=0 heard=8 refused=0
+ST 40340 state=0 v=100.0 alert=0 dist=0 sent=0 heard=9 refused=0
+ST 41342 state=0 v=100.0 alert=0 dist=0 sent=0 heard=9 refused=0
+ST 42345 state=0 v=100.0 alert=0 dist=0 sent=0 heard=9 refused=0
+ST 43346 state=0 v=100.0 alert=0 dist=0 sent=0 heard=10 refused=0
+ST 44348 state=0 v=100.0 alert=0 dist=0 sent=0 heard=10 refused=0
+ST 45351 state=0 v=100.0 alert=0 dist=0 sent=0 heard=10 refused=0
+ST 46355 state=0 v=100.0 alert=0 dist=0 sent=0 heard=10 refused=0
+ST 47356 state=0 v=100.0 alert=0 dist=0 sent=0 heard=11 refused=0
+ST 48358 state=0 v=100.0 alert=0 dist=20 sent=0 heard=11 refused=0
+ST 49362 state=0 v=100.0 alert=0 dist=51 sent=0 heard=12 refused=0
+ST 50363 state=0 v=100.0 alert=0 dist=76 sent=0 heard=12 refused=0

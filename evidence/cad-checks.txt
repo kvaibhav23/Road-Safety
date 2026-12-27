@@ -8,6 +8,9 @@
   ok    SANKET-4 base: prints without support (longest bridge 2.0 mm)
   ok    SANKET-4 lid (printed upside down): prints without support (longest bridge 0.0 mm)
   ok    SANKET-4 pod shell (printed face down): prints without support (longest bridge 2.0 mm)
+  ok    base.stl: closed shape, 0 open edges in 6980 triangles
+  ok    lid.stl: closed shape, 0 open edges in 812 triangles
+  ok    pod.stl: closed shape, 0 open edges in 1068 triangles
   ok    SANKET-4: DXF opens again without errors (266 objects)
 CAD RESULT: ALL OK
   ok    SANKET-2: no two of 43 parts overlap by more than 0.01 mm3 []
@@ -20,10 +23,17 @@ CAD RESULT: ALL OK
   ok    SANKET-2 base: prints without support (longest bridge 3.0 mm)
   ok    SANKET-2 lid (printed upside down): prints without support (longest bridge 0.0 mm)
   ok    SANKET-2 pod shell (printed face down): prints without support (longest bridge 2.0 mm)
+  ok    sanket2-base.stl: closed shape, 0 open edges in 6980 triangles
+  ok    sanket2-lid.stl: closed shape, 0 open edges in 812 triangles
+  ok    sanket2-pod.stl: closed shape, 0 open edges in 2348 triangles
+  ok    clamp.stl: closed shape, 0 open edges in 740 triangles
+  ok    clamp-bottom.stl: closed shape, 0 open edges in 764 triangles
   ok    SANKET-2: DXF opens again without errors (256 objects)
 CAD RESULT: ALL OK
   ok    prototype box: 9 shop modules fit without touching []
   ok    prototype base: prints without support (longest bridge 3.0 mm)
   ok    prototype lid (printed upside down): prints without support (longest bridge 0.0 mm)
+  ok    prototype-base.stl: closed shape, 0 open edges in 1244 triangles
+  ok    prototype-lid.stl: closed shape, 0 open edges in 1068 triangles
 CAD RESULT: ALL OK
 CAD RESULT: ALL OK

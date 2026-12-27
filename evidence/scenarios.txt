@@ -10,8 +10,8 @@ S03 Oncoming car stays silent                      5 of 5 seeds pass
 S04 Car on a service road 32 m away stays silent   5 of 5 seeds pass
       X.voices                               want 0                                  got 0 | 0 | 0 | 0 | 0 |
 S05 Jam of 20 vehicles, one fast car arrives       5 of 5 seeds pass
-      messages_per_s_max                     want at most 1.5 per s                  got 0.72 per s | 0.79 per s | 0.71 per s | 0.69 per s | 0.66 per s |
-      last_vehicle_heard_min                 want at least 80 %                      got 92 % (12 of 13) | 100 % (13 of 13) | 86 % (12 of 14) | 85 % (11 of 13) | 100 % (14 of 14) |
+      messages_per_s_max                     want at most 1.5 per s                  got 0.73 per s | 0.79 per s | 0.69 per s | 0.71 per s | 0.69 per s |
+      last_vehicle_heard_min                 want at least 80 %                      got 100 % (13 of 13) | 85 % (11 of 13) | 100 % (13 of 13) | 85 % (11 of 13) | 100 % (14 of 14) |
       C.first_voice_m                        want 330 to 380 m                       got 359.1 m | 346.0 m | 361.5 m | 359.7 m | 348.6 m |
 S06 Slow tractor at 18 km/h at night               5 of 5 seeds pass
       C.voices_min                           want at least 1                         got 2 | 2 | 2 | 2 | 2 |
@@ -30,7 +30,7 @@ S10 Only the truck has a box                       5 of 5 seeds pass
       T.lamps_on_within_s                    want within 12 s of standing still      got 10.3 s | 9.8 s | 10.6 s | 10.5 s | 10.8 s |
       C.voices                               want 0                                  got 0 | 0 | 0 | 0 | 0 |
 S11 Too close: truck brakes hard 120 m ahead       recorded, not judged: a known limit
-      record_only                            want recorded, not judged               got first voice at 12 m, 4.6 s after the truck braked; reaches the truck at 91 km/h |
+      record_only                            want recorded, not judged               got first voice at 93 m, 1.6 s after the truck braked; reaches the truck at 84 km/h |
 S12 Fake message is rejected                       5 of 5 seeds pass
       C.voices                               want 0                                  got 0 | 0 | 0 | 0 | 0 |
       C.rejected_min                         want at least 1                         got 40 (21 wrong key, 19 too old) |
@@ -39,7 +39,7 @@ S13 Power wire cut                                 5 of 5 seeds pass
       T.health_light_after_return            want green after a short cut, red if long or repeated got one 30 s cut: green; one 25 h cut: red; four cuts in a day: red |
 S14 Truck battery runs low while blinking          5 of 5 seeds pass
       T.lamps_off_below_v                    want off just under 23.6 V              got 23.59 V after 3.3 h | 23.59 V after 3.3 h | 23.59 V after 3.3 h | 23.59 V after 3.3 h | 23.59 V after 3.3 h |
-      T.radio_still_on                       want yes                                got yes, 40 messages in the next 2 min |
+      T.radio_still_on                       want yes                                got yes, 16 messages in the next 2 min |
 S15 Slow traffic inside a town                     5 of 5 seeds pass
       messages                               want 0                                  got 0 | 0 | 0 | 0 | 0 |
       voices                                 want 0                                  got 0 | 0 | 0 | 0 | 0 |

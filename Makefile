@@ -60,6 +60,9 @@ batch:                      ## 8,000 approaches and 1,000 oncoming passes
 	@build/sanket oncoming 1000 | tee evidence/oncoming.csv
 	@$(PY) tools/make_charts.py
 
+limits:                     ## the known weak spots, measured
+	@$(PY) tools/limits.py
+
 firmware:                   ## ESP32-C3 programs, copied to firmware/bin
 	@$(MAKE) $(GEN) && $(PY) tools/build_firmware.py
 
@@ -76,7 +79,7 @@ cad:                        ## STEP, STL, DXF, PDF, GLB
 	@mkdir -p build && $(MAKE) -j4 $(CADPARTS:%=cad-%) && cat $(CADPARTS:%=build/cad-%.log) | grep -E "ok |FAIL|RESULT" | tee evidence/cad-checks.txt
 cad-%: ; @$(PY) cad/build.py $* > build/cad-$*.log 2>&1 || (cat build/cad-$*.log; exit 1)
 
-.PHONY: firmware emulator wasm wasm-test cad
+.PHONY: limits firmware emulator wasm wasm-test cad
 
 one-core:                   ## the alert rule exists only in firmware/core
 	@$(PY) tools/check_one_core.py | tee evidence/one-core.txt; exit $${PIPESTATUS[0]}
@@ -121,7 +124,7 @@ zip: studio-build           ## submission ZIP in build/
 	@$(PY) tools/make_zip.py
 
 evidence:                   ## every test again, then the report. Emulator only if tools/setup_qemu.sh was run
-	@$(MAKE) check test scenarios sweep batch wasm wasm-test one-core
+	@$(MAKE) check test scenarios sweep batch limits wasm wasm-test one-core
 	@$(MAKE) firmware cad drawings
 	@if [ -d .toolchains/qemu ]; then $(MAKE) emulator; fi
 	@$(MAKE) studio-test prove report

@@ -2,7 +2,7 @@
 import { useSyncExternalStore } from "react";
 import { EV, F, Sim, approach, defaults, scenarioSeconds, type Detail, type Ev, type SimOptions, type Track } from "./engine";
 import nh19 from "./roads/nh19.json";
-import { buzz, speak } from "./sound";
+import { buzz, speak, played } from "./sound";
 
 export type RoadChoice = "scenario" | "nh19" | "gpx";
 export interface LogLine { t: number; world: number; ev: Ev; id: string }
@@ -96,5 +96,5 @@ class Session {
   fault(kind: number, v: number) { this.sim.fault(this.selected, kind, v); this.refresh(); }
 }
 export const session = new Session();
-if (typeof window !== "undefined") Object.assign(window, { sanket: session, sanketApproach: approach });      // for the automatic app test
+if (typeof window !== "undefined") Object.assign(window, { sanket: session, sanketApproach: approach, sanketPlayed: played });      // for the automatic app test
 export function useSession() { useSyncExternalStore(session.subscribe, session.snapshot); return session; }

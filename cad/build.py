@@ -1,6 +1,6 @@
 """Builds both SANKET boxes and the prototype box from data/parts3d.json and cad/extra_dims.json.
 Run: python cad/build.py [SANKET-4 SANKET-2 prototype]     Writes cad/out/. Stops with an error if any check fails."""
-import json, math, os, sys
+import json, math, os, struct, sys
 import cadquery as cq
 import ezdxf
 from cadquery import exporters, importers
@@ -334,7 +334,7 @@ def export(model, P, G):
     b1, b2 = true_size([v for _, s, _, _ in P for v in s.vals()]), true_size(back.vals())
     ok(n1 == n2 and all(abs(u - v) < 0.05 for u, v in zip(b1, b2)), f"{model}: STEP opens again with {n2} of {n1} solids, {b2[0]:.2f} x {b2[1]:.2f} x {b2[2]:.2f} mm outside, same as made")
     by = {n: s for n, s, _, _ in P}; pre = "" if model == "SANKET-4" else "sanket2-"
-    stl = lambda s, n: exporters.export(s, os.path.join(OUT, n + ".stl"), tolerance=0.05, angularTolerance=0.2)
+    stl = lambda s, n: (exporters.export(s, os.path.join(OUT, n + ".stl"), tolerance=0.05, angularTolerance=0.2), closed(n + ".stl"))
     printable(f"{model} base", by["BASE"]); printable(f"{model} lid (printed upside down)", by["LID"], -1); printable(f"{model} pod shell (printed face down)", by["POD_SHELL"], -1)
     stl(by["BASE"], pre + "base"); stl(by["LID"].rotate((0, 0, 0), (1, 0, 0), 180), pre + "lid"); stl(by["POD_SHELL"].rotate((0, 0, 0), (1, 0, 0), 180), pre + "pod")
     if model == "SANKET-2": stl(by["CLAMP_TOP"].rotate((0, 0, 0), (1, 0, 0), 90), "clamp"); stl(by["CLAMP_BOTTOM"].rotate((0, 0, 0), (1, 0, 0), 90), "clamp-bottom")
@@ -344,6 +344,24 @@ def export(model, P, G):
     for n, s, col, layer in P:
         q = bb(s); info.append(dict(name=n, label=LABEL(n), layer=layer, color=col, size=[round(v, 2) for v in (q.xlen, q.ylen, q.zlen)], center=[round(v, 2) for v in (q.center.x, q.center.y, q.center.z)]))
     json.dump(info, open(os.path.join(OUT, model + "-parts.json"), "w"), indent=1)
+
+
+def closed(name):
+    """Every edge of an STL must belong to exactly two triangles, compared bit for bit: FreeCAD and slicers do the same"""
+    b = open(os.path.join(OUT, name), "rb").read(); n = struct.unpack_from("<I", b, 80)[0]; use = {}
+    for i in range(n):
+        p = [b[96 + 50 * i + 12 * k:108 + 50 * i + 12 * k] for k in range(3)]
+        for j in range(3): e = (min(p[j], p[j - 1]), max(p[j], p[j - 1])); use[e] = use.get(e, 0) + 1
+    ok(n > 0 and all(v == 2 for v in use.values()), f"{name}: closed shape, {sum(v != 2 for v in use.values())} open edges in {n} triangles")
+
+
+def stl(shape, name):
+    """Exports and then welds corner points that lie within 0.0001 mm: neighbouring faces of the kernel do not always give the same last digit"""
+    f = os.path.join(OUT, name); exporters.export(shape, f); b = open(f, "rb").read(); n = struct.unpack_from("<I", b, 80)[0]; tri = []
+    for i in range(n):
+        v = struct.unpack_from("<12f", b, 84 + 50 * i); p = [tuple(round(x, 4) + 0.0 for x in v[k:k + 3]) for k in (3, 6, 9)]
+        if len(set(p)) == 3: tri.append(struct.pack("<12fH", *v[:3], *p[0], *p[1], *p[2], 0))
+    open(f, "wb").write(b[:80] + struct.pack("<I", len(tri)) + b"".join(tri)); closed(name)
 
 
 def prototype():
@@ -366,7 +384,7 @@ def prototype():
     a = cq.Assembly(name="PROTOTYPE")
     for n, s, *_ in P: a.add(s, name=n.replace(" ", "_").replace(",", ""))
     a.save(os.path.join(OUT, "PROTOTYPE.step"), exportType="STEP"); printable("prototype base", base); printable("prototype lid (printed upside down)", lid, -1)
-    exporters.export(base, os.path.join(OUT, "prototype-base.stl")); exporters.export(lid.rotate((0, 0, 0), (1, 0, 0), 180), os.path.join(OUT, "prototype-lid.stl"))
+    stl(base, "prototype-base.stl"); stl(lid.rotate((0, 0, 0), (1, 0, 0), 180), "prototype-lid.stl")
 
 
 if __name__ == "__main__":

@@ -18,6 +18,16 @@ const shot = async (p, n, full = false) => { if (shots) await p.screenshot({ pat
 const S = (p, f, a) => p.evaluate(f, a);
 
 const jobs = {
+  async doubleclick() {   // the single file straight from disk, as after a double-click: no server, no other file, no internet
+    const file = "file://" + path.join(here, "../dist/index.html"), p = await (await browser.newContext({ viewport: { width: 1366, height: 768 } })).newPage(), bad = [], asked = [];
+    p.on("pageerror", (e) => bad.push(e.message)); p.on("console", (m) => m.type() === "error" && bad.push(m.text())); p.on("request", (q) => { const u = q.url(); if (!/^(data|blob):/.test(u) && !u.startsWith(file)) asked.push(u); });
+    await p.goto(file + "#device"); await p.waitForSelector("main"); await p.waitForFunction(() => !document.querySelector(".viewer .tag")); const parts = await p.locator("[data-part]").count(); await shot(p, "doubleclick-device");
+    await p.getByRole("tab", { name: "Road test" }).click(); await S(p, () => window.sanket.start({ scenario: "S01", seed: 1 }, { play: true })); await S(p, () => window.sanket.skip(24)); await p.waitForFunction(() => window.sanketPlayed.some((x) => x.clip === 2), null, { timeout: 30000 });
+    const v = await S(p, () => [window.sanket.others[0].firstVoiceM, window.sanketPlayed.map((x) => x.clip + ":" + x.seconds.toFixed(2)).join(" ")]); await shot(p, "doubleclick-road");
+    ok(18, "opens with a double-click: 3D model, firmware and road test work from one file", parts > 30 && v[0] > 380 && v[0] < 420, `${parts} parts, first voice ${v[0].toFixed(0)} m`); ok(18, "the recorded Hindi line plays", /2:2\.3/.test(v[1]), `clips played with length in seconds: ${v[1]}`);
+    await p.getByRole("tab", { name: "Evidence" }).click(); await p.getByTestId("again").click(); await p.waitForFunction(() => /Pass/.test(document.querySelector('[data-testid="scenarios"]')?.textContent ?? "") && !/none/.test(document.querySelector('[data-testid="status"]')?.textContent ?? ""), null, { timeout: 60000 });
+    ok(18, "double-click: nothing else is loaded, no errors", !bad.length && !asked.length, [...bad, ...asked].slice(0, 4).join(" | "));
+  },
   async device() {
     const p = await open("device"); let hit = 0, all = 0; const missed = [];
     for (const m of ["SANKET-4", "SANKET-2"]) {

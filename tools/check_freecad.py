@@ -2,7 +2,7 @@
 FreeCAD is not part of this project: get it from https://www.freecad.org (tried with 1.0.2).
 Run:  FREECADCMD tools/check_freecad.py      Mac: /Applications/FreeCAD.app/Contents/MacOS/freecadcmd tools/check_freecad.py
 Writes evidence/freecad.txt."""
-import json, os, sys, traceback
+import json, os, re, sys, traceback
 import FreeCAD as App, Import, Mesh, Part
 R = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 D = json.load(open(os.path.join(R, "data", "parts3d.json"))); C = os.path.join(R, "cad", "out")
@@ -25,17 +25,22 @@ try:
         say(bool(s.Solids) and not wrong and solids in (None, len(s.Solids)), f"{f}: {len(s.Solids)} solids{f' (expected {solids})' if solids else ''}, {wrong} damaged, {b.XLength:.2f} x {b.YLength:.2f} x {b.ZLength:.2f} mm outside")
     for m in ("SANKET-4", "SANKET-2"):
         doc = App.newDocument(m.replace("-", "")); Import.insert(os.path.join(C, m + ".step"), doc.Name)
-        named = {o.Label: o.Shape for o in doc.Objects if hasattr(o, "Shape") and o.Shape.Solids}
-        outer = D["boxes"][m]["outer"]
-        print(m, {k: [round(x, 1) for x in size(v.BoundBox)] for k, v in named.items()})
+        named = {o.Label: size(o.Shape.BoundBox) for o in doc.Objects if hasattr(o, "Shape") and o.Shape.Solids}
+        parts = json.load(open(os.path.join(C, m + "-parts.json"))); wrong = [p["name"] for p in parts if p["name"] not in named or not near(named[p["name"]], p["size"], 0.05)]
+        say(not wrong and len(parts) > 30, f"{m}.step: {len(parts) - len(wrong)} of {len(parts)} parts found by name with the right size {wrong or ''}")
+        w, h, _ = D["boxes"][m]["outer"]; say(near(named["LID"][1:], (w, h), 0.05), f"{m}: lid is {named['LID'][2]:.1f} x {named['LID'][1]:.1f} mm, the data says {w} x {h}")
         App.closeDocument(doc.Name)
     for f in sorted(x for x in os.listdir(C) if x.endswith(".stl")):
         m = Mesh.Mesh(os.path.join(C, f)); b = m.BoundBox
-        say(m.CountFacets > 0 and m.isSolid() and not m.hasNonManifolds(), f"{f}: closed shape ready to print, {m.CountFacets} triangles, {b.XLength:.1f} x {b.YLength:.1f} x {b.ZLength:.1f} mm")
+        say(m.CountFacets > 0 and m.isSolid() and not m.hasNonManifolds() and not m.hasSelfIntersections(), f"{f}: closed shape ready to print, {m.CountFacets} triangles, {b.XLength:.1f} x {b.YLength:.1f} x {b.ZLength:.1f} mm")
     import importDXF
     for m in ("SANKET-4", "SANKET-2"):
         doc = App.newDocument("dxf"); importDXF.insert(os.path.join(C, m + "-drawing.dxf"), doc.Name); doc.recompute()
-        n = [o for o in doc.Objects]; print(m, len(n), [(o.TypeId, o.Label) for o in n[:8]])
+        n = {}
+        for o in doc.Objects:
+            if o.isDerivedFrom("Part::Feature") and not o.Shape.isNull(): k = re.sub(r"\d+$", "", o.Label); n[k] = n.get(k, 0) + len(o.Shape.Edges)
+        say(n.get("OUTLINE", 0) > 100 and n.get("BOARD", 0) > 10, f"{m}-drawing.dxf: opens, lines per layer {n}")
         App.closeDocument(doc.Name)
 except Exception: traceback.print_exc(); bad += 1
-print("\n".join(out)); sys.stdout.flush()
+out += ["", "RESULT " + ("SOME FAILED" if bad else "ALL OK")]
+open(os.path.join(R, "evidence", "freecad.txt"), "w").write("\n".join(out) + "\n"); os._exit(bool(bad))

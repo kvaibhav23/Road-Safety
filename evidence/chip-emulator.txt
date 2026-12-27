@@ -16,71 +16,110 @@ load:0x3fcd5810,len:0x38c
 load:0x403cc710,len:0x6a0
 load:0x403ce710,len:0x2624
 entry 0x403cc710
-E (533) esp_core_dump_flash: No core dump partition found!
-E (534) esp_core_dump_flash: No core dump partition found!
+E (175) esp_core_dump_flash: No core dump partition found!
+E (175) esp_core_dump_flash: No core dump partition found!
 
 SANKET 1.0.0 on ESP32-C3 rev 3, 80 MHz
 VECTOR 1 5112ab340f749aa030291a005000f405e70bd412bb1d982b5878641628b5 OK
 VECTOR 2 4a0000070fc3ef382fe1acd8002400f400e400d000b500900000eec85f5a OK
 VECTOR 3 5bffffffffffffff6b49d1ff00ff0c001c0030004b007000a8bfb3cc8c14 OK
 VECTORS 3 of 3
-PATHCHECK 12.48 ms
-LAMPS 589 0 0
+PATHCHECK 3.93 ms
+BOX?
+LAMPS 1230 0 0
 BUZZER 0
 POD 0 1
 READY
 POD 0 1
-STATE 592 0
+STATE 1235 0
+ST 1235 state=0 v=0.0 alert=0 dist=0 sent=0 heard=0 refused=0
 LOG 1
-CLIP 637 1 50
-TX 12622 49aeb90a0f74d42230291a00001000f400e400d000b5009057ea431cfcc9
-STATE 12626 1
-TX 13312 49aeb90a0f74d42230291a00001000f400e400d000b5009057ea431cfcc9
-STATE 13619 2
-TX 14012 51aeb90a0f74d45430291a00000400f400e400d000b5009057eacebb6071
-TX 16874 51aeb90a0f74d45430291a00000000f400e400d000b5009057ece3ac5ad5
-TX 19735 51aeb90a0f74d45430291a00000000f400e400d000b5009057ed6c368515
-TX 22592 51aeb90a0f74d45430291a00000000f400e400d000b5009057eea1052b95
-LAMPS 23618 1 1
-LAMPS 24011 0 0
-LAMPS 24409 1 1
-LAMPS 24809 0 0
-LAMPS 25212 1 1
-TX 25426 51aeb90a0f74d45430291a00000000f400e400d000b5009057f03fdac2e7
-LAMPS 25619 0 0
-LAMPS 26012 1 1
-LAMPS 26412 0 0
-LAMPS 26810 1 1
-LAMPS 27209 0 0
-LAMPS 27617 1 1
-LAMPS 28011 0 0
-TX 28390 51aeb90a0f74d45430291a00000000f400e400d000b5009057f10156f6f0
-LAMPS 28412 1 1
-LAMPS 28814 0 0
-LAMPS 29213 1 1
-LAMPS 29617 0 0
-LAMPS 30009 1 1
-LAMPS 30412 0 0
-LAMPS 30810 1 1
-LAMPS 31214 0 0
-TX 31375 51aeb90a0f74d45430291a00000000f400e400d000b5009057f3ca46bfe4
-LAMPS 31617 1 1
-LAMPS 32011 0 0
-LAMPS 32411 1 1
-LAMPS 32810 0 0
-LAMPS 33213 1 1
-LAMPS 33619 0 0
-LAMPS 34013 1 1
-LAMPS 34413 0 0
-TX 34633 51aeb90a0f74d45430291a00000000f400e400d000b5009057f5e2b2d0ec
-LAMPS 34812 1 1
-LAMPS 35209 0 0
-LAMPS 35621 1 1
-LAMPS 36011 0 0
-LAMPS 36412 1 1
-LAMPS 36813 0 0
-LAMPS 37211 1 1
-LAMPS 37645 0 0
-TX 37740 51aeb90a0f74d45430291a00000000f400e400d000b5009057f6475250e3
-LAMPS 38010 1 1
-LAMPS 38410 0 0
+CLIP 1254 1 50
+ST 2251 state=0 v=60.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 3560 state=0 v=60.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 4565 state=0 v=60.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 5569 state=0 v=60.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 6571 state=0 v=60.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 7573 state=0 v=60.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 8574 state=0 v=60.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 9574 state=0 v=45.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 10575 state=0 v=30.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 11579 state=0 v=15.0 alert=0 dist=0 sent=0 heard=0 refused=0
+ST 12582 state=0 v=12.0 alert=0 dist=0 sent=0 heard=0 refused=0
+TX 13247 49aeb90a0f74d42230291a00001000f400e400d000b5009057ea431cfcc9
+STATE 13250 1
+ST 13582 state=1 v=8.0 alert=0 dist=0 sent=1 heard=0 refused=0
+TX 13946 49aeb90a0f74d42230291a00001000f400e400d000b5009057ea431cfcc9
+STATE 14248 2
+ST 14582 state=2 v=2.0 alert=0 dist=0 sent=2 heard=0 refused=0
+TX 14648 51aeb90a0f74d45430291a00000400f400e400d000b5009057eacebb6071
+ST 15584 state=2 v=0.0 alert=0 dist=0 sent=3 heard=0 refused=0
+ST 16584 state=2 v=0.0 alert=0 dist=0 sent=3 heard=0 refused=0
+TX 17510 51aeb90a0f74d45430291a00000000f400e400d000b5009057ece3ac5ad5
+ST 17584 state=2 v=0.0 alert=0 dist=0 sent=4 heard=0 refused=0
+ST 18586 state=2 v=0.0 alert=0 dist=0 sent=4 heard=0 refused=0
+ST 19586 state=2 v=0.0 alert=0 dist=0 sent=4 heard=0 refused=0
+TX 20367 51aeb90a0f74d45430291a00000000f400e400d000b5009057ed6c368515
+ST 20586 state=2 v=0.0 alert=0 dist=0 sent=5 heard=0 refused=0
+ST 21587 state=2 v=0.0 alert=0 dist=0 sent=5 heard=0 refused=0
+ST 22587 state=2 v=0.0 alert=0 dist=0 sent=5 heard=0 refused=0
+TX 23226 51aeb90a0f74d45430291a00000000f400e400d000b5009057eea1052b95
+ST 23591 state=2 v=0.0 alert=0 dist=0 sent=6 heard=0 refused=0
+LAMPS 24251 1 1
+ST 24592 state=2 v=0.0 alert=0 dist=0 sent=6 heard=0 refused=0
+LAMPS 24653 0 0
+LAMPS 25053 1 1
+LAMPS 25454 0 0
+ST 25593 state=2 v=0.0 alert=0 dist=0 sent=6 heard=0 refused=0
+LAMPS 25852 1 1
+TX 26061 51aeb90a0f74d45430291a00000000f400e400d000b5009057f03fdac2e7
+LAMPS 26253 0 0
+ST 26594 state=2 v=0.0 alert=0 dist=0 sent=7 heard=0 refused=0
+LAMPS 26651 1 1
+LAMPS 27051 0 0
+LAMPS 27452 1 1
+ST 27594 state=2 v=0.0 alert=0 dist=0 sent=7 heard=0 refused=0
+LAMPS 27850 0 0
+LAMPS 28255 1 1
+ST 28598 state=2 v=0.0 alert=0 dist=0 sent=7 heard=0 refused=0
+LAMPS 28654 0 0
+TX 29023 51aeb90a0f74d45430291a00000000f400e400d000b5009057f10156f6f0
+LAMPS 29050 1 1
+LAMPS 29450 0 0
+ST 29602 state=2 v=0.0 alert=0 dist=0 sent=8 heard=0 refused=0
+LAMPS 29854 1 1
+LAMPS 30252 0 0
+ST 30605 state=2 v=0.0 alert=0 dist=0 sent=8 heard=0 refused=0
+LAMPS 30650 1 1
+LAMPS 31050 0 0
+LAMPS 31451 1 1
+ST 31607 state=2 v=0.0 alert=0 dist=0 sent=8 heard=0 refused=0
+LAMPS 31851 0 0
+TX 32004 51aeb90a0f74d45430291a00000000f400e400d000b5009057f3ca46bfe4
+LAMPS 32251 1 1
+ST 32608 state=2 v=0.0 alert=0 dist=0 sent=9 heard=0 refused=0
+LAMPS 32653 0 0
+LAMPS 33052 1 1
+LAMPS 33454 0 0
+ST 33612 state=2 v=0.0 alert=0 dist=0 sent=9 heard=0 refused=0
+LAMPS 33854 1 1
+LAMPS 34251 0 0
+ST 34614 state=2 v=0.0 alert=0 dist=0 sent=9 heard=0 refused=0
+LAMPS 34650 1 1
+LAMPS 35051 0 0
+TX 35258 51aeb90a0f74d45430291a00000000f400e400d000b5009057f5e2b2d0ec
+LAMPS 35453 1 1
+ST 35616 state=2 v=0.0 alert=0 dist=0 sent=10 heard=0 refused=0
+LAMPS 35851 0 0
+LAMPS 36256 1 1
+ST 36618 state=2 v=0.0 alert=0 dist=0 sent=10 heard=0 refused=0
+LAMPS 36653 0 0
+LAMPS 37051 1 1
+LAMPS 37454 0 0
+ST 37621 state=2 v=0.0 alert=0 dist=0 sent=10 heard=0 refused=0
+LAMPS 37853 1 1
+LAMPS 38255 0 0
+TX 38366 51aeb90a0f74d45430291a00000000f400e400d000b5009057f6475250e3
+ST 38624 state=2 v=0.0 alert=0 dist=0 sent=11 heard=0 refused=0
+LAMPS 38651 1 1
+LAMPS 39053 0 0
