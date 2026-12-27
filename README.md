@@ -111,12 +111,15 @@ Conditions: 2 s driver reaction, 3 m/s2 braking, GPS error of about 5 m between 
 - **One example, S01 at night with the same seed:** without SANKET the car hits the truck at 91 km/h. With SANKET it hears the first voice at 414 m and does not crash.
 - **Change one number:** with `first_voice_s` at 15 the first voice comes at 401 m on average. At 10 it comes at 260 m.
 - **Chip emulator:** the compiled ESP32-C3 program boots, reads GPS text, sends signed 30-byte messages and blinks both lamps in Espressif QEMU.
+- **Two emulated chips together:** the car chip hears the truck chip and warns at 394 m. An oncoming car chip hears the same messages and stays silent. A script carries the messages, because the emulator has no radio.
+- **CAD:** opened in FreeCAD 1.0.2: ALL OK.
 
 ### Where it fails
 
 - **Trucks block the radio.** At 120 km/h with trucks between, only 86.9 % are warned in time.
-- **Following too close (S11).** A truck brakes hard 120 m ahead: first voice at 12 m, 4.6 s after the truck braked; reaches the truck at 91 km/h. Too late to help.
-- **Parked vehicle 18 m beside the road.** 85 % of passing cars are warned wrongly. The pack's earlier study expected about 65 %. GPS cannot tell 18 m from the road well enough.
+- **Long stops behind trucks.** To stay under 1 % radio time, messages come about 8 s apart after 5 minutes. At 100 km/h with trucks between, 95.7 % are warned in time at first, and only 68.5 % after 20 minutes. On a clear road it stays at 99.5 %.
+- **Following too close (S11).** A truck brakes hard 120 m ahead of a car at 100 km/h. The box now tells the car at once: the first voice comes at 96 m, before this change at 19 m. The car still hits, at about 81 km/h, because it needs 184 m to stop. From 240 m behind, 100 % stop in time.
+- **Parked vehicle 18 m beside the road.** 85 % of passing cars are warned wrongly. The pack's earlier study expected about 65 %. GPS cannot tell 18 m from the road well enough. A side limit of 15 m would cut this to 52 %, but then 4.5 % of trucks standing 10 m to the side would be missed, instead of 0.6 %.
 - **Service road 32 m away (S04).** 3 of 100 extra seeds gave a wrong warning.
 - **Not tested at all:** real radio range, GPS under a dashboard, heat, water, and the phone page and fitting steps with real fitters.
 <!-- end of results -->
