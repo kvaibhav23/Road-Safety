@@ -1,6 +1,4 @@
 import { execSync } from "node:child_process";
-import fs from "node:fs";
-import path from "node:path";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 const git = (a: string) => { try { return execSync("git " + a, { stdio: ["ignore", "pipe", "ignore"] }).toString().trim(); } catch { return ""; } };
@@ -20,7 +18,6 @@ const onePage = (): Plugin => ({
     html = html.replace("</head>", () => `<style>${css.replace(/<\/style/gi, "<\\/style")}</style></head>`).replace("</body>", () => `<script>${code.replace(/<\/script/gi, "<\\/script").replace(/<!--/g, "<\\!--")}</script></body>`);
     page.source = html;
   },
-  closeBundle() { const f = path.join(__dirname, "dist/index.html"); if (fs.existsSync(f)) fs.copyFileSync(f, path.join(__dirname, "../SANKET-Studio.html")); },
 });
 export default defineConfig({
   base: "./", plugins: [react(), onePage()], define: { __COMMIT__: JSON.stringify(commit) }, worker: { format: "iife" }, assetsInclude: ["**/*.glb"],

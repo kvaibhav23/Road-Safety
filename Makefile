@@ -88,13 +88,16 @@ studio-build: $(GEN)        ## web app as static files in studio/dist
 	@test -f studio/src/wasm/sanket.wasm || tools/build_wasm.sh
 	@cd studio && npm run build --silent
 
+one-file: studio-build      ## SANKET-Studio.html: the whole app in one file, opens with a double-click
+	@cp studio/dist/index.html SANKET-Studio.html && ls -la SANKET-Studio.html | awk '{printf "SANKET-Studio.html: %.1f MB\n", $$5/1e6}'
+
 studio: studio-build        ## opens the web app at http://localhost:4173
 	@cd studio && npm run preview --silent -- --open
 
 studio-test: studio-build   ## acceptance checks in the installed Chrome
 	@cd studio && node test/app.mjs
 
-.PHONY: one-core prove studio studio-build studio-test
+.PHONY: one-file one-core prove studio studio-build studio-test
 
 build/feed: $(CORE:firmware/core/%.cpp=build/o/core/%.o) build/o/host/feed.o
 	@$(CXX) $^ -o $@

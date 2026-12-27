@@ -12,7 +12,7 @@ export function buzz(active: boolean) {
   gain!.gain.setTargetAtTime(0.05, a.currentTime, 0.005);
 }
 /** The same recordings as in the box: voices/1.wav to 8.wav, an open computer voice (tools/speak_voices.py) */
-const files = import.meta.glob("./generated/voices/*.wav", { query: "?inline", import: "default", eager: true }) as Record<string, string>;
+const files = import.meta.glob("./generated/voices/*.wav", { query: "?url", import: "default", eager: true }) as Record<string, string>;
 const ready = new Map<number, Promise<AudioBuffer>>();
 let playing: AudioBufferSourceNode | null = null;
 /** What was really played, for the tests */

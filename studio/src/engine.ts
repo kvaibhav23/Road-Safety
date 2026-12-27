@@ -1,6 +1,6 @@
 // The door to the firmware. Everything the app knows comes from here: the C++ core and virtual world, compiled to WebAssembly.
 import createModule from "./wasm/sanket.js";
-import wasmFile from "./wasm/sanket.wasm?inline";
+import wasmFile from "./wasm/sanket.wasm?url";
 import { bytes } from "./files";
 
 export interface CarInfo { id: string; type: string; name: string; box: boolean; lane: string; vclass: number; attacker: boolean; role: "hazard" | "watch" | ""; volts: number; lamps: number; watt: number }
