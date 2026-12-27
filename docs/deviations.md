@@ -52,7 +52,7 @@ The data files were followed.
 ## SANKET Studio
 
 - **3D library.** Plain three.js instead of react-three-fiber. Fewer packages, same result.
-- **Voice.** The eight Hindi lines are clips made with an open computer voice (Kokoro-82M, voice hf_alpha, Apache 2.0 licence). The app and the box use the same files: `voices/1.wav` to `8.wav`, packed in `firmware/bin/voices.bin`. Nobody has heard them through a vehicle speaker yet, and a Hindi speaker should listen to them once. To use a person's voice, replace the WAV files and run `tools/make_voices.py voices`.
+- **Voice.** The eight Hindi lines are clips made with an open computer voice (Kokoro-82M, voice hf_alpha, Apache 2.0 licence). The app and the box use the same files: `voices/1.wav` to `8.wav`, packed in `firmware/bin/voices.bin`. A speech recognition program (Whisper small) wrote down words that sound the same for all eight lines, with loose spelling. It heard line 1, "Sanket", least clearly. Nobody has heard them through a vehicle speaker yet, and a Hindi speaker should listen to them once. To use a person's voice, replace the WAV files and run `tools/make_voices.py voices`.
 - **One file.** `SANKET-Studio.html` holds the whole app, because browsers do not load separate script files from disk. It opens with a double-click.
 - **GPX replay** was tested only with a made-up track along NH-19. No real drive has been replayed yet. The broken-down truck in a replay is virtual.
 - **Low battery** is written in the log, but the health light stays green, because `spec/04` does not list it as a fault. A lost GPS turns the light red after 10 minutes with the engine on.
