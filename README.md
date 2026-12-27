@@ -26,11 +26,13 @@ Who uses it: highway drivers, truck and bus fleets, farmers and riders. Six wiri
 ## 3. How it works
 
 ```
-GPS -> stopped or slow on a highway? -> blink hazards + send a 30-byte message every 3 s
+GPS -> stopped or slow on a highway? -> blink hazards + send a 30-byte message every 3 s (*)
                                                     |  868 MHz radio, no internet
 Box behind: message arrives -> five checks -> all five met -> voice and amber light, 15 s before
                                            -> any one not met -> silence
 ```
+
+(*) After about 5 minutes the messages come about 8 s apart, so the radio is on for at most 1 % of any hour. After hard braking on a highway the first message goes out at once.
 
 **The five checks.** All must be met for 2 s.
 
@@ -65,9 +67,11 @@ make firmware         # ESP32-C3 programs in firmware/bin
 make cad              # STEP, STL, DXF, GLB in cad/out
 make drawings         # schematic and harness drawings
 make studio           # opens the web app
+make emulator         # one chip, then two chips that hear each other (first: tools/setup_qemu.sh)
+make limits           # measures the known weak spots
 ```
 
-Only want to see the app? `cd studio && npm install && npm run build && npm run preview`, then open http://localhost:4173. After that it works without internet. In the submission ZIP the app is already built: `cd studio/dist && python3 -m http.server 4173`.
+**Only want to see the app? Double-click `SANKET-Studio.html`.** It needs no installation, no server and no internet.
 
 More: `make prove`, `make one-core`, `make studio-test`, `make sop`, `make rehearse`, `make evidence` (everything again), `make zip`. To start again from nothing, delete the `build` folder by hand.
 
