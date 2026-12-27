@@ -1,6 +1,6 @@
 # Field test plan: two boxes in two vehicles
 
-**Not done yet.** This is only the plan. Do it after the table test (SOP Part B) passes.
+**Status: planned.** It follows the table test with two boards (manual, Part B).
 
 ## Rules that come first
 

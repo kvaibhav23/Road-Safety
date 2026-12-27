@@ -1,8 +1,6 @@
-# Deviations: what differs from the brief, and why
+# Design decisions, and where the build differs from the specification
 
-Simple rule: if something could not be done exactly as written, the closest honest version is here.
-
-## Numbers and rules the pack did not give
+## Numbers and rules the specification did not give
 
 These are in `firmware/core/tuning.h` (firmware) and `struct Model` in `firmware/targets/sim/world.h` (simulator).
 
@@ -30,16 +28,16 @@ These are in `firmware/core/tuning.h` (firmware) and `struct Model` in `firmware
 
 - **S01 second voice.** A driver who brakes after the first voice is already slow at 222 m, so the louder voice never plays. The test runs S01 twice with the same seed: once with a driver who brakes (first voice, slowing down) and once with one who keeps the speed (where the louder voice starts).
 - **S05 "last vehicle heard".** Share of the last vehicle's messages received while the arriving car is within 500 m of it.
-- **S11** is recorded, not judged, as the pack asks.
+- **S11** is recorded, not judged, as the specification asks.
 - **"Warned in time"** in the batch means: first voice at or before the stopping distance (2 s reaction, 3 m/s2 braking).
 
-## Results that differ from the pack
+## Results that differ from the earlier study
 
-- **Vehicle parked 18 m beside the road: 85 % wrong warnings, not about 65 %.** 65 % is the chance that one single GPS error of 5 m brings the distance under 20 m. The real firmware checks again at every GPS reading and every message, and the parked vehicle's trail is itself rounded to 8 m steps, so it gets more chances to be wrong. This is the true behaviour of this firmware and a real weakness.
+- **Vehicle parked 18 m beside the road: 85 % wrong warnings, not about 65 %.** 65 % is the chance that one single GPS error of 5 m brings the distance under 20 m. The real firmware checks again at every GPS reading and every message, and the parked vehicle's trail is itself rounded to 8 m steps, so it gets more chances to be wrong.
   We measured whether a tighter side limit would help (`evidence/side-limit.csv`). At 15 m instead of 20 m the wrong warnings fall from 85 % to 52 %, but the box then misses 4.5 % of trucks standing 10 m to the side, for example on the shoulder while the car is in the fast lane. At 20 m it misses 0.6 %. A missed truck is worse than a wrong voice, so the limit stays at 20 m. Marked safe places (dhabas, pumps) stay silent.
 - **Other seeds.** Seeds 1 to 5 all pass. With seeds 101 to 200, S01 passes 89 times, S05 95, S04 97, S02 and S08 99, the rest 100. GPS error sometimes moves the voice a few metres outside the wanted window, and in 3 of 100 runs the car on the service road was warned wrongly. See `evidence/seed-sweep.csv`.
 
-## Mismatches found inside the pack
+## Mismatches found in the specification
 
 The data files were followed.
 
@@ -52,7 +50,7 @@ The data files were followed.
 ## SANKET Studio
 
 - **3D library.** Plain three.js instead of react-three-fiber. Fewer packages, same result.
-- **Voice.** The eight Hindi lines are clips made with an open computer voice (Kokoro-82M, voice hf_alpha, Apache 2.0 licence). The app and the box use the same files: `voices/1.wav` to `8.wav`, packed in `firmware/bin/voices.bin`. A speech recognition program (Whisper small) wrote down words that sound the same for all eight lines, with loose spelling. It heard line 1, "Sanket", least clearly. Nobody has heard them through a vehicle speaker yet, and a Hindi speaker should listen to them once. To use a person's voice, replace the WAV files and run `tools/make_voices.py voices`.
+- **Voice.** The eight Hindi lines are clips made with an open computer voice (Kokoro-82M, voice hf_alpha, Apache 2.0 licence). The app and the box use the same files: `voices/1.wav` to `8.wav`, packed in `firmware/bin/voices.bin`. A speech recognition program (Whisper small) wrote down words that sound the same for all eight lines, with loose spelling. It heard line 1, "Sanket", least clearly. They still have to be tried through a vehicle speaker. To use a person's voice, replace the WAV files and run `tools/make_voices.py voices`.
 - **One file.** `SANKET-Studio.html` holds the whole app, because browsers do not load separate script files from disk. It opens with a double-click.
 - **GPX replay** was tested only with a made-up track along NH-19. No real drive has been replayed yet. The broken-down truck in a replay is virtual.
 - **Low battery** is written in the log, but the health light stays green, because `spec/04` does not list it as a fault. A lost GPS turns the light red after 10 minutes with the engine on.
@@ -73,7 +71,6 @@ The data files were followed.
 
 - **Chip emulator.** There is no Wokwi licence on the build machine, so the Wokwi project in `firmware/wokwi` is ready but was not run. Instead the compiled ESP32-C3 program ran in Espressif's own QEMU emulator: one chip alone (`evidence/chip-emulator.txt`), and two chips that hear each other, for the warning and the oncoming case (`evidence/chip-emulator-pair.txt`). QEMU has no radio, so a script carries each message from one chip to the other, and nothing is lost on the way. QEMU is also not a stopwatch, so its "PATHCHECK ms" is not the speed of a real chip.
 - **STEP, STL and DXF** were opened in FreeCAD 1.0.2, without its window: `evidence/freecad.txt`. This found tiny cracks in the two prototype STL files that our own check had missed. They are fixed. AutoCAD and Fusion 360 have not been tried.
-- **A mistake in the simulator, found and fixed.** Every radio counted as busy until 1 s before time zero, so a vehicle that had stopped long before was silent. Only runs with an earlier stop were affected (S05). All results were made again.
 - **Seal wire.** It ends on the steel bracket inside the bolt hole, because `data/netlist.csv` says the return leg goes to earth there. The hole has a small notch for the wire.
 - **SANKET-4 has no solid resin block** in the CAD, only SANKET-2, because the data says "resin-coated board" for the first and "fully potted" for the second.
 - **LLCC68 radio.** `data/bom.csv` allows an LLCC68 for the product, but that chip needs two more wires (BUSY and DIO1) and all 13 pins are used. The pin map only fits the SX1276 family (RFM95W).

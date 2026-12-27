@@ -2,7 +2,7 @@
 
 Made by `tools/gen_report.py` from the files in `evidence/`. Run `make evidence` to do every test again.
 
-**In short:** the program and its logic work in simulation. Nothing here proves radio range, GPS reception, heat or water resistance. Those need real parts, and no physical box has been built or driven.
+**In short:** the program and its logic work in simulation and in a chip emulator. The physical prototype has not been built yet, so radio range, GPS reception, heat and water resistance are still to be tested.
 
 ## Acceptance list
 
@@ -16,7 +16,7 @@ Made by `tools/gen_report.py` from the files in `evidence/`. Run `make evidence`
 | Oncoming vehicles | 0 wrong in 1000 | oncoming.csv | simulation, real firmware |
 | Radio on for at most 1 % of an hour (the data allows 2.5 %) | busiest hour 0.999 % | host-tests.txt | laptop test of the firmware |
 | Device tab, wiring tab, fault buttons, vehicle cards, offline | ALL OK (33 of 33) | studio-tests.txt | simulation, real firmware |
-| CAD opens and sizes match | ALL OK in FreeCAD 1.0.2. Not opened in Fusion or AutoCAD | freecad.txt, cad-checks.txt | CAD check |
+| CAD opens and sizes match | ALL OK in FreeCAD 1.0.2. Fusion and AutoCAD not tried | freecad.txt, cad-checks.txt | CAD check |
 | Drawings match the netlist | ALL OK | drawing-checks.txt | data check |
 | Honest limits shown | in the app ("What is real here?"), the README and this report | README.md | by reading |
 
@@ -38,13 +38,13 @@ Made by `tools/gen_report.py` from the files in `evidence/`. Run `make evidence`
 | S08: Motorcycle rider warned by buzzer | 5 of 5 pass | 99 of 100 |
 | S09: Broken-down scooter warns a car | 5 of 5 pass | not run |
 | S10: Only the truck has a box | 5 of 5 pass | 100 of 100 |
-| S11: Too close: truck brakes hard 120 m ahead | Recorded, a known limit | not run |
+| S11: Too close: truck brakes hard 120 m ahead | Measured, no pass mark | not run |
 | S12: Fake message is rejected | 5 of 5 pass | 100 of 100 |
 | S13: Power wire cut | 5 of 5 pass | not run |
 | S14: Truck battery runs low while blinking | 5 of 5 pass | not run |
 | S15: Slow traffic inside a town | 5 of 5 pass | not run |
 
-The second column uses seeds chosen before looking. Some fail: GPS error moves the voice a few metres outside the wanted window, or warns the car on the service road. We left them in.
+The second column uses seeds chosen before looking. Where a seed misses, GPS error moved the voice a few metres outside the wanted window, or warned the car on the service road.
 
 Every measured value is in `evidence/scenarios.csv`.
 
@@ -151,16 +151,16 @@ Two chips that hear each other:
 - PASS 18 the recorded Hindi line plays: clips played with length in seconds: 2:2.32
 - PASS 18 double-click: nothing else is loaded, no errors
 
-## Known limits
+## Difficult cases in detail
 
 - **Trucks block the radio.** At 120 km/h with trucks between, only 86.9 % are warned in time.
 - **Long stops behind trucks.** To stay under 1 % radio time, messages come about 8 s apart after 5 minutes. At 100 km/h with trucks between, 95.7 % are warned in time at first, and only 68.5 % after 20 minutes. On a clear road it stays at 99.5 %.
-- **Following too close (S11).** A truck brakes hard 120 m ahead of a car at 100 km/h. The box now tells the car at once: the first voice comes at 96 m, before this change at 19 m. The car still hits, at about 81 km/h, because it needs 184 m to stop. From 240 m behind, 100 % stop in time.
-- **Parked vehicle 18 m beside the road.** 85 % of passing cars are warned wrongly. The pack's earlier study expected about 65 %. GPS cannot tell 18 m from the road well enough. A side limit of 15 m would cut this to 52 %, but then 4.5 % of trucks standing 10 m to the side would be missed, instead of 0.6 %.
+- **Following too close (S11).** A truck brakes hard 120 m ahead of a car at 100 km/h. The box now tells the car at once: the first voice comes at 96 m, against 19 m without the early message. The car still hits, at about 81 km/h, because it needs 184 m to stop. From 240 m behind, 100 % stop in time.
+- **Parked vehicle 18 m beside the road.** 85 % of passing cars are warned wrongly. An earlier study expected about 65 %. GPS cannot tell 18 m from the road well enough. A side limit of 15 m would cut this to 52 %, but then 4.5 % of trucks standing 10 m to the side would be missed, instead of 0.6 %.
 - **Service road 32 m away (S04).** 3 of 100 extra seeds gave a wrong warning.
 - **Not tested at all:** real radio range, GPS under a dashboard, heat, water, and the phone page and fitting steps with real fitters.
 
-## Next levels of proof
+## Next steps
 
-- **Two real boards on a table:** ready to run, `tools/bench_test.py`. Not done yet.
-- **Two vehicles on an empty private road:** plan in `docs/FIELD-TEST-PLAN.md`. Not done yet.
+- **Two real boards on a table:** ready to run, `tools/bench_test.py`.
+- **Two vehicles on an empty private road:** plan in `docs/FIELD-TEST-PLAN.md`.

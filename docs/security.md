@@ -8,7 +8,7 @@
 - The fitting page works only over the box's own Wi-Fi, for 10 minutes, with a random password for each box. There is no internet connection.
 - Cutting the seal or the battery wire is written in the log.
 
-## What is weak now
+## Known gaps in the prototype
 
 - **All prototypes share one test key, and it is printed in this repository.** Anyone who reads it can make messages that pass the check. Use it only for tests.
 - The flash memory is not encrypted. A person with the box and a USB cable can read or replace the program.

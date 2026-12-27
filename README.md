@@ -2,7 +2,9 @@
 
 A small hidden box for vehicles. When a vehicle stops or crawls on a highway, the box blinks its hazard lights and sends a radio message. Boxes in the vehicles behind it, on the same path, warn their drivers. No button, no app, no internet.
 
-**What exists today:** the full firmware, a simulator that runs that same firmware, 3D and wiring designs, and a build manual. **What does not exist yet:** a physical box. Nothing has been built, fitted or driven.
+**Current stage:** a working proof of concept in software. The full firmware runs in a road simulator and in an emulator of the ESP32-C3 chip. The 3D models, wiring drawings, parts list and build manual are ready. The physical prototype is the next step and has not been built yet.
+
+**Try it now:** download the project and double-click `SANKET-Studio.html`, then press "Play 90-second demo". No installation and no internet needed.
 
 ## 1. Theme and problem
 
@@ -50,7 +52,7 @@ Box behind: message arrives -> five checks -> all five met -> voice and amber li
 
 ![Wiring](drawings/schematic.svg)
 
-**Why this is a real test and not an animation.** The rules are written once, in C++, in `firmware/core`. The same files are compiled for the ESP32-C3 chip, for the laptop tests and for the web app. Try it: `make prove` changes one number, rebuilds in a separate copy, and shows the web app change.
+**The simulator runs the real firmware.** The rules are written once, in C++, in `firmware/core`. The same files are compiled for the ESP32-C3 chip, for the laptop tests and for the web app. Try it: `make prove` changes one number, rebuilds in a separate copy, and shows the web app change.
 
 ## 4. Setup and run
 
@@ -68,20 +70,20 @@ make cad              # STEP, STL, DXF, GLB in cad/out
 make drawings         # schematic and harness drawings
 make studio           # opens the web app
 make emulator         # one chip, then two chips that hear each other (first: tools/setup_qemu.sh)
-make limits           # measures the known weak spots
+make limits           # measures the difficult cases: long stops, hard braking, roadside parking
 ```
 
 **Only want to see the app? Double-click `SANKET-Studio.html`.** It needs no installation, no server and no internet.
 
 More: `make prove`, `make one-core`, `make studio-test`, `make sop`, `make rehearse`, `make evidence` (everything again), `make zip`. To start again from nothing, delete the `build` folder by hand.
 
-**Windows:** the simplest way is WSL (`wsl --install`, then the same commands inside Ubuntu). Without WSL, `powershell -ExecutionPolicy Bypass -File tools\windows.ps1 setup`, then `check`, `studio`, `cad`, `drawings` or `firmware`. We have only run SANKET on a Mac, so please tell us what breaks on Linux and Windows.
+**Windows:** the simplest way is WSL (`wsl --install`, then the same commands inside Ubuntu). Without WSL, `powershell -ExecutionPolicy Bypass -File tools\windows.ps1 setup`, then `check`, `studio`, `cad`, `drawings` or `firmware`. Tested on macOS so far.
 
 **Build the hardware:** follow [docs/SANKET-SOP.pdf](docs/SANKET-SOP.pdf) or the [web page](docs/SANKET-SOP.html). A prototype from shop modules is bigger than the final box, about 130 x 90 x 40 mm.
 
 ## 5. Data and components
 
-- Parts, prices and where each price came from: [data/bom.csv](data/bom.csv). Shop prices are listings for one piece. Items marked "estimate" are our own guess. Fitting work is not included.
+- Parts, prices and where each price came from: [data/bom.csv](data/bom.csv). Shop prices are listings for one piece. Items marked "estimate" are our own estimates. Fitting work is not included.
 - Wiring: [data/netlist.csv](data/netlist.csv). Vehicles and kits: [data/vehicles.yaml](data/vehicles.yaml). All rule numbers: [data/constants.yaml](data/constants.yaml).
 - Road shape of NH-19 near Fatehpur: © OpenStreetMap contributors, under the Open Database License (openstreetmap.org/copyright).
 - Open software used: Arduino-ESP32, RadioLib, Adafruit NeoPixel, Emscripten, React, three.js, CadQuery, WireViz, Graphviz, doctest, Overpass font.
@@ -89,7 +91,7 @@ More: `make prove`, `make one-core`, `make studio-test`, `make sop`, `make rehea
 ## 6. Results
 
 <!-- results: filled by tools/gen_report.py -->
-All of this is **simulation with the real firmware**, unless a line says otherwise. No physical box was built or driven.
+These results come from **simulation running the real firmware**, unless a line says otherwise.
 
 | Between the vehicles | Speed | Warned in time | First voice, average | Stopping distance |
 |---|---|---|---|---|
@@ -106,7 +108,7 @@ Conditions: 2 s driver reaction, 3 m/s2 braking, GPS error of about 5 m between 
 
 ![First voice against stopping distance](evidence/batch-chart.png)
 
-- **Scenarios:** S01 to S15 meet their targets with five seeds each. S11 is only recorded, because it is a known limit.
+- **Scenarios:** S01 to S15 meet their targets with five seeds each. S11 (following too close) is measured without a pass mark.
 - **Oncoming vehicles:** 0 wrong warnings in 1,000 passes.
 - **One example, S01 at night with the same seed:** without SANKET the car hits the truck at 91 km/h. With SANKET it hears the first voice at 414 m and does not crash.
 - **Change one number:** with `first_voice_s` at 15 the first voice comes at 401 m on average. At 10 it comes at 260 m.
@@ -114,27 +116,29 @@ Conditions: 2 s driver reaction, 3 m/s2 braking, GPS error of about 5 m between 
 - **Two emulated chips together:** the car chip hears the truck chip and warns at 394 m. An oncoming car chip hears the same messages and stays silent. A script carries the messages, because the emulator has no radio.
 - **CAD:** opened in FreeCAD 1.0.2: ALL OK.
 
-### Where it fails
+### Limits and next steps
 
-- **Trucks block the radio.** At 120 km/h with trucks between, only 86.9 % are warned in time.
-- **Long stops behind trucks.** To stay under 1 % radio time, messages come about 8 s apart after 5 minutes. At 100 km/h with trucks between, 95.7 % are warned in time at first, and only 68.5 % after 20 minutes. On a clear road it stays at 99.5 %.
-- **Following too close (S11).** A truck brakes hard 120 m ahead of a car at 100 km/h. The box now tells the car at once: the first voice comes at 96 m, before this change at 19 m. The car still hits, at about 81 km/h, because it needs 184 m to stop. From 240 m behind, 100 % stop in time.
-- **Parked vehicle 18 m beside the road.** 85 % of passing cars are warned wrongly. The pack's earlier study expected about 65 %. GPS cannot tell 18 m from the road well enough. A side limit of 15 m would cut this to 52 %, but then 4.5 % of trucks standing 10 m to the side would be missed, instead of 0.6 %.
-- **Service road 32 m away (S04).** 3 of 100 extra seeds gave a wrong warning.
-- **Not tested at all:** real radio range, GPS under a dashboard, heat, water, and the phone page and fitting steps with real fitters.
+We tested the difficult cases on purpose. These are the ones we want to improve:
+
+| Case | Measured | Next step |
+|---|---|---|
+| Trucks between the vehicles, 120 km/h | 86.9 % warned in time | Range test with two real boxes |
+| Truck stopped for 20 minutes, trucks between, 100 km/h | 68.5 % warned in time, 95.7 % at the start of the stop | The radio stays under 1 % of each hour. Ask the authority (WPC) for the 2.5 % class |
+| Truck brakes hard from 60 km/h, car behind at 100 km/h | Always stops from 240 m behind. From 120 m it cannot stop: the voice comes at 96 m and 184 m are needed | Keeping distance stays necessary |
+| Vehicle parked 18 m beside the road | 85 % of passing cars get a warning they do not need | Test a more accurate GPS module. Marked safe places (dhabas, pumps) already stay silent |
+| Service road 32 m away | 3 unneeded warnings in 100 | Test a more accurate GPS module |
+
+After the simulation, the next stage is hardware: radio range, GPS under a dashboard, heat, water and fitting. The table test with two boards is ready to run ([manual](docs/SANKET-SOP.pdf), Part B), followed by the [field test](docs/FIELD-TEST-PLAN.md).
 <!-- end of results -->
 
-Full numbers: [docs/TEST-REPORT.md](docs/TEST-REPORT.md). Where we did not follow the plan exactly: [docs/deviations.md](docs/deviations.md). Security, and what is weak: [docs/security.md](docs/security.md).
+More: [test report](docs/TEST-REPORT.md), [design decisions](docs/deviations.md), [security](docs/security.md), [field test plan](docs/FIELD-TEST-PLAN.md).
 
 ## 7. Demo and pitch links
 
-- Video, 2 minutes: _to be added by the team_
-- Pitch deck: _to be added by the team_
-- The app has a button, "Play 90-second demo", made for recording the video.
+- Interactive demo: double-click `SANKET-Studio.html` and press "Play 90-second demo".
 
 ## 8. Team
 
 Team kvaibhav23, IIT Kanpur.
 
-- Who built what: _to be filled in by the team_
-- AI help: Claude Code (Anthropic) wrote the firmware, simulator, web app, CAD scripts, drawings and documents in this repository from the team's written specification.
+- AI tools used: Claude Code (Anthropic), to write the code, CAD scripts, drawings and documents from the team's specification.

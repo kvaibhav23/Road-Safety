@@ -41,7 +41,7 @@ export function App() {
       {tab === "fit" && <Fit vehicle={vehicle} go={go} />}
       {tab === "evidence" && <Evidence />}
     </main>
-    <footer className="no-print">Firmware {version()}, commit {__COMMIT__}. Simulation with real firmware. No physical SANKET has been built or driven yet. Road shape © OpenStreetMap contributors, ODbL.</footer>
+    <footer className="no-print">Firmware {version()}, commit {__COMMIT__}. Simulation with real firmware. Physical prototype not built yet. Road shape © OpenStreetMap contributors, ODbL.</footer>
     <dialog ref={dialog} aria-label="What is real here?"><Reality /><form method="dialog" style={{ marginTop: 16 }}><button className="main">Close</button></form></dialog>
   </>;
 }
